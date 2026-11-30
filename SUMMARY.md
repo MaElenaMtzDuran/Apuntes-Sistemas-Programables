@@ -38,3 +38,4 @@
 * [Preguntas frecuentes](chapters/preguntas-frecuentes/README.md)
 * [Glosario](chapters/glosario/README.md)
 * [Fuentes consultadas](chapters/fuentes/README.md)
+* [Prueba de fórmulas (KaTeX)](chapters/formulas/README.md)

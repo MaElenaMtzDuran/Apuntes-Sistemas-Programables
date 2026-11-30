@@ -3,6 +3,7 @@
   "private": true,
   "description": "Dependencias de compilación del libro con HonKit",
   "dependencies": {
+    "gitbook-plugin-katex": "1.1.4",
     "honkit-plugin-gitbook-blocks": "file:./plugins/honkit-plugin-gitbook-blocks"
   }
 }

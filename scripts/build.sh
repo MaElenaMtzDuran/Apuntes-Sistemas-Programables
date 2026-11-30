@@ -28,8 +28,8 @@ BOOK_DIR="$ROOT_DIR/_book"
 cd "$ROOT_DIR"
 mkdir -p "$OUTPUT_DIR"
 
-echo "==> Instalando complementos locales del libro (bloques de GitBook)..."
-if [ ! -e "$ROOT_DIR/node_modules/honkit-plugin-gitbook-blocks" ]; then
+echo "==> Instalando complementos del libro (bloques de GitBook y KaTeX)..."
+if [ ! -e "$ROOT_DIR/node_modules/honkit-plugin-gitbook-blocks" ] || [ ! -e "$ROOT_DIR/node_modules/gitbook-plugin-katex" ]; then
   npm install --no-audit --no-fund
 fi
 # HonKit busca los complementos junto a su propia instalación; NODE_PATH le
