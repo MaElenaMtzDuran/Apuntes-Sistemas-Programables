@@ -10,7 +10,7 @@
   },
   "plugins": [
     "gitbook-blocks",
-    "katex"
+    "math-katex"
   ],
   "pluginsConfig": {
     "fontsettings": {
