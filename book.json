@@ -9,7 +9,8 @@
     "summary": "SUMMARY.md"
   },
   "plugins": [
-    "gitbook-blocks"
+    "gitbook-blocks",
+    "katex"
   ],
   "pluginsConfig": {
     "fontsettings": {
