@@ -1,0 +1,9 @@
+{
+  "name": "honkit-plugin-math-katex",
+  "version": "1.0.0",
+  "description": "Muestra en HonKit las fórmulas de GitBook ($$ ... $$) con una versión actual de KaTeX, que dibuja las raíces como SVG y se ve bien en el sitio, el PDF y el EPUB.",
+  "main": "index.js",
+  "engines": { "honkit": ">=3.0.0" },
+  "dependencies": { "katex": "0.16.47" },
+  "license": "MIT"
+}
