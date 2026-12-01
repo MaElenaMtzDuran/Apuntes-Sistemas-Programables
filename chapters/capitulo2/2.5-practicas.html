@@ -658,6 +658,390 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="25-prácticas">2.5 Prácticas</h1>
+<p>Para el desarrollo de las prácticas se consideran los siguientes elementos:</p>
+<h3 id="acondicionamiento-de-señal-">Acondicionamiento de señal <a href="#id-10-acondicionamiento-de-seal" id="id-10-acondicionamiento-de-seal"></a></h3>
+<p>El acondicionamiento adapta la señal del sensor al rango, la impedancia y el ancho de banda de la entrada del microcontrolador. La guía de amplificadores operacionales de TI reúne los circuitos básicos usados en este apartado (<a href="https://www.ti.com/lit/an/sboa092b/sboa092b.pdf" target="_blank">TI, Handbook of Operational Amplifier Applications, SBOA092B</a>).</p>
+<h4 id="divisor-de-voltaje-">Divisor de voltaje <a href="#id-101-divisor-de-voltaje" id="id-101-divisor-de-voltaje"></a></h4>
+<p>Para sensores resistivos (NTC, LDR, FSR, MQ-2):</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>C</mi><mi>C</mi></mrow></msub><mfrac><mrow><mtext> </mtext><msub><mi>R</mi><mrow><mi>s</mi><mi>e</mi><mi>n</mi><mi>s</mi><mi>o</mi><mi>r</mi></mrow></msub></mrow><mrow><msub><mi>R</mi><mrow><mi>f</mi><mi>i</mi><mi>j</mi><mi>a</mi></mrow></msub><mo>+</mo><msub><mi>R</mi><mrow><mi>s</mi><mi>e</mi><mi>n</mi><mi>s</mi><mi>o</mi><mi>r</mi></mrow></msub></mrow></mfrac><mo>⇒</mo><msub><mi>R</mi><mrow><mi>s</mi><mi>e</mi><mi>n</mi><mi>s</mi><mi>o</mi><mi>r</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mrow><mi>f</mi><mi>i</mi><mi>j</mi><mi>a</mi></mrow></msub><mfrac><mrow><mtext> </mtext><mi>N</mi></mrow><mrow><msub><mi>N</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>−</mo><mi>N</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">V_{out} = V_{CC}\frac{ R_{sensor}} {R_{fija}+R_{sensor}} ⇒ R_{sensor}=R_{fija}\frac{ N}{N_{max}−N}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">t</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">se</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">sor</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"> </span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">se</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">sor</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">se</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">sor</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight" style="margin-right:0.0572em;">ij</span><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"> </span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<p>donde N es la lectura del ADC. Si el ADC usa como referencia el mismo V<sub>CC</sub> que alimenta el divisor, la medición es <strong>ratiométrica</strong> y no depende del valor exacto de V<sub>CC</sub> (<a href="https://www.ti.com/lit/an/sbaa338/sbaa338.pdf" target="_blank">TI, SBAA338</a>). Sobre N<sub>max</sub>​: el ADC del ATmega328P define ADC=V<sub>IN</sub>⋅1024/V<sub>REF</sub>​, cuyo valor máximo es 1023 (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P, sección 24</a>); por coherencia con esa ecuación se usa N<sub>max</sub> = 1024.</p>
+<h4 id="puente-de-wheatstone-">Puente de Wheatstone <a href="#id-102-puente-de-wheatstone" id="id-102-puente-de-wheatstone"></a></h4>
+<p>Cuando el cambio de resistencia es pequeño (galgas, RTD), un puente elimina el gran voltaje común y deja sólo la diferencia:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>p</mi><mi>u</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>e</mi><mi>x</mi><mi>c</mi></mrow></msub><mo stretchy="false">(</mo><mfrac><msub><mi>R</mi><mn>3</mn></msub><mrow><msub><mi>R</mi><mn>3</mn></msub><mo>+</mo><msub><mi>R</mi><mn>4</mn></msub></mrow></mfrac><mo>−</mo><mfrac><msub><mi>R</mi><mn>2</mn></msub><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></mfrac><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V_{puente} = V_{exc}(\frac{R_3}{R_3+R_4}−\frac{R_2}{R_1+R_2})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">x</span><span class="mord mathnormal mtight">c</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose">)</span></span></span></span></span></p>
+<p>En equilibrio V<sub>puente</sub> = 0; con una galga activa (cuarto de puente) y deformación pequeña, V<sub>puente</sub> ≈ V<sub>exc</sub> ΔR/(4R). El voltaje resultante es de milivoltios y debe amplificarse con un <strong>amplificador de instrumentación</strong> (por ejemplo INA125, que incluye además una referencia de excitación para el puente) (<a href="https://www.ti.com/lit/ds/symlink/ina125.pdf" target="_blank">TI, INA125</a>) o con un ADC dedicado como el HX711.</p>
+<h4 id="amplificación-con-amplificador-operacional-">Amplificación con amplificador operacional <a href="#id-103-amplificacin-con-amplificador-operacional" id="id-103-amplificacin-con-amplificador-operacional"></a></h4>
+<ul>
+<li><strong>No inversor:</strong> G = 1 + R<sub>f</sub> / R<sub>g</sub>​. Útil para escalar una señal pequeña al rango del ADC. Ejemplo: LM35 con 0–50 °C (0–500 mV) y ganancia 10 → 0–5 V, mejorando la resolución a ≈ 0.05 °C/LSB.</li>
+<li><strong>Seguidor de voltaje (buffer):</strong> G = 1; reduce la impedancia de salida de un sensor o divisor de alta impedancia para respetar la recomendación de ≤ 10 kΩ del ADC del ATmega328P.</li>
+<li><strong>Transimpedancia:</strong> V<sub>out</sub>=−I<sub>foto</sub> R<sub>f</sub>​; para fotodiodos.</li>
+<li><strong>Elección del amplificador:</strong> con fuente única de 5 V, la salida de un LM358 no llega a 5 V (su salida alta queda por debajo de VCC) (<a href="https://www.ti.com/lit/ds/symlink/lm358.pdf" target="_blank">TI, LM358</a>); para aprovechar todo el rango del ADC conviene un amplificador <strong>de entrada y salida rail-to-rail</strong> como el LMV358 (<a href="https://www.ti.com/lit/ds/symlink/lmv358.pdf" target="_blank">TI, LMV358</a>).</li>
+</ul>
+<h4 id="filtrado-">Filtrado <a href="#id-104-filtrado" id="id-104-filtrado"></a></h4>
+<ul>
+<li><strong>Filtro RC pasabajas</strong> a la entrada del ADC: <em>f</em><sub><em>c</em></sub><em> = 1 / (2πRC</em>). Con R = 10 kΩ y C=100 nF, f<sub>c</sub>​ ≈ 159 Hz: adecuado para temperatura o presión, que cambian lentamente.</li>
+<li><strong>Antialiasing:</strong> la frecuencia de corte debe estar por debajo de la mitad de la frecuencia de muestreo (criterio de Nyquist). Para filtros activos de segundo orden se recomiendan las topologías Sallen-Key, cuyo diseño rápido documenta TI (<a href="https://www.ti.com/lit/an/sloa093/sloa093.pdf" target="_blank">TI, Filter Design in Thirty Seconds, SLOA093</a>).</li>
+<li><strong>Filtrado digital:</strong> promedio móvil o promedio de N muestras, que reduce el ruido aleatorio en un factor √N​ (<a href="https://docs.arduino.cc/built-in-examples/analog/Smoothing/" target="_blank">Arduino, ejemplo Smoothing</a>); mediana de 3 o 5 muestras para rechazar valores atípicos (útil en el HC-SR04).</li>
+<li><strong>Desacoplo:</strong> un capacitor de 100 nF entre VCC y GND junto a cada sensor; la hoja de datos del DHT22 lo recomienda explícitamente (<a href="https://cdn-shop.adafruit.com/datasheets/Digital+humidity+and+temperature+sensor+AM2302.pdf" target="_blank">AM2302/DHT22</a>), y la del ATmega328P recomienda desacoplar AREF con un capacitor cuando se usa la referencia interna (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P</a>).</li>
+</ul>
+<h4 id="protección-y-adaptación-de-niveles-">Protección y adaptación de niveles <a href="#id-105-proteccin-y-adaptacin-de-niveles" id="id-105-proteccin-y-adaptacin-de-niveles"></a></h4>
+<ul>
+<li><strong>Nunca aplicar voltaje fuera de 0 V a VCC</strong> a un pin del ATmega328P. Para señales que pueden exceder ese rango: resistencia serie (1–10 kΩ) más diodos de sujeción o un diodo Zener.</li>
+<li><strong>Sensores de 3.3 V (BME280, MPU-6050):</strong> usar módulos con regulador y traductor de niveles en SDA/SCL, o alimentarlos a 3.3 V con pull-ups a 3.3 V; el BME280 admite como máximo 3.6 V en VDD (<a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf" target="_blank">Bosch Sensortec, BME280</a>).</li>
+<li><strong>Sensores industriales de 12–24 V:</strong> optoacoplador o divisor resistivo con margen.</li>
+<li><strong>Cables largos:</strong> par trenzado, blindaje y, en buses digitales, pull-ups más fuertes y menor velocidad.</li>
+</ul>
+<h3 id="interfaz-con-el-microcontrolador-">Interfaz con el microcontrolador <a href="#id-11-interfaz-con-el-microcontrolador" id="id-11-interfaz-con-el-microcontrolador"></a></h3>
+<h4 id="el-adc-del-atmega328p-">El ADC del ATmega328P <a href="#id-111-el-adc-del-atmega328p" id="id-111-el-adc-del-atmega328p"></a></h4>
+<p>El ATmega328P tiene un <strong>ADC de aproximaciones sucesivas de 10 bits</strong>, con 6 canales multiplexados en el encapsulado DIP de la Arduino Uno (A0–A5), canal interno de temperatura, exactitud absoluta de ±2 LSB, no linealidad integral de 0.5 LSB y tiempo de conversión de 13 µs a 260 µs (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P, sección 24.1</a>). Datos clave de la misma hoja de datos:</p>
+<ul>
+<li>Para resolución completa, el reloj del ADC debe estar <strong>entre 50 kHz y 200 kHz</strong>. Con el cristal de 16 MHz de la Uno, el preescalador de 128 da 125 kHz.</li>
+<li>Una conversión normal tarda <strong>13 ciclos de reloj del ADC</strong> (≈ 104 µs a 125 kHz); la primera tras habilitarlo tarda 25 ciclos.</li>
+<li>El resultado de una conversión simple es ADC = V<sub>IN</sub>⋅1024 / V<sub>REF</sub>.</li>
+<li>El ADC está optimizado para fuentes con <strong>impedancia de salida de aproximadamente 10 kΩ o menos</strong>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Registro</th>
+<th>Bits relevantes</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ADMUX</code></td>
+<td><code>REFS1:0</code>, <code>ADLAR</code>, <code>MUX3:0</code></td>
+<td>Referencia (AREF, AVCC, 1.1 V interna), ajuste a la izquierda y canal</td>
+</tr>
+<tr>
+<td><code>ADCSRA</code></td>
+<td><code>ADEN</code>, <code>ADSC</code>, <code>ADATE</code>, <code>ADIF</code>, <code>ADIE</code>, <code>ADPS2:0</code></td>
+<td>Habilitar, iniciar conversión, disparo automático, bandera, interrupción y preescalador</td>
+</tr>
+<tr>
+<td><code>ADCL</code> / <code>ADCH</code> (<code>ADC</code>)</td>
+<td>10 bits de resultado</td>
+<td>Leer primero <code>ADCL</code> y después <code>ADCH</code> (o la palabra <code>ADC</code> de 16 bits)</td>
+</tr>
+<tr>
+<td><code>DIDR0</code></td>
+<td><code>ADC5D:ADC0D</code></td>
+<td>Deshabilitar el buffer digital de los pines usados como analógicos (reduce consumo)</td>
+</tr>
+</tbody>
+</table>
+<p><code>analogRead()</code> de Arduino realiza exactamente esta secuencia: selecciona el canal en <code>ADMUX</code>, pone <code>ADSC</code> en 1, espera a que vuelva a 0 y lee <code>ADCL</code>/<code>ADCH</code> (<a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/" target="_blank">Arduino, <code>analogRead()</code></a>).</p>
+<h4 id="resolución-y-referencia-">Resolución y referencia <a href="#id-112-resolucin-y-referencia" id="id-112-resolucin-y-referencia"></a></h4>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mi>S</mi><mi>B</mi><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi>R</mi><mi>E</mi><mi>F</mi></mrow></msub><mn>1024</mn></mfrac><mtext>​​</mtext></mrow><annotation encoding="application/x-tex">LSB = \frac{V_{REF}}{1024}​​</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1024</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">F</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord">​​</span></span></span></span></span></p>
+<table>
+<thead>
+<tr>
+<th>Referencia</th>
+<th>Llamada Arduino</th>
+<th>Bits <code>REFS1:0</code></th>
+<th>LSB</th>
+<th>Resolución con LM35</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AVCC (≈ 5 V, por defecto)</td>
+<td><code>analogReference(DEFAULT)</code></td>
+<td><code>01</code></td>
+<td>4.88 mV</td>
+<td>0.49 °C</td>
+</tr>
+<tr>
+<td>Interna 1.1 V</td>
+<td><code>analogReference(INTERNAL)</code></td>
+<td><code>11</code></td>
+<td>1.07 mV</td>
+<td>0.11 °C</td>
+</tr>
+<tr>
+<td>Externa en AREF</td>
+<td><code>analogReference(EXTERNAL)</code></td>
+<td><code>00</code></td>
+<td>V<sub>AREF</sub>/1024</td>
+<td>Depende de V<sub>AREF</sub></td>
+</tr>
+</tbody>
+</table>
+<p>La documentación oficial de <code>analogReference()</code> advierte que no debe aplicarse un voltaje externo en AREF mientras se usa una referencia interna, porque se cortocircuitaría la referencia activa con el voltaje externo y puede dañarse el microcontrolador (<a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference/" target="_blank">Arduino, <code>analogReference()</code></a>). La referencia interna de 1.1 V tiene tolerancia de 1.0 V a 1.2 V entre piezas (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P, características eléctricas</a>): mejora la resolución, pero <strong>exige calibrar</strong> su valor real en cada placa. Tras cambiar de referencia, las primeras conversiones pueden ser erróneas y deben descartarse.</p>
+<h4 id="entradas-digitales-y-umbrales-">Entradas digitales y umbrales <a href="#id-113-entradas-digitales-y-umbrales" id="id-113-entradas-digitales-y-umbrales"></a></h4>
+<p>Los sensores con salida binaria (PIR, inductivos adaptados, final de carrera, salida comparador de módulos LDR) se leen con <code>digitalRead()</code> o con el registro <code>PINx</code>. Puntos clave: configurar el pin como entrada en <code>DDRx</code>; activar el pull-up interno con <code>PORTx</code> cuando el sensor tenga salida de colector abierto; y aplicar antirrebote o histéresis por software cuando la señal sea ruidosa.</p>
+<h4 id="medición-de-pulsos-y-temporizadores-">Medición de pulsos y temporizadores <a href="#id-114-medicin-de-pulsos-y-temporizadores" id="id-114-medicin-de-pulsos-y-temporizadores"></a></h4>
+<p>Sensores como el HC-SR04 codifican la medición en la <strong>duración de un pulso</strong>. Dos estrategias:</p>
+<ol>
+<li><strong><code>pulseIn(pin, HIGH, timeout)</code>:</strong> función bloqueante que mide pulsos de 10 µs a 3 minutos y devuelve microsegundos, o 0 si se agota el tiempo (1 s por defecto). Su temporización se determinó empíricamente y puede mostrar errores en pulsos largos (<a href="https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/" target="_blank">Arduino, <code>pulseIn()</code></a>).</li>
+<li><strong>Captura de entrada del Timer1 (ICP1 = PB0 = pin digital 8):</strong> al detectar un flanco en ICP1, el hardware copia el valor de <code>TCNT1</code> en <code>ICR1</code> y activa la bandera <code>ICF1</code>. <code>ICES1</code> (en <code>TCCR1B</code>) selecciona flanco de subida o bajada, e <code>ICNC1</code> activa un cancelador de ruido que exige cuatro muestras iguales (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P, sección 16</a>). La medición es <strong>independiente de la CPU</strong> y tiene resolución de un ciclo del temporizador (0.5 µs con preescalador 8 a 16 MHz).</li>
+</ol>
+<h4 id="1-wire-">1-Wire <a href="#id-115-1-wire" id="id-115-1-wire"></a></h4>
+<p>El bus 1-Wire usa una sola línea con pull-up, de drenaje abierto. Cada transacción empieza con un <strong>pulso de reset</strong> del maestro (línea en bajo al menos 480 µs) y un <strong>pulso de presencia</strong> del esclavo; los bits se transmiten en ranuras de tiempo de al menos 60 µs, con un tiempo de recuperación mínimo de 1 µs entre ranuras y una resistencia de pull-up de aproximadamente 5 kΩ (4.7 kΩ en los diagramas), en las que el maestro baja la línea y el valor depende de cuánto tiempo permanece en bajo (<a href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf" target="_blank">Analog Devices, DS18B20</a>). En el ATmega328P no hay periférico 1-Wire: se implementa por software manipulando <code>DDRx</code> (soltar o forzar la línea) y leyendo <code>PINx</code>, que es exactamente lo que hace la biblioteca <a href="https://github.com/PaulStoffregen/OneWire" target="_blank">OneWire</a>.</p>
+<h4 id="i²c-twi-">I²C (TWI) <a href="#id-116-ic-twi" id="id-116-ic-twi"></a></h4>
+<p>I²C es un bus síncrono de dos líneas (SDA y SCL) de drenaje abierto con resistencias de pull-up, direcciones de 7 bits, condiciones de START y STOP, y un bit de reconocimiento (ACK/NACK) tras cada byte (<a href="https://www.ti.com/lit/an/sbaa565/sbaa565.pdf" target="_blank">TI, A Basic Guide to I2C, SBAA565</a>; <a href="https://www.ti.com/lit/an/slva704/slva704.pdf" target="_blank">TI, Understanding the I2C Bus, SLVA704</a>). En la Arduino Uno, SDA es A4 (PC4) y SCL es A5 (PC5) (<a href="https://content.arduino.cc/assets/Pinout-UNOrev3_latest.pdf" target="_blank">Arduino, pinout de la UNO R3</a>); la biblioteca <code>Wire</code> lo maneja a alto nivel (<a href="https://docs.arduino.cc/language-reference/en/functions/communication/wire/" target="_blank">Arduino, Wire</a>).</p>
+<p>En el ATmega328P, el periférico se llama <strong>TWI</strong> (<em>2-wire Serial Interface</em>) y se controla con cuatro registros:</p>
+<table><thead><tr><th width="100">Registro</th><th>Función</th></tr></thead><tbody><tr><td><code>TWBR</code></td><td>Divisor de la frecuencia de SCL</td></tr><tr><td><code>TWSR</code></td><td>Estado del bus (bits 7:3) y preescalador (<code>TWPS1:0</code>)</td></tr><tr><td><code>TWCR</code></td><td>Control: <code>TWINT</code>, <code>TWEA</code>, <code>TWSTA</code>, <code>TWSTO</code>, <code>TWEN</code></td></tr><tr><td><code>TWDR</code></td><td>Byte de dato o dirección a transmitir o recibido</td></tr></tbody></table>
+
+<p>La frecuencia de SCL es <em>f</em><sub><em>SCL</em></sub><em> = f</em><sub><em>CPU</em></sub><em> / (16+2⋅TWBR⋅ Preescalador)</em> (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P, sección 22</a>). Con 16 MHz, preescalador 1 y <code>TWBR</code> = 72 se obtienen 100 kHz (modo estándar).</p>
+<h4 id="spi-">SPI <a href="#id-117-spi" id="id-117-spi"></a></h4>
+<p>SPI usa cuatro líneas (SCK, MOSI, MISO y SS/CS), es full-duplex y más rápido que I²C, con una línea de selección por dispositivo (<a href="https://docs.arduino.cc/language-reference/en/functions/communication/SPI/" target="_blank">Arduino, SPI</a>). En la Uno: SCK = D13 (PB5), MISO = D12 (PB4), MOSI = D11 (PB3), SS = D10 (PB2) (<a href="https://content.arduino.cc/assets/Pinout-UNOrev3_latest.pdf" target="_blank">Arduino, pinout</a>). Sensores típicos: MAX6675 (sólo lectura), BME280 en modo SPI (hasta 10 MHz).</p>
+<h4 id="resumen-de-interfaces-">Resumen de interfaces <a href="#id-118-resumen-de-interfaces" id="id-118-resumen-de-interfaces"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Interfaz</th>
+<th>Líneas</th>
+<th>Sensores del tema</th>
+<th>Función Arduino</th>
+<th>Registros ATmega328P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analógica</td>
+<td>1 (+ GND)</td>
+<td>LM35, NTC, LDR, MPX5010, GP2Y0A21, MQ-2</td>
+<td><code>analogRead()</code></td>
+<td><code>ADMUX</code> / <code>ADCSRA</code> / <code>ADC</code></td>
+</tr>
+<tr>
+<td>Digital binaria</td>
+<td>1</td>
+<td>PIR, inductivos adaptados</td>
+<td><code>digitalRead()</code></td>
+<td><code>DDRx</code> / <code>PINx</code> / <code>PORTx</code></td>
+</tr>
+<tr>
+<td>Ancho de pulso</td>
+<td>2 (TRIG, ECHO)</td>
+<td>HC-SR04</td>
+<td><code>pulseIn()</code></td>
+<td><code>TCCR1B</code> / <code>ICR1</code> / <code>TIMSK1</code></td>
+</tr>
+<tr>
+<td>1-Wire</td>
+<td>1 + pull-up</td>
+<td>DS18B20</td>
+<td>biblioteca <code>OneWire</code></td>
+<td><code>DDRx</code> / <code>PINx</code> por software</td>
+</tr>
+<tr>
+<td>Un hilo propietario</td>
+<td>1 + pull-up</td>
+<td>DHT22</td>
+<td>biblioteca <code>DHT</code></td>
+<td><code>DDRx</code> / <code>PINx</code> por software</td>
+</tr>
+<tr>
+<td>I²C</td>
+<td>2 + pull-ups</td>
+<td>BME280, MPU-6050</td>
+<td><code>Wire</code></td>
+<td><code>TWBR</code> / <code>TWCR</code> / <code>TWSR</code> / <code>TWDR</code></td>
+</tr>
+<tr>
+<td>SPI</td>
+<td>4</td>
+<td>MAX6675, BME280 (SPI)</td>
+<td><code>SPI</code></td>
+<td><code>SPCR</code> / <code>SPSR</code> / <code>SPDR</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="calibración-y-análisis-de-error-">Calibración y análisis de error <a href="#id-12-calibracin-y-anlisis-de-error" id="id-12-calibracin-y-anlisis-de-error"></a></h3>
+<h4 id="error-absoluto-relativo-y-tipos-de-error-">Error absoluto, relativo y tipos de error <a href="#id-121-error-absoluto-relativo-y-tipos-de-error" id="id-121-error-absoluto-relativo-y-tipos-de-error"></a></h4>
+<ul>
+<li><strong>Error absoluto:</strong> <em>e=x</em><sub><em>medido</em></sub><em>−x</em><sub><em>referencia</em></sub><em>​ (con signo y unidades).</em></li>
+<li><strong>Error relativo porcentual:</strong> e<sub>%</sub>=100 |e| / |x<sub>referencia</sub>|. No tiene sentido cerca de cero (por ejemplo, a 0 °C); en esos casos se reporta error absoluto o error respecto del span (% FS).</li>
+<li><strong>Error sistemático:</strong> se repite en el mismo sentido (offset, ganancia, referencia del ADC mal supuesta); se corrige con calibración.</li>
+<li><strong>Error aleatorio:</strong> varía de una lectura a otra (ruido); se reduce promediando y se cuantifica con la desviación estándar.</li>
+</ul>
+<h4 id="incertidumbre-de-medición-">Incertidumbre de medición <a href="#id-122-incertidumbre-de-medicin" id="id-122-incertidumbre-de-medicin"></a></h4>
+<p>La <em>Guía para la expresión de la incertidumbre de medida</em> (GUM) distingue evaluaciones <strong>Tipo A</strong> (estadísticas, a partir de mediciones repetidas) y <strong>Tipo B</strong> (a partir de otra información: hoja de datos, resolución, certificado de calibración) (<a href="https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf" target="_blank">BIPM, JCGM 100:2008, GUM</a>). Para el desarrollo de las actividades se aplica una versión simplificada:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mi>A</mi></msub><mo>=</mo><mfrac><mi>s</mi><msqrt><mi>n</mi></msqrt></mfrac><mspace width="2em"></mspace><msub><mi>u</mi><mrow><mi>r</mi><mi>e</mi><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mtext>LSB</mtext><msqrt><mn>12</mn></msqrt></mfrac><mspace width="2em"></mspace><msub><mi>u</mi><mrow><mi>d</mi><mi>s</mi></mrow></msub><mo>=</mo><mfrac><mi>a</mi><msqrt><mn>3</mn></msqrt></mfrac><mspace width="2em"></mspace><msub><mi>u</mi><mi>c</mi></msub><mo>=</mo><msqrt><mrow><msubsup><mi>u</mi><mi>A</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mrow><mi>r</mi><mi>e</mi><mi>s</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mrow><mi>d</mi><mi>s</mi></mrow><mn>2</mn></msubsup></mrow></msqrt></mrow><annotation encoding="application/x-tex">u_A = \frac{s}{\sqrt{n}} \qquad u_{res} = \frac{\text{LSB}}{\sqrt{12}} \qquad u_{ds} = \frac{a}{\sqrt{3}} \qquad u_c = \sqrt{u_A^2 + u_{res}^2 + u_{ds}^2}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0376em;vertical-align:-0.93em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.3097em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8003em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord mathnormal">n</span></span></span><span style="top:-2.7603em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewbox="0 0 400000 1080" preserveaspectratio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2397em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.93em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">es</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2903em;vertical-align:-0.93em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.2028em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">12</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewbox="0 0 400000 1080" preserveaspectratio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord">LSB</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.93em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0376em;vertical-align:-0.93em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.2028em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewbox="0 0 400000 1080" preserveaspectratio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">a</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.93em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.84em;vertical-align:-0.5588em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2812em;"><span class="svg-align" style="top:-3.8em;"><span class="pstrut" style="height:3.8em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.4065em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2935em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">es</span></span></span></span><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.3987em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">s</span></span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3013em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.2412em;"><span class="pstrut" style="height:3.8em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.88em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.88em" viewbox="0 0 400000 1944" preserveaspectratio="xMinYMin slice"><path d="M983 90
+l0 -0
+c4,-6.7,10,-10,18,-10 H400000v40
+H1013.1s-83.4,268,-264.1,840c-180.7,572,-277,876.3,-289,913c-4.7,4.7,-12.7,7,-24,7
+s-12,0,-12,0c-1.3,-3.3,-3.7,-11.7,-7,-25c-35.3,-125.3,-106.7,-373.3,-214,-744
+c-10,12,-21,25,-33,39s-32,39,-32,39c-6,-5.3,-15,-14,-27,-26s25,-30,25,-30
+c26.7,-32.7,52,-63,76,-91s52,-60,52,-60s208,722,208,722
+c56,-175.3,126.3,-397.3,211,-666c84.7,-268.7,153.8,-488.2,207.5,-658.5
+c53.7,-170.3,84.5,-266.8,92.5,-289.5z
+M1001 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.5588em;"><span></span></span></span></span></span></span></span></span></span></p>
+<p>donde <em>s</em> es la desviación estándar de <em>n</em> lecturas, <em>LSB</em> es la resolución del sistema y <em>a</em> es el semiintervalo del error máximo de la hoja de datos (distribución rectangular). Se reporta <em>x = x̄ ± 2u</em><sub><em>c</em></sub> (factor de cobertura k = 2, ≈ 95 %).</p>
+<h4 id="calibración-">Calibración <a href="#id-123-calibracin" id="id-123-calibracin"></a></h4>
+<ol>
+<li><strong>Un punto (corrección de offset):</strong> se mide un valor de referencia y se resta la diferencia: x<sub>corr</sub> = x<sub>medido</sub>−e<sub>0</sub>​.</li>
+<li><strong>Dos puntos (offset y ganancia):</strong> con dos referencias (m<sub>1</sub>,r<sub>1</sub>) y (m<sub>2</sub>,r<sub>2</sub>): x<sub>corr</sub>=r<sub>1</sub>+(x<sub>medido</sub>−m<sub>1</sub>) ((r<sub>2</sub>−r<sub>1</sub>)/(m<sub>2</sub>​−m<sub>1​</sub>)​​. Arduino ofrece un ejemplo oficial de calibración de mínimos y máximos durante el arranque (<a href="https://docs.arduino.cc/built-in-examples/analog/Calibration/" target="_blank">Arduino, ejemplo Calibration</a>).</li>
+<li><strong>Multipunto (regresión):</strong> con N pares se ajusta por mínimos cuadrados una recta (<em>y = ax + b</em>) o un polinomio; se reporta el coeficiente de determinación R<sup>2</sup> y el error residual máximo.</li>
+<li><strong>Linealización:</strong> para sensores no lineales (NTC, GP2Y0A21), se usa el modelo físico (ecuación Beta) o una tabla de búsqueda con interpolación.</li>
+</ol>
+<p><strong>Referencias prácticas de temperatura</strong> en laboratorio escolar: un baño de agua con hielo picado y agua (≈ 0 °C, sólo útil para sensores que midan esa temperatura, como NTC o DS18B20; no para el LM35 en circuito básico), agua tibia agitada y un termómetro de referencia (DS18B20 o termómetro digital con certificado). Para distancia: cinta métrica y una superficie plana perpendicular. Para presión: el dato de una estación meteorológica cercana <strong>reducido a la altitud local</strong>.</p>
+<h4 id="propagación-del-error-en-la-cadena-de-medición-">Propagación del error en la cadena de medición <a href="#id-124-propagacin-del-error-en-la-cadena-de-medicin" id="id-124-propagacin-del-error-en-la-cadena-de-medicin"></a></h4>
+<p>Ejemplo con el LM35 a 25 °C y referencia AVCC sin medir: si se supone V<sub>REF</sub>​=5.00 V pero la placa alimentada por USB tiene 4.80 V, todas las lecturas quedan escaladas por 4.80/5.00, es decir, un error de −4 %, que a 25 °C equivale a −1.0 °C, <strong>el doble del error del sensor</strong>. Moraleja: medir y declarar V<sub>REF</sub>​, o usar una referencia estable y calibrada.</p>
+<h3 id="criterios-de-selección-y-panorama-de-fabricantes-">Criterios de selección y panorama de fabricantes <a href="#id-13-criterios-de-seleccin-y-panorama-de-fabricantes" id="id-13-criterios-de-seleccin-y-panorama-de-fabricantes"></a></h3>
+<h4 id="proceso-de-selección-">Proceso de selección <a href="#id-131-proceso-de-seleccin" id="id-131-proceso-de-seleccin"></a></h4>
+<ol>
+<li><strong>Mensurando y rango:</strong> ¿qué se mide y entre qué valores, incluyendo los casos extremos?</li>
+<li><strong>Exactitud y resolución requeridas por la aplicación</strong> (no las máximas disponibles).</li>
+<li><strong>Dinámica:</strong> tiempo de respuesta y frecuencia de muestreo necesarios.</li>
+<li><strong>Interfaz eléctrica:</strong> voltaje de alimentación (3.3 V o 5 V), tipo de salida, protocolo, pines disponibles en el MCU.</li>
+<li><strong>Entorno:</strong> temperatura, humedad, polvo, vibración, contacto con líquidos, interferencia electromagnética.</li>
+<li><strong>Consumo</strong>, especialmente en sistemas con batería (modos de reposo, forzado o continuo).</li>
+<li><strong>Costo, disponibilidad y ciclo de vida</strong>: piezas en producción, segundo proveedor, módulos de laboratorio disponibles localmente.</li>
+<li><strong>Documentación y ecosistema:</strong> hoja de datos completa, notas de aplicación, bibliotecas mantenidas.</li>
+</ol>
+<h4 id="matriz-de-decisión-de-ejemplo-">Matriz de decisión de ejemplo <a href="#id-132-matriz-de-decisin-de-ejemplo" id="id-132-matriz-de-decisin-de-ejemplo"></a></h4>
+<p>Caso: estación de monitoreo ambiental de aula (temperatura y humedad), alimentada por USB, con registro cada minuto.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Peso</th>
+<th>DHT22</th>
+<th>BME280 (módulo)</th>
+<th>SHT31 (módulo)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exactitud de HR</td>
+<td>25 %</td>
+<td>4</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Exactitud de temperatura</td>
+<td>20 %</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Interfaz estándar y facilidad con Arduino</td>
+<td>20 %</td>
+<td>3</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Variables adicionales (presión)</td>
+<td>15 %</td>
+<td>1</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Costo y disponibilidad local</td>
+<td>20 %</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Puntaje ponderado (sobre 5)</strong></td>
+<td><strong>100 %</strong></td>
+<td><strong>3.55</strong></td>
+<td><strong>4.10</strong></td>
+<td><strong>4.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Escala de 1 (deficiente) a 5 (excelente). Los puntajes son ilustrativos y deben justificarse con las hojas de datos: DHT22 ±2 %HR y protocolo propietario (<a href="https://cdn-shop.adafruit.com/datasheets/Digital+humidity+and+temperature+sensor+AM2302.pdf" target="_blank">AM2302/DHT22</a>); BME280 ±3 %HR, I²C/SPI y presión (<a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf" target="_blank">Bosch Sensortec, BME280</a>); SHT31 I²C (<a href="https://sensirion.com/products/catalog/SHT31-DIS-B" target="_blank">Sensirion, SHT31</a>). La matriz muestra que <strong>la mejor opción depende de los pesos</strong>: si la presión no importa y se prioriza la exactitud de HR, gana el SHT31.</p>
+<h4 id="panorama-de-fabricantes-">Panorama de fabricantes <a href="#id-133-panorama-de-fabricantes" id="id-133-panorama-de-fabricantes"></a></h4>
+<p>A diferencia del mercado de microcontroladores analizado en el Tema 1, el mercado de sensores está muy fragmentado por tecnología y no existe una clasificación única pública. La referencia más citada para el segmento de <strong>sensores MEMS</strong> (inerciales, presión, micrófonos, ambientales) es Yole Group: según su informe <em>Status of the MEMS Industry 2025</em>, el mercado MEMS sumó 15 400 millones de dólares en 2024 (+5 % anual); Bosch fue el líder con 2 000 millones de dólares en ingresos MEMS; Broadcom y Qorvo (MEMS de RF) ocuparon el segundo y tercer lugar; TDK el cuarto, por sus sensores de movimiento en electrónica de consumo; y STMicroelectronics el sexto (<a href="https://www.yolegroup.com/press-release/mems-market-regains-momentum-leading-companies-bosch-stmicroelectronics-and-tdk-navigate-the-post-inventory-growth-era/" target="_blank">Yole Group, MEMS market regains momentum, 2025</a>). Yole señala además que se enviaron más de 31 000 millones de sensores en 2024 y que el mercado de consumo representa el 89 % del volumen (<a href="https://www.yolegroup.com/strategy-insights/bringing-intelligence-closer-to-sensors-the-emergence-of-smart-sensors/" target="_blank">Yole Group, smart sensors</a>). Estas cifras se refieren sólo a MEMS y no deben extrapolarse a todo el mercado de sensores.</p>
+<table>
+<thead>
+<tr>
+<th>Fabricante</th>
+<th>Sensores representativos citados en este tema</th>
+<th>Fuente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bosch Sensortec</td>
+<td>BME280, BMP280 (ambientales y presión)</td>
+<td><a href="https://www.bosch-sensortec.com/products/environmental-sensors/humidity-sensors-bme280/" target="_blank">BME280</a></td>
+</tr>
+<tr>
+<td>TDK InvenSense</td>
+<td>MPU-6050 (IMU)</td>
+<td><a href="https://product.tdk.com/en/search/sensor/mortion-inertial/imu/info?part_no=MPU-6050" target="_blank">TDK, MPU-6050</a></td>
+</tr>
+<tr>
+<td>Texas Instruments</td>
+<td>LM35, DRV5053, amplificadores de acondicionamiento</td>
+<td><a href="https://www.ti.com/lit/ds/symlink/lm35.pdf" target="_blank">TI, LM35</a></td>
+</tr>
+<tr>
+<td>Analog Devices (Maxim)</td>
+<td>DS18B20, MAX6675</td>
+<td><a href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf" target="_blank">Analog Devices, DS18B20</a></td>
+</tr>
+<tr>
+<td>NXP</td>
+<td>MPX5010 (presión)</td>
+<td><a href="https://www.mouser.com/datasheet/2/302/MPX5010-3139395.pdf" target="_blank">NXP, MPX5010</a></td>
+</tr>
+<tr>
+<td>Vishay</td>
+<td>NTCLE100E3, BPW34, TEMT6000</td>
+<td><a href="https://www.vishay.com/docs/29049/ntcle100.pdf" target="_blank">Vishay, NTCLE100E3</a></td>
+</tr>
+<tr>
+<td>Sensirion</td>
+<td>SHT31 (humedad y temperatura)</td>
+<td><a href="https://sensirion.com/products/catalog/SHT31-DIS-B" target="_blank">Sensirion, SHT31</a></td>
+</tr>
+<tr>
+<td>Sharp</td>
+<td>GP2Y0A21YK0F (distancia IR)</td>
+<td><a href="https://global.sharp/products/device/lineup/data/pdf/datasheet/gp2y0a21yk_e.pdf" target="_blank">Sharp</a></td>
+</tr>
+<tr>
+<td>Omron</td>
+<td>Proximidad inductiva y capacitiva industrial</td>
+<td><a href="https://www.ia.omron.com/data_pdf/guide/41/proximity_tg_e_6_2.pdf" target="_blank">Omron</a></td>
+</tr>
+</tbody>
+</table>
+<p>Módulos como el HC-SR04, el HC-SR501, el DHT22 y la serie MQ provienen de fabricantes de módulos con documentación limitada; para fines didácticos son adecuados, pero en un diseño profesional se prefiere un componente con hoja de datos completa del fabricante del elemento sensor.</p>
 
                                 
                                 </section>
@@ -699,7 +1083,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"2.5 Prácticas","level":"1.3.6","depth":2,"next":{"title":"2.6 Evaluaciones","level":"1.3.7","depth":2,"path":"chapters/capitulo2/2.6-evaluaciones.md","ref":"chapters/capitulo2/2.6-evaluaciones.md","articles":[]},"previous":{"title":"2.4 Proximidad","level":"1.3.5","depth":2,"path":"chapters/capitulo2/2.4-proximidad.md","ref":"chapters/capitulo2/2.4-proximidad.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo2/2.5-practicas.md","mtime":"2026-12-01T20:46:05.994Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-01T20:47:15.045Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"2.5 Prácticas","level":"1.3.6","depth":2,"next":{"title":"2.6 Evaluaciones","level":"1.3.7","depth":2,"path":"chapters/capitulo2/2.6-evaluaciones.md","ref":"chapters/capitulo2/2.6-evaluaciones.md","articles":[]},"previous":{"title":"2.4 Proximidad","level":"1.3.5","depth":2,"path":"chapters/capitulo2/2.4-proximidad.md","ref":"chapters/capitulo2/2.4-proximidad.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo2/2.5-practicas.md","mtime":"2026-12-01T23:14:56.275Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-01T23:16:27.195Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
