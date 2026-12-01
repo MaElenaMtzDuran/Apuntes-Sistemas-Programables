@@ -659,9 +659,104 @@
                                 
                                 <h1 id="22-temperatura">2.2 Temperatura</h1>
 <h3 id="221-tipos">2.2.1 Tipos</h3>
+<p>Los principales tipos para sistemas programables son: <strong>termistores</strong> (NTC y PTC, resistivos de semiconductor), <strong>RTD</strong> (detectores de temperatura resistivos de metal, por ejemplo Pt100), <strong>sensores de silicio analógicos</strong> (LM35, LMT86), <strong>sensores de silicio digitales</strong> (DS18B20, sensores I²C integrados en BME280 o SHT31), <strong>termopares</strong> (termoeléctricos, activos) y <strong>sensores sin contacto</strong> (termopilas infrarrojas). La guía de TI sobre termopares compara estos sensores y señala que el termopar es algo menos exacto que el RTD, pero cubre un rango de temperatura mucho mayor (<a href="https://www.ti.com/lit/an/sbaa274/sbaa274.pdf" target="_blank">TI, A Basic Guide to Thermocouple Measurements, SBAA274</a>).</p>
 <h3 id="222-funcionamiento">2.2.2 Funcionamiento</h3>
+<h4 id="termistor-ntc-">Termistor NTC <a href="#id-42-termistor-ntc" id="id-42-termistor-ntc"></a></h4>
+<p>Un NTC es un semiconductor cerámico cuya resistencia disminuye al aumentar la temperatura. Su relación es fuertemente no lineal y suele modelarse con la ecuación Beta:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mi>T</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><msub><mi>T</mi><mn>0</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>B</mi></mfrac><mi>l</mi><mi>n</mi><mrow><mo stretchy="false">(</mo><mfrac><msub><mi>R</mi><mi>T</mi></msub><msub><mi>R</mi><mn>0</mn></msub></mfrac><mo stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\frac{1}{T} = \frac{1}{T_0} + \frac{1}{B} ln {(\frac{R_T}{R_0})}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1574em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.1963em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">n</span><span class="mord"><span class="mopen">(</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose">)</span></span></span></span></span></span></p>
+<p>donde T y T<sub>0</sub> están en kelvin,  <em>R</em><sub>0</sub>​ es la resistencia a T<sub>0</sub>​ = 298.15 K (25 °C) y B es la constante del material. Para mayor exactitud en rangos amplios se usa la ecuación de Steinhart-Hart, de tres o más coeficientes; la hoja de datos de Vishay proporciona sus coeficientes para cada valor de B (<a href="https://www.vishay.com/docs/29049/ntcle100.pdf" target="_blank">Vishay, NTCLE100E3</a>).</p>
+<figure><img src="../../.gitbook/assets/image (3).png" alt="" width="291"></img><figcaption><p><strong>Imagen 2.8.</strong> Termistor NTC en encapsulado de gota de epoxi con terminales aislados, el formato más común para medir temperatura con un divisor de voltaje. Fotografía: Ansgar Hellwig, <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.en" target="_blank">CC BY-SA 2.0 DE</a>, vía <a href="https://commons.wikimedia.org/wiki/File:NTC_bead.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<h4 id="lm35-sensor-analógico-de-silicio-">LM35: sensor analógico de silicio <a href="#id-43-lm35-sensor-analgico-de-silicio" id="id-43-lm35-sensor-analgico-de-silicio"></a></h4>
+<p>El LM35 es un circuito integrado cuya salida es un voltaje lineal proporcional a la temperatura en grados Celsius: <strong>10 mV/°C</strong>, con 0 V a 0 °C en el circuito básico. Aprovecha la dependencia térmica del voltaje base-emisor de transistores de silicio y la calibra de fábrica (<a href="https://www.ti.com/lit/ds/symlink/lm35.pdf" target="_blank">TI, LM35</a>).</p>
+<figure><img src="../../.gitbook/assets/image (4).png" alt="" width="302"></img><figcaption><p><strong>Imagen 2.9.</strong> Sensor de temperatura LM35 en encapsulado TO-92, el que se usa en la Práctica 1. Fotografía: Nevit Dilmen, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:LM35_temperature_sensor_semiconductor_thermometer_1480374_5_6_HDR_enhancer.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<h4 id="ds18b20-sensor-digital-1-wire">DS18B20: sensor digital 1-Wire</h4>
+<p>Integra el sensor, un ADC configurable y la lógica de bus <strong>1-Wire</strong>: un solo conductor de datos (DQ) más tierra, con resistencia de pull-up (4.7 kΩ en los diagramas del fabricante). Cada dispositivo tiene un <strong>código ROM único de 64 bits</strong> (familia 28h, número de serie de 48 bits y CRC de 8 bits), lo que permite conectar varios sensores en el mismo pin. Puede operar con alimentación externa o en modo <strong>parásito</strong>, tomando energía de la línea de datos con VDD a tierra (<a href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf" target="_blank">Analog Devices, DS18B20</a>).</p>
+<figure><img src="../../.gitbook/assets/image (5).png" alt="" width="375"></img><figcaption><p><strong>Imagen 2.10.</strong> DS18B20 en sonda de acero inoxidable sumergible, con los tres conductores (VDD, DQ y GND) del bus 1-Wire. Fotografía: Leonardo Postay, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Sensor_DS18B20.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<h4 id="termopar-">Termopar <a href="#id-45-termopar" id="id-45-termopar"></a></h4>
+<p>Dos metales distintos unidos en un extremo (unión caliente) generan un voltaje que depende de la diferencia de temperatura respecto de la unión fría (efecto Seebeck). Es un <strong>sensor activo</strong>. Como sólo mide diferencias, requiere <strong>compensación de unión fría</strong>: medir la temperatura de la unión fría con otro sensor y sumarla (<a href="https://www.ti.com/lit/an/sbaa274/sbaa274.pdf" target="_blank">TI, SBAA274</a>).</p>
+<figure><img src="../../.gitbook/assets/image (6).png" alt="" width="375"></img><figcaption><p><strong>Imagen 2.11.</strong> Termopar tipo K con la unión de medición expuesta en el extremo. Fotografía: Harke, dominio público, vía <a href="https://commons.wikimedia.org/wiki/File:Thermocouple_K_(1).jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/image (7).png" alt="" width="336"></img><figcaption><p><strong>Imagen 2.12.</strong> Módulo con el convertidor MAX6675 para termopar tipo K (izquierda) junto al circuito MAX31855K, su sucesor. Fotografía: Xyz00030280, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:MAX6675_and_Chip_max31855K_for_termocouple_measurement.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
 <h3 id="223-características">2.2.3 Características</h3>
+<ul>
+<li>Para el  <strong>NTCLE100E3103.</strong> R25 = 10 kΩ con tolerancia de 2 %, 3 % o 5 %, y B25/85 = 3977 K con tolerancia de 0.75 % (<a href="https://www.vishay.com/docs/29049/ntcle100.pdf" target="_blank">Vishay, NTCLE100E3</a>). Es económico, muy sensible (≈ −4.4 %/K a 25 °C) y pequeño, pero no lineal, sujeto a <strong>autocalentamiento</strong> si la corriente de excitación es alta, y con intercambiabilidad limitada por su tolerancia.</li>
+<li>El <strong>LM35</strong> tiene un rango de −55 °C a 150 °C (con el circuito de rango completo); exactitud garantizada de 0.5 °C a 25 °C; consumo de 60 µA; autocalentamiento de 0.08 °C en aire quieto; alimentación de 4 V a 30 V (<a href="https://www.ti.com/lit/ds/symlink/lm35.pdf" target="_blank">TI, LM35</a>). Importante: con el <strong>circuito básico</strong> (sin fuente negativa) sólo mide de 2 °C hacia arriba, porque la salida no puede bajar de 0 V.</li>
+<li>Para el sensor <strong>DS18B20</strong> se tiene una exactitud de ±0.5 °C entre −10 °C y +85°C; resolución programable de 9 a 12 bits (0.5 °C a 0.0625 °C); tiempo de conversión de 93.75 ms (9 bits) a 750 ms (12 bits); alimentación de 3.0 V a 5.5 V (<a href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf" target="_blank">Analog Devices, DS18B20</a>).</li>
+<li>Para un termopar del tipo K (cromel-alumel) cubre de −270 °C a 1370 °C con un coeficiente Seebeck de 39.48 µV/°C a 0 °C (<a href="https://www.ti.com/lit/an/sbaa274/sbaa274.pdf" target="_blank">TI, SBAA274, tabla 1-1</a>). Las tablas de referencia oficiales voltaje-temperatura (ITS-90) las publica el NIST (<a href="https://srdata.nist.gov/its90/main/" target="_blank">NIST ITS-90 Thermocouple Database</a>). Con ≈ 40 µV/°C, el ADC de 10 bits a 5 V (4.9 mV/LSB) no puede leer un termopar directamente: equivaldría a ≈ 120 °C por LSB.</li>
+</ul>
 <h3 id="224-modo-de-comunicación">2.2.4 Modo de comunicación</h3>
+<ul>
+<li>El <strong>NTCLE100E3103</strong> es analógico resistivo: requiere un divisor de voltaje y el ADC del microcontrolador. TI documenta el circuito de un NTC en divisor con ADC de una entrada y analiza el error por la tolerancia de la resistencia fija y la referencia (<a href="https://www.ti.com/lit/an/sbaa338/sbaa338.pdf" target="_blank">TI, Monitoring NTC Thermistor Circuit With Single-Ended ADC, SBAA338</a>).</li>
+<li>El <strong>LM35</strong> es analógico en voltaje, de baja impedancia de salida, compatible directo con el ADC del ATmega328P (que está optimizado para fuentes de 10 kΩ o menos, apartado 11.1). Se utilizará en una de las prácticas.</li>
+<li>Para el sensor <strong>DS18B20</strong> la comunicación es digital serie 1-Wire con temporizaciones de microsegundos (reset, presencia, escritura y lectura de bits), apartado 11.5. En Arduino se usan las bibliotecas <a href="https://github.com/PaulStoffregen/OneWire" target="_blank">OneWire</a> y <a href="https://github.com/milesburton/Arduino-Temperature-Control-Library" target="_blank">DallasTemperature</a>. </li>
+<li>Para un termopar se usa un convertidor dedicado como el MAX6675: compensación de unión fría integrada, salida de 12 bits con resolución de 0.25 °C de 0 °C a +1024 °C, interfaz <strong>SPI de sólo lectura</strong>, conversión típica de 0.17 s y alimentación de 3.0 V a 5.5 V (<a href="https://www.analog.com/media/en/technical-documentation/data-sheets/MAX6675.pdf" target="_blank">Analog Devices, MAX6675</a>).</li>
+</ul>
+<h3 id="comparativa-de-sensores-de-temperatura-">Comparativa de sensores de temperatura <a href="#id-46-comparativa-de-sensores-de-temperatura" id="id-46-comparativa-de-sensores-de-temperatura"></a></h3>
+<table>
+<thead>
+<tr>
+<th>Sensor</th>
+<th>Tipo</th>
+<th>Rango</th>
+<th>Exactitud típica</th>
+<th>Salida / comunicación</th>
+<th>Ventaja</th>
+<th>Limitación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NTC 10 kΩ (NTCLE100E3)</td>
+<td>Pasivo resistivo</td>
+<td>−40 a 125 °C</td>
+<td>Depende de tolerancia (2 %–5 %) y de la calibración</td>
+<td>Analógica (divisor + ADC)</td>
+<td>Muy sensible, barato</td>
+<td>No lineal, autocalentamiento</td>
+</tr>
+<tr>
+<td>LM35</td>
+<td>Silicio analógico</td>
+<td>−55 a 150 °C</td>
+<td>±0.5 °C a 25 °C (LM35A)</td>
+<td>Analógica 10 mV/°C</td>
+<td>Lineal, sin calibración inicial</td>
+<td>Circuito básico sólo ≥ 2 °C</td>
+</tr>
+<tr>
+<td>DS18B20</td>
+<td>Silicio digital</td>
+<td>−55 a 125 °C</td>
+<td>±0.5 °C (−10 a 85 °C)</td>
+<td>Digital 1-Wire</td>
+<td>Varios sensores en un pin</td>
+<td>Conversión lenta a 12 bits</td>
+</tr>
+<tr>
+<td>BME280 (canal T)</td>
+<td>Silicio digital</td>
+<td>−40 a 85 °C</td>
+<td>±0.5 °C (0 a 65 °C)</td>
+<td>Digital I²C / SPI</td>
+<td>Integra P y HR</td>
+<td>3.3 V; autocalentamiento en modo continuo</td>
+</tr>
+<tr>
+<td>Termopar K + MAX6675</td>
+<td>Activo termoeléctrico + convertidor</td>
+<td>0 a 1024 °C (con MAX6675)</td>
+<td>Error de unión fría ±3 °C</td>
+<td>Digital SPI</td>
+<td>Altas temperaturas</td>
+<td>Exactitud moderada</td>
+</tr>
+</tbody>
+</table>
+<p>Fuentes: <a href="https://www.vishay.com/docs/29049/ntcle100.pdf" target="_blank">Vishay NTCLE100E3</a>, <a href="https://www.ti.com/lit/ds/symlink/lm35.pdf" target="_blank">TI LM35</a>, <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf" target="_blank">Analog Devices DS18B20</a>, <a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf" target="_blank">Bosch BME280</a>, <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/MAX6675.pdf" target="_blank">Analog Devices MAX6675</a>.</p>
 
                                 
                                 </section>
@@ -703,7 +798,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"2.2 Temperatura","level":"1.3.3","depth":2,"next":{"title":"2.3 Presión","level":"1.3.4","depth":2,"path":"chapters/capitulo2/2.3-presion.md","ref":"chapters/capitulo2/2.3-presion.md","articles":[]},"previous":{"title":"2.1 Ópticos","level":"1.3.2","depth":2,"path":"chapters/capitulo2/2.1-opticos.md","ref":"chapters/capitulo2/2.1-opticos.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo2/2.2-temperatura.md","mtime":"2026-11-30T21:24:40.408Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-11-30T21:26:00.199Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"2.2 Temperatura","level":"1.3.3","depth":2,"next":{"title":"2.3 Presión","level":"1.3.4","depth":2,"path":"chapters/capitulo2/2.3-presion.md","ref":"chapters/capitulo2/2.3-presion.md","articles":[]},"previous":{"title":"2.1 Ópticos","level":"1.3.2","depth":2,"path":"chapters/capitulo2/2.1-opticos.md","ref":"chapters/capitulo2/2.1-opticos.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo2/2.2-temperatura.md","mtime":"2026-12-01T20:46:05.994Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-01T20:47:15.045Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

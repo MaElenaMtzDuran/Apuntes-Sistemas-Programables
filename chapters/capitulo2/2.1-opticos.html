@@ -662,22 +662,71 @@
 <p>Los sensores ópticos convierten radiación luminosa (visible, infrarroja o ultravioleta) en una señal eléctrica. Tipos principales: <strong>fotorresistencias</strong> o LDR (fotoconductivas), <strong>fotodiodos</strong> (fotovoltaicos o fotoconductivos), <strong>fototransistores</strong>, <strong>sensores de luz ambiental integrados</strong> (con salida analógica o digital) y <strong>sensores ópticos de presencia o distancia</strong> (barreras, reflectivos y por triangulación infrarroja).</p>
 <h3 id="212-funcionamiento">2.1.2 Funcionamiento</h3>
 <h4 id="fotorresistencia-ldr-">Fotorresistencia (LDR) <a href="#id-52-fotorresistencia-ldr" id="id-52-fotorresistencia-ldr"></a></h4>
-<p>Material semiconductor (típicamente sulfuro de cadmio) cuya resistencia disminuye al aumentar la iluminación. Es pasivo: se conecta en un divisor de voltaje. Adafruit documenta que su resistencia puede variar desde cerca de 1 MΩ en oscuridad hasta cientos de ohms con luz intensa, que es lenta y que cada pieza varía considerablemente, por lo que <strong>sirve para detectar cambios de luz, no para medir luz con exactitud</strong> (<a href="https://learn.adafruit.com/photocells" target="_blank">Adafruit, Photocells</a>).</p>
+<p>Material semiconductor (típicamente sulfuro de cadmio) cuya resistencia disminuye al aumentar la iluminación. Es pasivo: se conecta en un divisor de voltaje. Adafruit documenta que su resistencia puede variar desde cerca de 1 MΩ en oscuridad hasta cientos de ohms con luz intensa, que es lenta y que cada pieza varía considerablemente, por lo que <strong>sirve para detectar cambios de luz, no para medir lux con exactitud</strong> (<a href="https://learn.adafruit.com/photocells" target="_blank">Adafruit, Photocells</a>). </p>
+<p>El lux es la unidad del Sistema Internacional (símbolo <strong>lx</strong>) que mide la iluminancia, es decir, la cantidad de luz que llega a una superficie por metro cuadrado (1 lux = 1 lumen/m²)</p>
 <figure><img src="../../.gitbook/assets/image (11).png" alt="" width="300"></img><figcaption><p><strong>Imagen 2.5</strong> Fotorresistencia (LDR) de sulfuro de cadmio; la pista en zigzag es el material fotoconductor. Fotografía: Nevit Dilmen, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:LDR_1480402_3_4_HDR_Enhancer.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
 
-<p><strong>Elección de la resistencia fija.</strong> Para máxima sensibilidad en un punto de operación, la resistencia fija del divisor debe ser cercana a la resistencia de la LDR en el nivel de luz de interés: </p>
-<p><span class="katex-error" title="ParseError: KaTeX parse error: Can't use function '$' in math mode at position 1: $̲" style="color:#cc0000">$</span>
-V<em>{out} = V</em>{in} \cdot \frac{R<em>{2}}{R</em>{1} + R_{2}}
-<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow></mrow><annotation encoding="application/x-tex"></annotation></semantics></math></span><span class="katex-html" aria-hidden="true"></span></span></span>$</p>
-<p>​​​ como compromiso para todo el rango.</p>
-<p><span class="katex-error" title="ParseError: KaTeX parse error: Can't use function '$' in math mode at position 1: $̲" style="color:#cc0000">$</span>R<em>{final} ≈ \sqrt{R</em>{min} R_{max}}<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow></mrow><annotation encoding="application/x-tex"></annotation></semantics></math></span><span class="katex-html" aria-hidden="true"></span></span></span>$</p>
-<h3 id="53-fotodiodo-">5.3 Fotodiodo <a href="#id-53-fotodiodo" id="id-53-fotodiodo"></a></h3>
-<p><strong>Funcionamiento.</strong> Unión PN en la que los fotones generan pares electrón-hueco. En <strong>modo fotovoltaico</strong> (sin polarización) genera corriente por sí mismo (sensor activo); en <strong>modo fotoconductivo</strong> (polarización inversa) responde más rápido. La corriente es muy lineal con la irradiancia y muy pequeña (µA), por lo que se convierte a voltaje con un <strong>amplificador de transimpedancia</strong> (amplificador operacional con resistencia de realimentación) (<a href="https://www.ti.com/lit/an/sboa092b/sboa092b.pdf" target="_blank">TI, Handbook of Operational Amplifier Applications, SBOA092B</a>).</p>
-<p><strong>Características (ejemplo BPW34).</strong> Fotodiodo PIN de silicio de alta velocidad y gran área sensible (7.5 mm²), sensible al visible y al infrarrojo cercano (<a href="https://www.vishay.com/docs/81521/bpw34.pdf" target="_blank">Vishay, BPW34</a>).</p>
-<h3 id="54-fototransistor-y-sensores-de-luz-ambiental-">5.4 Fototransistor y sensores de luz ambiental <a href="#id-54-fototransistor-y-sensores-de-luz-ambiental" id="id-54-fototransistor-y-sensores-de-luz-ambiental"></a></h3>
-<p>Un <strong>fototransistor</strong> amplifica internamente la fotocorriente (mayor sensibilidad, menor linealidad y velocidad). El <strong>TEMT6000</strong> de Vishay es un fototransistor NPN adaptado a la sensibilidad del ojo humano, usado como sensor de luz ambiental con una resistencia de carga en el emisor que produce un voltaje proporcional a la iluminancia (<a href="https://www.vishay.com/docs/81579/temt6000.pdf" target="_blank">Vishay, TEMT6000</a>). Los sensores integrados con salida digital (I²C) entregan directamente lux y se tratan como el BME280 de la Práctica 3.</p>
-<h3 id="213-características">2.1.3 Características</h3>
-<h3 id="214-modo-de-comunicación">2.1.4 Modo de comunicación</h3>
+<p><strong>Elección de la resistencia fija.</strong> Para máxima sensibilidad en un punto de operación, la resistencia fija del divisor debe ser cercana a la resistencia de la LDR en el nivel de luz de interés, como compromiso para todo el rango: </p>
+<figure><img src="../../.gitbook/assets/image.png" alt=""></img><figcaption></figcaption></figure>
+
+<h4 id="fotodiodo-">Fotodiodo <a href="#id-53-fotodiodo" id="id-53-fotodiodo"></a></h4>
+<p>Unión PN en la que los fotones generan pares electrón-hueco. En <strong>modo fotovoltaico</strong> (sin polarización) genera corriente por sí mismo (sensor activo); en <strong>modo fotoconductivo</strong> (polarización inversa) responde más rápido. La corriente es muy lineal con la irradiancia y muy pequeña (µA), por lo que se convierte a voltaje con un <strong>amplificador de transimpedancia</strong> (amplificador operacional con resistencia de realimentación) (<a href="https://www.ti.com/lit/an/sboa092b/sboa092b.pdf" target="_blank">TI, Handbook of Operational Amplifier Applications, SBOA092B</a>).</p>
+<figure><img src="../../.gitbook/assets/image (1).png" alt=""></img><figcaption><p>Imagen 2.6 Fotodiodo PIN BPW34 de Vishay; el área sensible es el cuadro oscuro central. Fotografía: Dantor, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Bpw34frp.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<p>Como ejemplo tenemos al BPW34, fotodiodo PIN de silicio de alta velocidad y gran área sensible (7.5 mm²), sensible al visible y al infrarrojo cercano (<a href="https://www.vishay.com/docs/81521/bpw34.pdf" target="_blank">Vishay, BPW34</a>).</p>
+<h4 id="fototransistor-y-sensores-de-luz-ambiental-">Fototransistor y sensores de luz ambiental <a href="#id-54-fototransistor-y-sensores-de-luz-ambiental" id="id-54-fototransistor-y-sensores-de-luz-ambiental"></a></h4>
+<p>Un <strong>fototransistor</strong> amplifica internamente la fotocorriente (mayor sensibilidad, menor linealidad y velocidad). El <strong>TEMT6000</strong> de Vishay es un fototransistor NPN adaptado a la sensibilidad del ojo humano, usado como sensor de luz ambiental con una resistencia de carga en el emisor que produce un voltaje proporcional a la iluminancia (<a href="https://www.vishay.com/docs/81579/temt6000.pdf" target="_blank">Vishay, TEMT6000</a>). Los sensores integrados con salida digital (I²C) entregan directamente lux.</p>
+<figure><img src="../../.gitbook/assets/image (2).png" alt="" width="375"></img><figcaption><p>Imagen 2.7 Fototransistor en encapsulado metálico con ventana de vidrio. Fotografía: Paweł Wiesław Kaczorowski, <a href="https://creativecommons.org/licenses/by-sa/2.5" target="_blank">CC BY-SA 2.5</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Fototranzystor.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<figure><img src="https://d2z0o16i8xm8ak.cloudfront.net/artifacts/160620656/ace13779-ca9f-45b0-bec2-45a997526ad1/b97450b1-728d-4c22-9433-4a57ebafa635/7be6d9e1-596a-4d2d-8f4c-653b5d9c962a/temt6000.svg?response-content-disposition=attachment%3B+filename%3D%22temt6000.svg%22%3B+filename%2A%3DUTF-8%27%27temt6000.svg&amp;Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9kMnowbzE2aTh4bThhay5jbG91ZGZyb250Lm5ldC9hcnRpZmFjdHMvMTYwNjIwNjU2L2FjZTEzNzc5LWNhOWYtNDViMC1iZWMyLTQ1YTk5NzUyNmFkMS9iOTc0NTBiMS03MjhkLTRjMjItOTQzMy00YTU3ZWJhZmE2MzUvN2JlNmQ5ZTEtNTk2YS00ZDJkLThmNGMtNjUzYjVkOWM5NjJhL3RlbXQ2MDAwLnN2Zz9yZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWF0dGFjaG1lbnQlM0IrZmlsZW5hbWUlM0QlMjJ0ZW10NjAwMC5zdmclMjIlM0IrZmlsZW5hbWUlMkElM0RVVEYtOCUyNyUyN3RlbXQ2MDAwLnN2ZyoiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTY2Nzg1OTl9fX1dfQ__&amp;Signature=dp3LQNDHImMi~7tTH8~o8hCPg65W2VtaRHR-OnmPvz8WDUxXew05q-uVM22USCiQwGXT-Xsnk9VDQ6~pBxWMyJoee6gOpYRnAwQwSIo6V9D2uZOXAtBdavfrxyDRnsb07bqpokgXBSHA076osS2IXGBjCMMOD8uuUcedADlJoUNpgk15u0i2eTqJSqpw8DFl2RH3mgtYuyMThjIYfVp7gIEjWMV6aKM3DJr5HaafR9Fh5VM2OWcHWLoa1I6rACJtwwA5Q9ySVA7hmbleTsLmPNpbPyVHzAaCDPlupZDc1R1MAWAeffDCzLEdvN0c-KQidgZ2hZJzTAy3IAshHSOAYA__&amp;Key-Pair-Id=K1BF7XGXAIMYNX" alt="" width="563"></img><figcaption><p>Imagen 2.7 Módulo típico de luz ambiental con el fototransistor TEMT6000 y su resistencia de carga. El orden de las terminales varía según el fabricante del módulo; verifique la serigrafía. Ilustración esquemática elaborada para este documento a partir de la <a href="https://www.vishay.com/docs/81579/temt6000.pdf" target="_blank">hoja de datos del TEMT6000 (Vishay)</a>.</p></figcaption></figure>
+
+<h4 id="213-características-y-214-modos-de-comunicación">2.1.3 Características y 2.1.4 Modos de comunicación</h4>
+<table>
+<thead>
+<tr>
+<th>Sensor</th>
+<th>Principio</th>
+<th>Linealidad</th>
+<th>Velocidad</th>
+<th>Salida / comunicación</th>
+<th>Uso típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LDR (CdS)</td>
+<td>Fotoconductivo</td>
+<td>Baja (logarítmica)</td>
+<td>Lenta (decenas de ms)</td>
+<td>Resistencia → divisor → ADC</td>
+<td>Encendido crepuscular, detección de sombra</td>
+</tr>
+<tr>
+<td>Fotodiodo (BPW34)</td>
+<td>Fotovoltaico / fotoconductivo</td>
+<td>Alta</td>
+<td>Muy rápida</td>
+<td>Corriente → transimpedancia → ADC</td>
+<td>Medición de irradiancia, comunicación óptica</td>
+</tr>
+<tr>
+<td>Fototransistor (TEMT6000)</td>
+<td>Fotodiodo + ganancia</td>
+<td>Media</td>
+<td>Rápida</td>
+<td>Corriente → resistencia → ADC</td>
+<td>Luz ambiental, brillo de pantallas</td>
+</tr>
+<tr>
+<td>Barrera / reflectivo IR</td>
+<td>Emisor + receptor</td>
+<td>Binaria o analógica</td>
+<td>Rápida</td>
+<td>Digital (umbral) o analógica</td>
+<td>Conteo de objetos, seguidores de línea</td>
+</tr>
+</tbody>
+</table>
 
                                 
                                 </section>
@@ -719,7 +768,7 @@ V<em>{out} = V</em>{in} \cdot \frac{R<em>{2}}{R</em>{1} + R_{2}}
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"2.1 Ópticos","level":"1.3.2","depth":2,"next":{"title":"2.2 Temperatura","level":"1.3.3","depth":2,"path":"chapters/capitulo2/2.2-temperatura.md","ref":"chapters/capitulo2/2.2-temperatura.md","articles":[]},"previous":{"title":"2.0 Introducción","level":"1.3.1","depth":2,"path":"chapters/capitulo2/2.0-introduccion.md","ref":"chapters/capitulo2/2.0-introduccion.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo2/2.1-opticos.md","mtime":"2026-11-30T21:24:40.408Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-11-30T21:26:00.199Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"2.1 Ópticos","level":"1.3.2","depth":2,"next":{"title":"2.2 Temperatura","level":"1.3.3","depth":2,"path":"chapters/capitulo2/2.2-temperatura.md","ref":"chapters/capitulo2/2.2-temperatura.md","articles":[]},"previous":{"title":"2.0 Introducción","level":"1.3.1","depth":2,"path":"chapters/capitulo2/2.0-introduccion.md","ref":"chapters/capitulo2/2.0-introduccion.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo2/2.1-opticos.md","mtime":"2026-12-01T20:46:05.994Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-01T20:47:15.045Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
