@@ -27,16 +27,18 @@
 
 ### Desarrollo
 
-<!-- Agrega aquí los enlaces a las secciones del tema y regístralas también en SUMMARY.md -->
+* [3.1 Eléctricos](3.1-electricos.md)
+* [3.2 Mecánicos](3.2-mecanicos.md)
+* [3.3 Hidráulicos](3.3-hidraulicos.md)
 
 ### Recursos
 
-* [3.8 Prácticas](3.8-practicas.md)
+* [3.4 Prácticas](3.4-practicas.md)
 
 ### Evaluaciones
 
-* [3.9 Evaluaciones](3.9-evaluaciones.md)
+* [3.5 Evaluaciones](3.5-evaluaciones.md)
 
 ### Fuentes
 
-* [3.10 Fuentes de información](3.10-fuentes-de-informacion.md)
+* [3.6 Fuentes de información](3.6-fuentes-de-informacion.md)
