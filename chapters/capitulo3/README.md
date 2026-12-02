@@ -9,6 +9,7 @@
 
 ### Temario a desarrollar
 
+* 3.0 Introducción: fundamentos de actuadores
 * 3.1 Eléctricos
   * 3.1.1 Tipos
   * 3.1.2 Funcionamiento
@@ -27,6 +28,7 @@
 
 ### Desarrollo
 
+* [3.0 Introducción](3.0-introduccion.md)
 * [3.1 Eléctricos](3.1-electricos.md)
 * [3.2 Mecánicos](3.2-mecanicos.md)
 * [3.3 Hidráulicos](3.3-hidraulicos.md)

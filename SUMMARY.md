@@ -17,6 +17,7 @@
   * [2.6 Evaluaciones](chapters/capitulo2/2.6-evaluaciones.md)
   * [2.7 Fuentes de información](chapters/capitulo2/2.7-fuentes-de-informacion.md)
 * [Tema 3: Actuadores](chapters/capitulo3/README.md)
+  * [3.0 Introducción](chapters/capitulo3/3.0-introduccion.md)
   * [3.1 Eléctricos](chapters/capitulo3/3.1-electricos.md)
   * [3.2 Mecánicos](chapters/capitulo3/3.2-mecanicos.md)
   * [3.3 Hidráulicos](chapters/capitulo3/3.3-hidraulicos.md)
