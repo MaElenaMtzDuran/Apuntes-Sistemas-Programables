@@ -1,3 +1,7 @@
+---
+icon: engine
+---
+
 # Tema 3: Actuadores
 
 ### Competencias a desarrollar
@@ -44,3 +48,4 @@
 ### Fuentes
 
 * [3.6 Fuentes de información](3.6-fuentes-de-informacion.md)
+
