@@ -659,7 +659,7 @@
                                 
                                 <h1 id="25-prácticas">2.5 Prácticas</h1>
 <p>Para el desarrollo de las prácticas se consideran los siguientes elementos:</p>
-<h3 id="acondicionamiento-de-señal-">Acondicionamiento de señal <a href="#id-10-acondicionamiento-de-seal" id="id-10-acondicionamiento-de-seal"></a></h3>
+<h3 id="251-acondicionamiento-de-señal-">2.5.1 Acondicionamiento de señal <a href="#id-10-acondicionamiento-de-seal" id="id-10-acondicionamiento-de-seal"></a></h3>
 <p>El acondicionamiento adapta la señal del sensor al rango, la impedancia y el ancho de banda de la entrada del microcontrolador. La guía de amplificadores operacionales de TI reúne los circuitos básicos usados en este apartado (<a href="https://www.ti.com/lit/an/sboa092b/sboa092b.pdf" target="_blank">TI, Handbook of Operational Amplifier Applications, SBOA092B</a>).</p>
 <h4 id="divisor-de-voltaje-">Divisor de voltaje <a href="#id-101-divisor-de-voltaje" id="id-101-divisor-de-voltaje"></a></h4>
 <p>Para sensores resistivos (NTC, LDR, FSR, MQ-2):</p>
@@ -690,7 +690,7 @@
 <li><strong>Sensores industriales de 12–24 V:</strong> optoacoplador o divisor resistivo con margen.</li>
 <li><strong>Cables largos:</strong> par trenzado, blindaje y, en buses digitales, pull-ups más fuertes y menor velocidad.</li>
 </ul>
-<h3 id="interfaz-con-el-microcontrolador-">Interfaz con el microcontrolador <a href="#id-11-interfaz-con-el-microcontrolador" id="id-11-interfaz-con-el-microcontrolador"></a></h3>
+<h3 id="252-interfaz-con-el-microcontrolador-">2.5.2 Interfaz con el microcontrolador <a href="#id-11-interfaz-con-el-microcontrolador" id="id-11-interfaz-con-el-microcontrolador"></a></h3>
 <h4 id="el-adc-del-atmega328p-">El ADC del ATmega328P <a href="#id-111-el-adc-del-atmega328p" id="id-111-el-adc-del-atmega328p"></a></h4>
 <p>El ATmega328P tiene un <strong>ADC de aproximaciones sucesivas de 10 bits</strong>, con 6 canales multiplexados en el encapsulado DIP de la Arduino Uno (A0–A5), canal interno de temperatura, exactitud absoluta de ±2 LSB, no linealidad integral de 0.5 LSB y tiempo de conversión de 13 µs a 260 µs (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P, sección 24.1</a>). Datos clave de la misma hoja de datos:</p>
 <ul>
@@ -849,7 +849,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="calibración-y-análisis-de-error-">Calibración y análisis de error <a href="#id-12-calibracin-y-anlisis-de-error" id="id-12-calibracin-y-anlisis-de-error"></a></h3>
+<h3 id="253-calibración-y-análisis-de-error-">2.5.3 Calibración y análisis de error <a href="#id-12-calibracin-y-anlisis-de-error" id="id-12-calibracin-y-anlisis-de-error"></a></h3>
 <h4 id="error-absoluto-relativo-y-tipos-de-error-">Error absoluto, relativo y tipos de error <a href="#id-121-error-absoluto-relativo-y-tipos-de-error" id="id-121-error-absoluto-relativo-y-tipos-de-error"></a></h4>
 <ul>
 <li><strong>Error absoluto:</strong> <em>e=x</em><sub><em>medido</em></sub><em>−x</em><sub><em>referencia</em></sub><em>​ (con signo y unidades).</em></li>
@@ -913,7 +913,7 @@ M1001 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlis
 <p><strong>Referencias prácticas de temperatura</strong> en laboratorio escolar: un baño de agua con hielo picado y agua (≈ 0 °C, sólo útil para sensores que midan esa temperatura, como NTC o DS18B20; no para el LM35 en circuito básico), agua tibia agitada y un termómetro de referencia (DS18B20 o termómetro digital con certificado). Para distancia: cinta métrica y una superficie plana perpendicular. Para presión: el dato de una estación meteorológica cercana <strong>reducido a la altitud local</strong>.</p>
 <h4 id="propagación-del-error-en-la-cadena-de-medición-">Propagación del error en la cadena de medición <a href="#id-124-propagacin-del-error-en-la-cadena-de-medicin" id="id-124-propagacin-del-error-en-la-cadena-de-medicin"></a></h4>
 <p>Ejemplo con el LM35 a 25 °C y referencia AVCC sin medir: si se supone V<sub>REF</sub>​=5.00 V pero la placa alimentada por USB tiene 4.80 V, todas las lecturas quedan escaladas por 4.80/5.00, es decir, un error de −4 %, que a 25 °C equivale a −1.0 °C, <strong>el doble del error del sensor</strong>. Moraleja: medir y declarar V<sub>REF</sub>​, o usar una referencia estable y calibrada.</p>
-<h3 id="criterios-de-selección-y-panorama-de-fabricantes-">Criterios de selección y panorama de fabricantes <a href="#id-13-criterios-de-seleccin-y-panorama-de-fabricantes" id="id-13-criterios-de-seleccin-y-panorama-de-fabricantes"></a></h3>
+<h3 id="254-criterios-de-selección-y-panorama-de-fabricantes-">2.5.4 Criterios de selección y panorama de fabricantes <a href="#id-13-criterios-de-seleccin-y-panorama-de-fabricantes" id="id-13-criterios-de-seleccin-y-panorama-de-fabricantes"></a></h3>
 <h4 id="proceso-de-selección-">Proceso de selección <a href="#id-131-proceso-de-seleccin" id="id-131-proceso-de-seleccin"></a></h4>
 <ol>
 <li><strong>Mensurando y rango:</strong> ¿qué se mide y entre qué valores, incluyendo los casos extremos?</li>
@@ -1042,6 +1042,938 @@ M1001 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlis
 </tbody>
 </table>
 <p>Módulos como el HC-SR04, el HC-SR501, el DHT22 y la serie MQ provienen de fabricantes de módulos con documentación limitada; para fines didácticos son adecuados, pero en un diseño profesional se prefiere un componente con hoja de datos completa del fabricante del elemento sensor.</p>
+<h3 id="255-prácticas-de-laboratorio-con-arduino-uno-"><mark style="color:$success;">2.5.5 Prácticas de laboratorio con Arduino Uno</mark> <a href="#e-prcticas-de-laboratorio-con-arduino-uno" id="e-prcticas-de-laboratorio-con-arduino-uno"></a></h3>
+<p>Las tres prácticas siguen la misma estructura que las del Tema 1 y aumentan en complejidad: adquisición analógica y calibración (Práctica 1), medición de tiempo por hardware (Práctica 2) y bus digital con compensación de fábrica (Práctica 3). Cada una se evalúa con el Instrumento 3 y se pondera según la tabla del apartado 16.</p>
+<p><strong>Reglas comunes de seguridad y trabajo:</strong></p>
+<ul>
+<li>Desconectar el cable USB antes de modificar el circuito.</li>
+<li>Verificar con el multímetro la alimentación de cada módulo antes de conectar su salida a la tarjeta; ninguna entrada del ATmega328P debe recibir más de 5 V.</li>
+<li>Usar cables de colores consistentes: rojo para 5 V, naranja para 3.3 V, negro para GND y otros colores para señal.</li>
+<li>No mezclar en un mismo sketch el acceso por registros a un periférico con la biblioteca de Arduino que lo controla (por ejemplo, <code>Wire</code> y registros TWI), porque ambos reconfiguran los mismos registros.</li>
+<li>Guardar cada versión del sketch con un nombre distinto (<code>p1_alto_nivel.ino</code>, <code>p1_registros.ino</code>, etc.) y registrar los datos en archivos CSV.</li>
+</ul>
+<h3 id="práctica-1-temperatura-analógica-con-lm35-y-ntc-y-calibración-"><mark style="color:$success;">Práctica 1: temperatura analógica con LM35 y NTC, y calibración</mark> <a href="#id-17-prctica-1-temperatura-analgica-con-lm35-y-ntc-y" id="id-17-prctica-1-temperatura-analgica-con-lm35-y-ntc-y"></a></h3>
+<h4 id="objetivo-">Objetivo <a href="#objetivo" id="objetivo"></a></h4>
+<p>Medir temperatura con dos sensores analógicos de principio distinto (un sensor de silicio lineal, LM35, y un termistor NTC no lineal), convertir la lectura del ADC a °C con su modelo matemático, calibrar ambos con dos puntos contra un sensor de referencia (DS18B20) y repetir la adquisición configurando directamente los registros <code>ADMUX</code>, <code>ADCSRA</code> y <code>DIDR0</code> del ATmega328P.</p>
+<h4 id="material-y-equipo-">Material y equipo <a href="#material-y-equipo" id="material-y-equipo"></a></h4>
+<table><thead><tr><th width="100">Cantidad</th><th>Componente</th><th>Observación</th></tr></thead><tbody><tr><td>1</td><td>Arduino Uno Rev3 y cable USB</td><td>Plataforma del curso</td></tr><tr><td>1</td><td>Sensor LM35DZ (encapsulado TO-92)</td><td>10 mV/°C, de 2 °C a 150 °C en el circuito básico</td></tr><tr><td>1</td><td>Termistor NTC de 10 kΩ a 25 °C (por ejemplo, Vishay NTCLE100E3103, B25/85 = 3977 K)</td><td>Anotar B y tolerancia de la hoja de datos</td></tr><tr><td>1</td><td>Resistencia de 10 kΩ, 1 %</td><td>Resistencia fija del divisor</td></tr><tr><td>1</td><td>Sensor DS18B20 (TO-92 o sonda sumergible)</td><td>Referencia de ±0.5 °C de −10 °C a +85 °C</td></tr><tr><td>1</td><td>Resistencia de 4.7 kΩ</td><td>Pull-up del bus 1-Wire</td></tr><tr><td>2</td><td>Capacitores cerámicos de 100 nF</td><td>Desacoplo del LM35 y filtro en A1</td></tr><tr><td>1</td><td>Protoboard y cables</td><td>—</td></tr><tr><td>1</td><td>Multímetro digital</td><td>Medir 5 V, la referencia de 1.1 V y la resistencia fija</td></tr><tr><td>2</td><td>Vasos con agua a temperatura ambiente y agua tibia (≈ 40 °C), con bolsa plástica delgada</td><td>Puntos de calibración; los sensores no deben mojarse</td></tr></tbody></table>
+
+<h4 id="marco-teórico-breve-">Marco teórico breve <a href="#marco-terico-breve" id="marco-terico-breve"></a></h4>
+<p>El <strong>LM35</strong> entrega V<sub>out</sub>=10 mV/°C⋅T, con exactitud típica de ±0.25 °C a temperatura ambiente (±0.5 °C garantizada para la versión A a 25 °C) y en su circuito básico mide de 2 °C a 150 °C (<a href="https://www.ti.com/lit/ds/symlink/lm35.pdf" target="_blank">Texas Instruments, LM35</a>). Con referencia AVCC de 5 V, un LSB del ADC de 10 bits equivale a 4.88 mV ≈ 0.49 °C; con la referencia interna de 1.1 V, a 1.07 mV ≈ 0.11 °C, aunque la referencia interna tiene tolerancia de 1.0 V a 1.2 V y debe medirse (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P, sección 24</a>; <a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogReference/" target="_blank">Arduino, analogReference()</a>).</p>
+<p>El <strong>NTC</strong> en divisor con la resistencia fija arriba (5 V — R<sub>f</sub>​ — A1 — NTC — GND) produce una lectura ratiométrica: </p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mrow><mi>N</mi><mi>T</mi><mi>C</mi></mrow></msub><mo>=</mo><msub><mi>R</mi><mi>f</mi></msub><mo>⋅</mo><mi>N</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1024</mn><mo>−</mo><mi>N</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R_{NTC} = R_f \cdot N / (1024 - N)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mord">/</span><span class="mopen">(</span><span class="mord">1024</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span></span></p>
+<p>independiente del valor exacto de VCC. La temperatura se obtiene con la ecuación Beta,</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>T</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><msub><mi>T</mi><mn>0</mn></msub><mo>+</mo><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>R</mi><mrow><mi>N</mi><mi>T</mi><mi>C</mi></mrow></msub><mi mathvariant="normal">/</mi><msub><mi>R</mi><mn>25</mn></msub><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">1/T = 1/T_0 + \ln(R_{NTC}/R_{25})/B</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">ln</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.109em;">N</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">T</span><span class="mord mathnormal mtight" style="margin-right:0.0715em;">C</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">25</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span></span></span></span></span></p>
+<p>con T<sub>0</sub>=298.15 K (<a href="https://www.vishay.com/docs/29049/ntcle100.pdf" target="_blank">Vishay, NTCLE100E3</a>; <a href="https://www.ti.com/lit/an/sbaa338/sbaa338.pdf" target="_blank">Texas Instruments, SBAA338</a>). El modelo Beta es una aproximación; fuera de 0 °C a 50 °C conviene la ecuación de Steinhart-Hart.</p>
+<p>La <strong>calibración de dos puntos</strong> corrige ganancia y desplazamiento: </p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mrow><mi>c</mi><mi>o</mi><mi>r</mi><mi>r</mi></mrow></msub><mo>=</mo><msub><mi>T</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub><mo>+</mo><mo stretchy="false">(</mo><msub><mi>T</mi><mrow><mi>m</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>m</mi><mi>e</mi><mi>d</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo>⋅</mo><mfrac><mrow><msub><mi>T</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi><mo separator="true">,</mo><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>T</mi><mrow><mi>m</mi><mi>e</mi><mi>d</mi><mo separator="true">,</mo><mn>2</mn></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>m</mi><mi>e</mi><mi>d</mi><mo separator="true">,</mo><mn>1</mn></mrow></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">T_{corr} = T_{ref,1} + (T_{med} - T_{med,1}) \cdot \frac{T_{ref,2} - T_{ref,1}}{T_{med,2} - T_{med,1}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">cor</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mpunct mtight">,</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span><span class="mpunct mtight">,</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.3324em;vertical-align:-0.9721em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span><span class="mpunct mtight">,</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span><span class="mpunct mtight">,</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mpunct mtight">,</span><span class="mord mtight">2</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mpunct mtight">,</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p>
+<p>Se usa el DS18B20 como referencia porque su exactitud de ±0.5 °C está especificada por el fabricante (<a href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf" target="_blank">Analog Devices, DS18B20</a>). Esta práctica amplía la Práctica 2 del Tema 1, que introdujo <code>analogRead()</code> y el registro <code>ADMUX</code>.</p>
+<h4 id="esquema-descrito-pin-por-pin-">Esquema descrito (pin por pin) <a href="#esquema-descrito-pin-por-pin" id="esquema-descrito-pin-por-pin"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Componente y terminal</th>
+<th>Conexión en la Arduino Uno</th>
+<th>Puerto / periférico del ATmega328P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LM35, terminal +Vs (izquierda, cara plana al frente)</td>
+<td>5 V</td>
+<td>—</td>
+</tr>
+<tr>
+<td>LM35, terminal Vout (centro)</td>
+<td>A0</td>
+<td>PC0 / ADC0</td>
+</tr>
+<tr>
+<td>LM35, terminal GND (derecha)</td>
+<td>GND</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Capacitor de 100 nF</td>
+<td>Entre +Vs y GND del LM35, lo más cerca posible del sensor</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Resistencia fija de 10 kΩ</td>
+<td>Entre 5 V y A1</td>
+<td>—</td>
+</tr>
+<tr>
+<td>NTC de 10 kΩ</td>
+<td>Entre A1 y GND</td>
+<td>PC1 / ADC1</td>
+</tr>
+<tr>
+<td>Capacitor de 100 nF</td>
+<td>Entre A1 y GND (filtro y carga del capacitor de muestreo)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>DS18B20, terminal GND (izquierda, cara plana al frente)</td>
+<td>GND</td>
+<td>—</td>
+</tr>
+<tr>
+<td>DS18B20, terminal DQ (centro)</td>
+<td>D2, con resistencia de 4.7 kΩ a 5 V</td>
+<td>PD2</td>
+</tr>
+<tr>
+<td>DS18B20, terminal VDD (derecha)</td>
+<td>5 V</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Colocar los tres sensores juntos (o sujetos con cinta a la misma superficie) para que midan la misma temperatura. No tocar los sensores con los dedos durante las lecturas.</p>
+<h4 id="procedimiento-">Procedimiento <a href="#procedimiento" id="procedimiento"></a></h4>
+<ol>
+<li>Montar el circuito según la tabla. Con el multímetro, medir y anotar el voltaje de 5 V de la tarjeta y el valor real de la resistencia fija.</li>
+<li>Cargar el sketch de alto nivel. Para conocer la referencia interna real, ejecutar <code>analogReference(INTERNAL)</code> y medir con el multímetro el voltaje en el pin AREF respecto a GND; anotar el valor en la constante <code>VREF_INTERNA</code>.</li>
+<li>Abrir el Monitor Serie a 9600 baudios y verificar que las tres temperaturas sean coherentes (diferencias menores de 2 °C).</li>
+<li>Punto de calibración 1: dejar los sensores 5 minutos a temperatura ambiente y registrar 20 lecturas consecutivas.</li>
+<li>Punto de calibración 2: introducir los sensores, protegidos con la bolsa plástica, en el agua tibia; esperar a que la lectura se estabilice (observar la constante de tiempo, apartado 3.2) y registrar 20 lecturas.</li>
+<li>Calcular la ganancia y el desplazamiento de cada sensor respecto al DS18B20, escribirlos en las constantes de calibración y volver a cargar el sketch.</li>
+<li>Verificar la calibración en un tercer punto (por ejemplo, agua a 30 °C) y llenar la tabla de mediciones.</li>
+<li>Cargar el sketch por registros y comprobar que entrega las mismas lecturas del ADC (±2 LSB) que la versión de alto nivel.</li>
+<li>Exportar los datos del Monitor Serie a un archivo CSV para el análisis de error.</li>
+</ol>
+<h4 id="código-de-ejemplo-alto-nivel-">Código de ejemplo (alto nivel) <a href="#cdigo-de-ejemplo-alto-nivel" id="cdigo-de-ejemplo-alto-nivel"></a></h4>
+<p>Requiere las bibliotecas OneWire y DallasTemperature, instalables desde el Gestor de bibliotecas (<a href="https://github.com/PaulStoffregen/OneWire" target="_blank">OneWire</a>; <a href="https://github.com/milesburton/Arduino-Temperature-Control-Library" target="_blank">DallasTemperature</a>).</p>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 1 - Temperatura analógica con LM35 y NTC, y calibración</span>
+<span class="hljs-comment">// Plataforma: Arduino Uno Rev3 (ATmega328P)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;OneWire.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;DallasTemperature.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_LM35  = A0;   <span class="hljs-comment">// PC0 / ADC0</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_NTC   = A1;   <span class="hljs-comment">// PC1 / ADC1</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_1WIRE = <span class="hljs-number">2</span>;    <span class="hljs-comment">// PD2, bus 1-Wire del DS18B20</span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> VREF_INTERNA = <span class="hljs-number">1.10</span>;     <span class="hljs-comment">// Sustituir por el valor medido en AREF</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> R_FIJA = <span class="hljs-number">10000.0</span>;        <span class="hljs-comment">// Valor medido de la resistencia fija (ohm)</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> R25    = <span class="hljs-number">10000.0</span>;        <span class="hljs-comment">// Resistencia del NTC a 25 °C (ohm)</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> BETA   = <span class="hljs-number">3977.0</span>;         <span class="hljs-comment">// B25/85 de la hoja de datos (K)</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> T0     = <span class="hljs-number">298.15</span>;         <span class="hljs-comment">// 25 °C en kelvin</span>
+
+<span class="hljs-comment">// Coeficientes de calibración de dos puntos: Tcorr = A * Tmed + B</span>
+<span class="hljs-type">float</span> A_LM35 = <span class="hljs-number">1.0</span>, B_LM35 = <span class="hljs-number">0.0</span>;
+<span class="hljs-type">float</span> A_NTC  = <span class="hljs-number">1.0</span>, B_NTC  = <span class="hljs-number">0.0</span>;
+
+<span class="hljs-function">OneWire <span class="hljs-title">bus</span><span class="hljs-params">(PIN_1WIRE)</span></span>;
+<span class="hljs-function">DallasTemperature <span class="hljs-title">ds18b20</span><span class="hljs-params">(&amp;bus)</span></span>;
+
+<span class="hljs-comment">// Promedia n lecturas para reducir el ruido aleatorio (apartado 12)</span>
+<span class="hljs-function"><span class="hljs-type">float</span> <span class="hljs-title">leerPromedio</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> pin, <span class="hljs-type">uint8_t</span> n)</span> </span>{
+  <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> suma = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">uint8_t</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) suma += <span class="hljs-built_in">analogRead</span>(pin);
+  <span class="hljs-keyword">return</span> (<span class="hljs-type">float</span>)suma / n;
+}
+
+<span class="hljs-comment">// Tras cambiar la referencia, las primeras conversiones no son válidas</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">descartarLecturas</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> pin)</span> </span>{
+  <span class="hljs-built_in">delay</span>(<span class="hljs-number">5</span>);
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">uint8_t</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">5</span>; i++) <span class="hljs-built_in">analogRead</span>(pin);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+  ds18b20.<span class="hljs-built_in">begin</span>();
+  ds18b20.<span class="hljs-built_in">setResolution</span>(<span class="hljs-number">12</span>);                 <span class="hljs-comment">// 0.0625 °C, 750 ms de conversión</span>
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"N_LM35,T_LM35,N_NTC,R_NTC,T_NTC,T_DS18B20"</span>));
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-comment">// 1) LM35 con referencia interna de 1.1 V (≈ 0.11 °C por LSB)</span>
+  <span class="hljs-built_in">analogReference</span>(INTERNAL);
+  <span class="hljs-built_in">descartarLecturas</span>(PIN_LM35);
+  <span class="hljs-type">float</span> nLm35 = <span class="hljs-built_in">leerPromedio</span>(PIN_LM35, <span class="hljs-number">16</span>);
+  <span class="hljs-type">float</span> tLm35 = nLm35 * VREF_INTERNA / <span class="hljs-number">1024.0</span> * <span class="hljs-number">100.0</span>;  <span class="hljs-comment">// 10 mV/°C</span>
+  tLm35 = A_LM35 * tLm35 + B_LM35;
+
+  <span class="hljs-comment">// 2) NTC con referencia AVCC: medición ratiométrica</span>
+  <span class="hljs-built_in">analogReference</span>(DEFAULT);
+  <span class="hljs-built_in">descartarLecturas</span>(PIN_NTC);
+  <span class="hljs-type">float</span> nNtc = <span class="hljs-built_in">leerPromedio</span>(PIN_NTC, <span class="hljs-number">16</span>);
+  <span class="hljs-type">float</span> rNtc = R_FIJA * nNtc / (<span class="hljs-number">1024.0</span> - nNtc);
+  <span class="hljs-type">float</span> tNtc = <span class="hljs-number">1.0</span> / (<span class="hljs-number">1.0</span> / T0 + <span class="hljs-built_in">log</span>(rNtc / R25) / BETA) - <span class="hljs-number">273.15</span>;
+  tNtc = A_NTC * tNtc + B_NTC;
+
+  <span class="hljs-comment">// 3) Referencia digital DS18B20</span>
+  ds18b20.<span class="hljs-built_in">requestTemperatures</span>();
+  <span class="hljs-type">float</span> tRef = ds18b20.<span class="hljs-built_in">getTempCByIndex</span>(<span class="hljs-number">0</span>);
+
+  Serial.<span class="hljs-built_in">print</span>(nLm35, <span class="hljs-number">1</span>); Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">print</span>(tLm35, <span class="hljs-number">2</span>); Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">print</span>(nNtc, <span class="hljs-number">1</span>);  Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">print</span>(rNtc, <span class="hljs-number">0</span>);  Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">print</span>(tNtc, <span class="hljs-number">2</span>);  Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">println</span>(tRef, <span class="hljs-number">2</span>);
+
+  <span class="hljs-built_in">delay</span>(<span class="hljs-number">1000</span>);
+}
+</code></pre>
+<h4 id="código-equivalente-por-acceso-directo-a-registros-">Código equivalente por acceso directo a registros <a href="#cdigo-equivalente-por-acceso-directo-a-registros" id="cdigo-equivalente-por-acceso-directo-a-registros"></a></h4>
+<p>La conversión se configura con <code>ADMUX</code> (bits <code>REFS1:0</code> para la referencia y <code>MUX3:0</code> para el canal), <code>ADCSRA</code> (<code>ADEN</code> habilita, <code>ADSC</code> inicia, <code>ADPS2:0</code> fija el preescalador) y <code>DIDR0</code> (desactiva el búfer digital de los pines analógicos para reducir consumo y ruido). Con preescalador 128 el reloj del ADC es 16 MHz / 128 = 125 kHz, dentro del intervalo de 50 kHz a 200 kHz que exige la resolución completa, y cada conversión dura 13 ciclos ≈ 104 µs (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P, sección 24</a>). Para concentrarse en el ADC, esta versión omite el DS18B20; sus lecturas de referencia se toman con el sketch anterior.</p>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 1 - Versión por registros del ADC (sin analogRead ni analogReference)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;avr/io.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;math.h&gt;</span></span>
+
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> REF_AVCC     (1 &lt;&lt; REFS0)                  <span class="hljs-comment">// REFS1:0 = 01 -&gt; AVCC</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> REF_INTERNA  ((1 &lt;&lt; REFS1) | (1 &lt;&lt; REFS0)) <span class="hljs-comment">// REFS1:0 = 11 -&gt; 1.1 V</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> CANAL_LM35   0                             <span class="hljs-comment">// ADC0 = PC0 = A0</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> CANAL_NTC    1                             <span class="hljs-comment">// ADC1 = PC1 = A1</span></span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> VREF_INTERNA = <span class="hljs-number">1.10</span>, R_FIJA = <span class="hljs-number">10000.0</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> R25 = <span class="hljs-number">10000.0</span>, BETA = <span class="hljs-number">3977.0</span>, T0 = <span class="hljs-number">298.15</span>;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">adcInit</span><span class="hljs-params">()</span> </span>{
+  ADMUX  = REF_AVCC;                          <span class="hljs-comment">// Referencia inicial y canal 0</span>
+  ADCSRA = (<span class="hljs-number">1</span> &lt;&lt; ADEN)                        <span class="hljs-comment">// Habilita el ADC</span>
+         | (<span class="hljs-number">1</span> &lt;&lt; ADPS2) | (<span class="hljs-number">1</span> &lt;&lt; ADPS1) | (<span class="hljs-number">1</span> &lt;&lt; ADPS0); <span class="hljs-comment">// Preescalador 128 -&gt; 125 kHz</span>
+  DIDR0  = (<span class="hljs-number">1</span> &lt;&lt; ADC0D) | (<span class="hljs-number">1</span> &lt;&lt; ADC1D);       <span class="hljs-comment">// Desactiva entradas digitales en A0 y A1</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">uint16_t</span> <span class="hljs-title">adcLeer</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> referencia, <span class="hljs-type">uint8_t</span> canal)</span> </span>{
+  ADMUX = referencia | (canal &amp; <span class="hljs-number">0x0F</span>);        <span class="hljs-comment">// ADLAR = 0: resultado alineado a la derecha</span>
+  ADCSRA |= (<span class="hljs-number">1</span> &lt;&lt; ADSC);                      <span class="hljs-comment">// Inicia la conversión</span>
+  <span class="hljs-keyword">while</span> (ADCSRA &amp; (<span class="hljs-number">1</span> &lt;&lt; ADSC)) { }            <span class="hljs-comment">// ADSC vuelve a 0 al terminar</span>
+  <span class="hljs-keyword">return</span> ADC;                                 <span class="hljs-comment">// Lee ADCL y después ADCH (16 bits)</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">float</span> <span class="hljs-title">adcPromedio</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> referencia, <span class="hljs-type">uint8_t</span> canal, <span class="hljs-type">uint8_t</span> n)</span> </span>{
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">uint8_t</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">5</span>; i++) <span class="hljs-built_in">adcLeer</span>(referencia, canal); <span class="hljs-comment">// Descarta tras cambiar REFS</span>
+  <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> suma = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">uint8_t</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) suma += <span class="hljs-built_in">adcLeer</span>(referencia, canal);
+  <span class="hljs-keyword">return</span> (<span class="hljs-type">float</span>)suma / n;
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);              <span class="hljs-comment">// El puerto serie sólo se usa para mostrar datos</span>
+  <span class="hljs-built_in">adcInit</span>();
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"N_LM35,T_LM35,N_NTC,T_NTC"</span>));
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-type">float</span> nLm35 = <span class="hljs-built_in">adcPromedio</span>(REF_INTERNA, CANAL_LM35, <span class="hljs-number">16</span>);
+  <span class="hljs-type">float</span> tLm35 = nLm35 * VREF_INTERNA / <span class="hljs-number">1024.0</span> * <span class="hljs-number">100.0</span>;
+
+  <span class="hljs-type">float</span> nNtc = <span class="hljs-built_in">adcPromedio</span>(REF_AVCC, CANAL_NTC, <span class="hljs-number">16</span>);
+  <span class="hljs-type">float</span> rNtc = R_FIJA * nNtc / (<span class="hljs-number">1024.0</span> - nNtc);
+  <span class="hljs-type">float</span> tNtc = <span class="hljs-number">1.0</span> / (<span class="hljs-number">1.0</span> / T0 + <span class="hljs-built_in">log</span>(rNtc / R25) / BETA) - <span class="hljs-number">273.15</span>;
+
+  Serial.<span class="hljs-built_in">print</span>(nLm35, <span class="hljs-number">1</span>); Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">print</span>(tLm35, <span class="hljs-number">2</span>); Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">print</span>(nNtc, <span class="hljs-number">1</span>);  Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">println</span>(tNtc, <span class="hljs-number">2</span>);
+  <span class="hljs-built_in">delay</span>(<span class="hljs-number">1000</span>);
+}
+</code></pre>
+<p><strong>Comparación pedida en el reporte:</strong> <code>analogRead(A0)</code> hace internamente lo mismo que <code>adcLeer()</code>: escribe el canal en <code>ADMUX</code>, activa <code>ADSC</code> y espera; <code>analogReference()</code> sólo guarda la referencia, que se aplica en la siguiente conversión (<a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/" target="_blank">Arduino, analogRead()</a>). El estudiante debe identificar qué bits escribe cada función y por qué deben descartarse las primeras lecturas después de cambiar <code>REFS1:0</code>.</p>
+<h4 id="tabla-de-mediciones-y-análisis-de-error-">Tabla de mediciones y análisis de error <a href="#tabla-de-mediciones-y-anlisis-de-error" id="tabla-de-mediciones-y-anlisis-de-error"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Punto</th>
+<th>T referencia DS18B20 (°C)</th>
+<th>LM35 sin calibrar (°C)</th>
+<th>LM35 calibrado (°C)</th>
+<th>NTC sin calibrar (°C)</th>
+<th>NTC calibrado (°C)</th>
+<th>Error LM35 calibrado (°C)</th>
+<th>Error NTC calibrado (°C)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Ambiente</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2. Agua tibia</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3. Verificación (≈ 30 °C)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Para cada sensor y punto, calcular: media y desviación estándar de las 20 lecturas; error absoluto</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>e</mi><mo>=</mo><msub><mi>T</mi><mrow><mi>m</mi><mi>e</mi><mi>d</mi></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mtext>​</mtext><mspace width="1em"></mspace><mtext>y&nbsp;relativo</mtext><mspace width="1em"></mspace><msub><mi>e</mi><mi>r</mi></msub><mo>=</mo><mi>e</mi><mi mathvariant="normal">/</mi><msub><mi>T</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mtext>​</mtext><mo separator="true">;</mo></mrow><annotation encoding="application/x-tex">e = T_{med} - T_{ref} ​ \quad\text{y relativo}\quad e_r = e / T_{ref}​;</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">d</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">​</span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">y&nbsp;relativo</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord mathnormal">e</span><span class="mord">/</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">​</span><span class="mpunct">;</span></span></span></span></span></p>
+<p>incertidumbre combinada simplificada </p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mi>c</mi></msub><mo>=</mo><msqrt><mrow><msubsup><mi>u</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>u</mi><mrow><mi>r</mi><mi>e</mi><mi>s</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msup><mi>s</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>n</mi></mrow></msqrt><mtext>​</mtext><mo separator="true">,</mo><mspace width="1em"></mspace><mtext>con</mtext><mspace width="1em"></mspace><msub><mi>u</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msub><mo>=</mo><mn>0.5</mn><mi mathvariant="normal">/</mi><msqrt><mn>3</mn></msqrt><mtext>​</mtext><mi mathvariant="normal">°</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">u_c = \sqrt{u_{ref}^2 + u_{res}^2 + s^2/n}​, \quad\text{con}\quad u_{ref} = 0.5/\sqrt{3}​ °C</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.84em;vertical-align:-0.6269em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.2131em;"><span class="svg-align" style="top:-3.8em;"><span class="pstrut" style="height:3.8em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.3987em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4374em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">es</span></span></span></span><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mord mathnormal">s</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mord">/</span><span class="mord mathnormal">n</span></span></span><span style="top:-3.1731em;"><span class="pstrut" style="height:3.8em;"></span><span class="hide-tail" style="min-width:1.02em;height:1.88em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.88em" viewbox="0 0 400000 1944" preserveaspectratio="xMinYMin slice"><path d="M983 90
+l0 -0
+c4,-6.7,10,-10,18,-10 H400000v40
+H1013.1s-83.4,268,-264.1,840c-180.7,572,-277,876.3,-289,913c-4.7,4.7,-12.7,7,-24,7
+s-12,0,-12,0c-1.3,-3.3,-3.7,-11.7,-7,-25c-35.3,-125.3,-106.7,-373.3,-214,-744
+c-10,12,-21,25,-33,39s-32,39,-32,39c-6,-5.3,-15,-14,-27,-26s25,-30,25,-30
+c26.7,-32.7,52,-63,76,-91s52,-60,52,-60s208,722,208,722
+c56,-175.3,126.3,-397.3,211,-666c84.7,-268.7,153.8,-488.2,207.5,-658.5
+c53.7,-170.3,84.5,-266.8,92.5,-289.5z
+M1001 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.6269em;"><span></span></span></span></span></span><span class="mord">​</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">con</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2061em;vertical-align:-0.25em;"></span><span class="mord">0.5/</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9561em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.9161em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewbox="0 0 400000 1080" preserveaspectratio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0839em;"><span></span></span></span></span></span><span class="mord">​°</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span></span></p>
+<p>para el DS18B20 y </p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>u</mi><mrow><mi>r</mi><mi>e</mi><mi>s</mi></mrow></msub><mo>=</mo><mtext>LSB</mtext><mi mathvariant="normal">/</mi><msqrt><mn>12</mn></msqrt></mrow><annotation encoding="application/x-tex">u_{res} = \text{LSB}/\sqrt{12}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">es</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2061em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">LSB</span></span><span class="mord">/</span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9561em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">12</span></span></span><span style="top:-2.9161em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewbox="0 0 400000 1080" preserveaspectratio="xMinYMin slice"><path d="M95,702
+c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
+c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
+c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
+s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429
+c69,-144,104.5,-217.7,106.5,-221
+l0 -0
+c5.3,-9.3,12,-14,20,-14
+H400000v40H845.2724
+s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
+c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
+M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0839em;"><span></span></span></span></span></span></span></span></span></span></p>
+<p>para la cuantización (<a href="https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf" target="_blank">BIPM, GUM</a>).</p>
+<h3 id="cuestionario-">Cuestionario <a href="#cuestionario" id="cuestionario"></a></h3>
+<ol>
+<li>¿Por qué la lectura del NTC no cambia al alimentar la tarjeta desde otro puerto USB con un voltaje ligeramente distinto, mientras que la del LM35 con referencia AVCC sí cambiaría?</li>
+<li>Calcule la sensibilidad del divisor (cuentas por °C) a 25 °C y a 40 °C. ¿En qué zona es mejor la resolución del NTC?</li>
+<li>¿Qué bits de <code>ADMUX</code> cambian entre la lectura del LM35 y la del NTC? Escriba los valores binarios completos de <code>ADMUX</code> en ambos casos.</li>
+<li>¿Por qué se descartan las primeras conversiones después de cambiar la referencia? Cite el apartado correspondiente de la hoja de datos del ATmega328P.</li>
+<li>¿Qué parte del error del LM35 corrigió la calibración y qué parte permanece? ¿Mejoró la exactitud, la precisión o ambas?</li>
+<li>¿Cuál es la constante de tiempo aproximada observada al pasar del aire al agua tibia? ¿De qué depende?</li>
+<li>Si se usara el ADC con preescalador 16 (1 MHz), ¿qué ocurriría con la resolución efectiva y por qué?</li>
+</ol>
+<h3 id="práctica-2-distancia-con-hc-sr04-por-medición-de-pulsos-y-timer1-"><mark style="color:$success;">Práctica 2: distancia con HC-SR04 por medición de pulsos y Timer1</mark> <a href="#id-18-prctica-2-distancia-con-hc-sr04-por-medicin-de" id="id-18-prctica-2-distancia-con-hc-sr04-por-medicin-de"></a></h3>
+<h4 id="objetivo-">Objetivo <a href="#objetivo" id="objetivo"></a></h4>
+<p>Medir distancia con el sensor ultrasónico HC-SR04 generando el pulso de disparo y midiendo la duración del eco, primero con <code>pulseIn()</code> y después con la <strong>captura de entrada del Timer1</strong> (<code>ICR1</code>, <code>ICES1</code>, <code>ICF1</code>) mediante interrupciones; corregir la velocidad del sonido con la temperatura y analizar el error contra una cinta métrica.</p>
+<h4 id="material-y-equipo-">Material y equipo <a href="#material-y-equipo" id="material-y-equipo"></a></h4>
+<table><thead><tr><th width="100">Cantidad</th><th>Componente</th><th>Observación</th></tr></thead><tbody><tr><td>1</td><td>Arduino Uno Rev3 y cable USB</td><td>—</td></tr><tr><td>1</td><td>Módulo HC-SR04</td><td>5 V, 15 mA, de 2 cm a 400 cm, resolución ≈ 0.3 cm</td></tr><tr><td>1</td><td>Protoboard y cables</td><td>—</td></tr><tr><td>1</td><td>Cinta métrica o flexómetro</td><td>Referencia de distancia</td></tr><tr><td>1</td><td>Superficie plana rígida (caja de cartón o libro grande, de al menos 30 cm × 30 cm)</td><td>Blanco perpendicular al sensor</td></tr><tr><td>1</td><td>Sensor de temperatura de la Práctica 1 (opcional)</td><td>Para la corrección de la velocidad del sonido</td></tr></tbody></table>
+
+<h4 id="marco-teórico-breve-">Marco teórico breve <a href="#marco-terico-breve" id="marco-terico-breve"></a></h4>
+<p>El HC-SR04 necesita un pulso de al menos 10 µs en TRIG; el módulo emite entonces una ráfaga de 8 ciclos a 40 kHz y pone ECHO en alto durante un tiempo proporcional al recorrido de ida y vuelta del sonido. La hoja de datos indica <em>d</em>[cm]=<em>t</em> [μs]/58, un ángulo de medición de 15°, un ciclo de medición recomendado de más de 60 ms y un pulso de unos 38 ms cuando no hay obstáculo (<a href="https://cdn.sparkfun.com/datasheets/Sensors/Proximity/HCSR04.pdf" target="_blank">SparkFun, HC-SR04</a>). El factor 58 supone 340 m/s; con la temperatura, <em>v</em> ≈ 331.3+0.606 <em>T</em> m/s y <em>d</em> = <em>t⋅v</em>/2.</p>
+<p><code>pulseIn(pin, HIGH, timeout)</code> espera el flanco de subida y cuenta el tiempo hasta el de bajada mediante un bucle de software; bloquea la CPU y su resolución depende del reloj (<a href="https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/" target="_blank">Arduino, pulseIn()</a>). La <strong>captura de entrada</strong> del Timer1 copia <code>TCNT1</code> en <code>ICR1</code> al detectar el flanco seleccionado en ICP1 (pin digital 8, PB0), activa la bandera <code>ICF1</code> y puede generar la interrupción <code>TIMER1_CAPT_vect</code>; con preescalador 8 a 16 MHz el tick es de 0.5 µs y el contador de 16 bits desborda a los 32.768 ms (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P, sección 16</a>). El Tema 1 (Práctica 3) usó Timer1 en modo CTC para generar tiempos; aquí se usa en modo normal para <strong>medir</strong> tiempos.</p>
+<h4 id="esquema-descrito-pin-por-pin-">Esquema descrito (pin por pin) <a href="#esquema-descrito-pin-por-pin" id="esquema-descrito-pin-por-pin"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Terminal del HC-SR04</th>
+<th>Conexión en la Arduino Uno</th>
+<th>Puerto / periférico del ATmega328P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC</td>
+<td>5 V</td>
+<td>—</td>
+</tr>
+<tr>
+<td>TRIG</td>
+<td>D7</td>
+<td>PD7 (salida digital)</td>
+</tr>
+<tr>
+<td>ECHO</td>
+<td>D8</td>
+<td>PB0 / ICP1 (entrada de captura del Timer1)</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>El sensor se fija en el borde de la mesa, a unos 15 cm de altura, apuntando a un blanco plano perpendicular; el cero de la cinta métrica se alinea con la cara frontal de los transductores. Advertencia: al reconfigurar Timer1, las salidas PWM de D9 y D10 y la biblioteca <code>Servo</code> dejan de funcionar; <code>millis()</code> y <code>delay()</code> siguen funcionando porque usan Timer0.</p>
+<h4 id="procedimiento-">Procedimiento <a href="#procedimiento" id="procedimiento"></a></h4>
+<ol>
+<li>Montar el circuito y cargar el sketch de alto nivel. Abrir el Monitor Serie a 9600 baudios.</li>
+<li>Colocar el blanco a 10, 20, 30, 50 y 100 cm medidos con la cinta. En cada distancia registrar 10 mediciones (cada una es la mediana de 5 disparos).</li>
+<li>Registrar la temperatura ambiente (Práctica 1 o termómetro) y escribirla en la constante <code>TEMP_C</code>.</li>
+<li>Repetir una distancia (30 cm) con el blanco inclinado 30° y con un blanco blando (tela o esponja). Anotar lo que ocurre.</li>
+<li>Cargar la versión por registros y repetir las cinco distancias.</li>
+<li>Comparar las dos versiones en exactitud, dispersión y comportamiento sin obstáculo (apuntar al techo o a un espacio abierto).</li>
+</ol>
+<h3 id="código-de-ejemplo-alto-nivel-">Código de ejemplo (alto nivel) <a href="#cdigo-de-ejemplo-alto-nivel" id="cdigo-de-ejemplo-alto-nivel"></a></h3>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 2 - Distancia con HC-SR04 usando pulseIn()</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_TRIG = <span class="hljs-number">7</span>;              <span class="hljs-comment">// PD7</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_ECHO = <span class="hljs-number">8</span>;              <span class="hljs-comment">// PB0</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> TEMP_C = <span class="hljs-number">25.0</span>;               <span class="hljs-comment">// Temperatura ambiente medida (°C)</span>
+<span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> TIMEOUT_US = <span class="hljs-number">30000</span>;  <span class="hljs-comment">// ≈ 5 m ida y vuelta; evita esperar el pulso de 38 ms</span>
+
+<span class="hljs-function"><span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> <span class="hljs-title">medirEcho</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-built_in">digitalWrite</span>(PIN_TRIG, LOW);
+  <span class="hljs-built_in">delayMicroseconds</span>(<span class="hljs-number">2</span>);
+  <span class="hljs-built_in">digitalWrite</span>(PIN_TRIG, HIGH);          <span class="hljs-comment">// Pulso de disparo de 10 µs</span>
+  <span class="hljs-built_in">delayMicroseconds</span>(<span class="hljs-number">10</span>);
+  <span class="hljs-built_in">digitalWrite</span>(PIN_TRIG, LOW);
+  <span class="hljs-keyword">return</span> <span class="hljs-built_in">pulseIn</span>(PIN_ECHO, HIGH, TIMEOUT_US); <span class="hljs-comment">// 0 si no hubo eco dentro del timeout</span>
+}
+
+<span class="hljs-comment">// Mediana de 5 disparos: elimina lecturas aisladas erróneas</span>
+<span class="hljs-function"><span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> <span class="hljs-title">medianaEcho</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> t[<span class="hljs-number">5</span>];
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">uint8_t</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">5</span>; i++) {
+    t[i] = <span class="hljs-built_in">medirEcho</span>();
+    <span class="hljs-built_in">delay</span>(<span class="hljs-number">60</span>);                           <span class="hljs-comment">// Ciclo de medición &gt; 60 ms (hoja de datos)</span>
+  }
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">uint8_t</span> i = <span class="hljs-number">1</span>; i &lt; <span class="hljs-number">5</span>; i++) {      <span class="hljs-comment">// Ordenamiento por inserción</span>
+    <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> x = t[i];
+    <span class="hljs-type">int8_t</span> j = i - <span class="hljs-number">1</span>;
+    <span class="hljs-keyword">while</span> (j &gt;= <span class="hljs-number">0</span> &amp;&amp; t[j] &gt; x) { t[j + <span class="hljs-number">1</span>] = t[j]; j--; }
+    t[j + <span class="hljs-number">1</span>] = x;
+  }
+  <span class="hljs-keyword">return</span> t[<span class="hljs-number">2</span>];
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-built_in">pinMode</span>(PIN_TRIG, OUTPUT);
+  <span class="hljs-built_in">pinMode</span>(PIN_ECHO, INPUT);
+  <span class="hljs-built_in">digitalWrite</span>(PIN_TRIG, LOW);
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"t_us,d58_cm,dT_cm"</span>));
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> t = <span class="hljs-built_in">medianaEcho</span>();
+  <span class="hljs-keyword">if</span> (t == <span class="hljs-number">0</span>) {
+    Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"fuera de rango"</span>));
+    <span class="hljs-keyword">return</span>;
+  }
+  <span class="hljs-type">float</span> d58 = t / <span class="hljs-number">58.0</span>;                         <span class="hljs-comment">// Aproximación de la hoja de datos</span>
+  <span class="hljs-type">float</span> v = <span class="hljs-number">331.3</span> + <span class="hljs-number">0.606</span> * TEMP_C;             <span class="hljs-comment">// m/s, corregida por temperatura</span>
+  <span class="hljs-type">float</span> dT = t * v / <span class="hljs-number">20000.0</span>;                   <span class="hljs-comment">// cm: t[µs]·1e-6·v/2·100</span>
+  Serial.<span class="hljs-built_in">print</span>(t);       Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">print</span>(d58, <span class="hljs-number">1</span>);  Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">println</span>(dT, <span class="hljs-number">1</span>);
+}
+</code></pre>
+<h4 id="código-equivalente-por-acceso-directo-a-registros-">Código equivalente por acceso directo a registros <a href="#cdigo-equivalente-por-acceso-directo-a-registros" id="cdigo-equivalente-por-acceso-directo-a-registros"></a></h4>
+<p>El disparo usa <code>DDRD</code> y <code>PORTD</code>; la medición usa Timer1 en modo normal (<code>TCCR1A = 0</code>, que también anula la configuración PWM que el núcleo de Arduino aplica al arrancar), con <code>TCCR1B</code> = <code>ICNC1</code> (cancelador de ruido) + <code>ICES1</code> (flanco de subida) + <code>CS11</code> (preescalador 8). La rutina de interrupción alterna el flanco y, según la hoja de datos, limpia <code>ICF1</code> después de cambiar <code>ICES1</code> escribiéndole un 1 en <code>TIFR1</code>. La resta en <code>uint16_t</code> da el ancho correcto aunque <code>TCNT1</code> haya dado la vuelta, siempre que el pulso dure menos de 32.768 ms; por eso se descarta todo eco que termine más de 30 ms después del disparo.</p>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 2 - Versión por registros: disparo por PORTD y medición por captura del Timer1</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;avr/io.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;avr/interrupt.h&gt;</span></span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> TEMP_C = <span class="hljs-number">25.0</span>;
+
+<span class="hljs-keyword">volatile</span> <span class="hljs-type">uint16_t</span> tSubida = <span class="hljs-number">0</span>;        <span class="hljs-comment">// ICR1 en el flanco de subida</span>
+<span class="hljs-keyword">volatile</span> <span class="hljs-type">uint16_t</span> anchoTicks = <span class="hljs-number">0</span>;     <span class="hljs-comment">// Ancho del pulso en ticks de 0.5 µs</span>
+<span class="hljs-keyword">volatile</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> msFin = <span class="hljs-number">0</span>;     <span class="hljs-comment">// millis() al terminar el pulso</span>
+<span class="hljs-keyword">volatile</span> <span class="hljs-type">bool</span> listo = <span class="hljs-literal">false</span>;
+
+<span class="hljs-built_in">ISR</span>(TIMER1_CAPT_vect) {
+  <span class="hljs-keyword">if</span> (TCCR1B &amp; (<span class="hljs-number">1</span> &lt;&lt; ICES1)) {        <span class="hljs-comment">// Se capturó un flanco de subida</span>
+    tSubida = ICR1;
+    TCCR1B &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; ICES1);          <span class="hljs-comment">// Ahora esperar el flanco de bajada</span>
+  } <span class="hljs-keyword">else</span> {                            <span class="hljs-comment">// Se capturó un flanco de bajada</span>
+    anchoTicks = ICR1 - tSubida;      <span class="hljs-comment">// Resta sin signo de 16 bits</span>
+    msFin = <span class="hljs-built_in">millis</span>();
+    listo = <span class="hljs-literal">true</span>;
+    TCCR1B |= (<span class="hljs-number">1</span> &lt;&lt; ICES1);           <span class="hljs-comment">// Preparar el siguiente flanco de subida</span>
+  }
+  TIFR1 = (<span class="hljs-number">1</span> &lt;&lt; ICF1);                <span class="hljs-comment">// Limpiar ICF1 después de cambiar ICES1</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">timer1CapturaInit</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-built_in">cli</span>();
+  TCCR1A = <span class="hljs-number">0</span>;                                          <span class="hljs-comment">// Modo normal, sin salidas OC1A/OC1B</span>
+  TCCR1B = (<span class="hljs-number">1</span> &lt;&lt; ICNC1) | (<span class="hljs-number">1</span> &lt;&lt; ICES1) | (<span class="hljs-number">1</span> &lt;&lt; CS11);  <span class="hljs-comment">// Cancelador, flanco de subida, /8</span>
+  TCNT1  = <span class="hljs-number">0</span>;
+  TIFR1  = (<span class="hljs-number">1</span> &lt;&lt; ICF1);                                <span class="hljs-comment">// Bandera limpia</span>
+  TIMSK1 = (<span class="hljs-number">1</span> &lt;&lt; ICIE1);                               <span class="hljs-comment">// Habilita la interrupción de captura</span>
+  <span class="hljs-built_in">sei</span>();
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">dispararTrig</span><span class="hljs-params">()</span> </span>{
+  PORTD &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PORTD7);
+  <span class="hljs-built_in">delayMicroseconds</span>(<span class="hljs-number">2</span>);
+  PORTD |= (<span class="hljs-number">1</span> &lt;&lt; PORTD7);             <span class="hljs-comment">// TRIG en alto</span>
+  <span class="hljs-built_in">delayMicroseconds</span>(<span class="hljs-number">10</span>);
+  PORTD &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PORTD7);            <span class="hljs-comment">// TRIG en bajo</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  DDRD |= (<span class="hljs-number">1</span> &lt;&lt; DDD7);                <span class="hljs-comment">// PD7 (D7) como salida: TRIG</span>
+  DDRB &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; DDB0);               <span class="hljs-comment">// PB0 (D8) como entrada: ECHO / ICP1</span>
+  PORTB &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PORTB0);            <span class="hljs-comment">// Sin pull-up (el módulo maneja la línea)</span>
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+  <span class="hljs-built_in">timer1CapturaInit</span>();
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"ticks,t_us,dT_cm"</span>));
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  listo = <span class="hljs-literal">false</span>;
+  TCCR1B |= (<span class="hljs-number">1</span> &lt;&lt; ICES1);             <span class="hljs-comment">// Empezar siempre esperando la subida</span>
+  TIFR1 = (<span class="hljs-number">1</span> &lt;&lt; ICF1);
+  <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> msDisparo = <span class="hljs-built_in">millis</span>();
+  <span class="hljs-built_in">dispararTrig</span>();
+
+  <span class="hljs-keyword">while</span> (!listo &amp;&amp; (<span class="hljs-built_in">millis</span>() - msDisparo) &lt; <span class="hljs-number">40</span>) { }   <span class="hljs-comment">// Espera máxima de 40 ms</span>
+
+  <span class="hljs-built_in">noInterrupts</span>();
+  <span class="hljs-type">bool</span> ok = listo;
+  <span class="hljs-type">uint16_t</span> ticks = anchoTicks;
+  <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> fin = msFin;
+  <span class="hljs-built_in">interrupts</span>();
+
+  <span class="hljs-keyword">if</span> (!ok || (fin - msDisparo) &gt; <span class="hljs-number">30</span>) {
+    Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"fuera de rango"</span>));
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-type">float</span> t_us = ticks * <span class="hljs-number">0.5</span>;                 <span class="hljs-comment">// 8 / 16 MHz = 0.5 µs por tick</span>
+    <span class="hljs-type">float</span> v = <span class="hljs-number">331.3</span> + <span class="hljs-number">0.606</span> * TEMP_C;
+    <span class="hljs-type">float</span> dT = t_us * v / <span class="hljs-number">20000.0</span>;
+    Serial.<span class="hljs-built_in">print</span>(ticks);   Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+    Serial.<span class="hljs-built_in">print</span>(t_us, <span class="hljs-number">1</span>); Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+    Serial.<span class="hljs-built_in">println</span>(dT, <span class="hljs-number">1</span>);
+  }
+  <span class="hljs-built_in">delay</span>(<span class="hljs-number">60</span>);                                  <span class="hljs-comment">// Ciclo de medición &gt; 60 ms</span>
+}
+</code></pre>
+<p><strong>Comparación pedida en el reporte:</strong> con <code>pulseIn()</code> la CPU queda detenida mientras dura el eco (hasta 30 ms por medición); con la captura de entrada la CPU sólo atiende dos interrupciones breves por medición y podría ejecutar otras tareas en el bucle de espera. Explicar también por qué la resolución teórica de 0.5 µs (≈ 0.09 mm) no mejora la resolución real del módulo, limitada a ≈ 3 mm.</p>
+<h4 id="tabla-de-mediciones-y-análisis-de-error-">Tabla de mediciones y análisis de error <a href="#tabla-de-mediciones-y-anlisis-de-error" id="tabla-de-mediciones-y-anlisis-de-error"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Distancia de referencia (cm)</th>
+<th>Media <code>pulseIn()</code> (cm)</th>
+<th>Desv. est. (cm)</th>
+<th>Media Timer1 (cm)</th>
+<th>Desv. est. (cm)</th>
+<th>Error absoluto Timer1 (cm)</th>
+<th>Error relativo Timer1 (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>30</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>50</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>100</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Graficar distancia medida contra distancia de referencia, ajustar una recta por mínimos cuadrados y reportar pendiente, ordenada al origen y coeficiente de determinación; una pendiente distinta de 1 indica error de ganancia (por ejemplo, la velocidad del sonido supuesta) y una ordenada distinta de 0, desplazamiento (por ejemplo, el cero de la cinta). Calcular cuánto cambia la distancia a 100 cm si se usa 58 µs/cm en lugar de la velocidad corregida por temperatura.</p>
+<h3 id="cuestionario-">Cuestionario <a href="#cuestionario" id="cuestionario"></a></h3>
+<ol>
+<li>¿Qué distancia máxima puede medirse con el Timer1 a preescalador 8 antes de que el contador dé la vuelta? ¿Qué preescalador usaría para medir pulsos de hasta 100 ms y qué resolución obtendría?</li>
+<li>¿Por qué se limpia <code>ICF1</code> escribiendo un 1 y no un 0? ¿Por qué debe hacerse después de cambiar <code>ICES1</code>?</li>
+<li>Explique qué ocurre con la lectura cuando el blanco está inclinado o es blando, relacionándolo con el ángulo de medición de 15° de la hoja de datos.</li>
+<li>¿Qué pasaría si se usara la biblioteca <code>Servo</code> al mismo tiempo que esta versión por registros? Proponga una solución.</li>
+<li>¿Qué ventaja aporta la mediana de 5 disparos frente al promedio de 5 disparos ante lecturas aisladas erróneas?</li>
+<li>Calcule el error relativo de distancia si la temperatura real es 35 °C y se usa el factor 58 µs/cm.</li>
+<li>¿Por qué el cancelador de ruido <code>ICNC1</code> retrasa la captura y por qué ese retraso no afecta el ancho medido?</li>
+</ol>
+<h3 id="práctica-3-sensor-digital-i²c-bme280-con-registro-de-datos-por-serial-"><mark style="color:$success;">Práctica 3: sensor digital I²C BME280 con registro de datos por Serial</mark> <a href="#id-19-prctica-3-sensor-digital-ic-bme280-con-registro" id="id-19-prctica-3-sensor-digital-ic-bme280-con-registro"></a></h3>
+<h4 id="objetivo-">Objetivo <a href="#objetivo" id="objetivo"></a></h4>
+<p>Leer temperatura, presión y humedad del sensor digital BME280 por el bus I²C, primero con la biblioteca <code>Adafruit_BME280</code> en modo forzado y con registro de datos en formato CSV por <code>Serial</code> (<a href="https://docs.arduino.cc/language-reference/en/functions/communication/serial/" target="_blank">Arduino, Serial</a>), y después con acceso directo a los registros TWI del ATmega328P (<code>TWBR</code>, <code>TWCR</code>, <code>TWDR</code>, <code>TWSR</code>) para leer el identificador del chip, los coeficientes de calibración de fábrica y la temperatura cruda, y aplicar la compensación entera de la hoja de datos.</p>
+<h3 id="material-y-equipo-">Material y equipo <a href="#material-y-equipo" id="material-y-equipo"></a></h3>
+<table>
+<thead>
+<tr>
+<th>Cantidad</th>
+<th>Componente</th>
+<th>Observación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Arduino Uno Rev3 y cable USB</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Módulo BME280 con regulador de 3.3 V y traductor de nivel I²C (por ejemplo, Adafruit 2652 o equivalente de 4 pines “VIN, GND, SCL, SDA”)</td>
+<td>El chip BME280 trabaja a 1.71–3.6 V; no conectar un módulo sin regulador a 5 V</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Protoboard y cables cortos (menos de 20 cm)</td>
+<td>Reduce la capacitancia del bus</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Sensor DS18B20 de la Práctica 1 o termómetro</td>
+<td>Referencia de temperatura</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Higrómetro digital (opcional)</td>
+<td>Referencia de humedad</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Dato de presión de una estación meteorológica cercana y altitud del laboratorio</td>
+<td>Referencia de presión</td>
+</tr>
+</tbody>
+</table>
+<h3 id="marco-teórico-breve-">Marco teórico breve <a href="#marco-terico-breve" id="marco-terico-breve"></a></h3>
+<p>El BME280 de Bosch Sensortec integra sensores de humedad, presión y temperatura, con exactitud absoluta de ±3 %HR (20 % a 80 %HR), ±1.0 hPa (300 hPa a 1100 hPa, de 0 °C a 65 °C) y ±0.5 °C (de 0 °C a 65 °C), interfaces I²C y SPI, y una dirección I²C de 7 bits de 0x76 (SDO a GND) o 0x77 (SDO a VDDIO); su registro <code>id</code> (0xD0) contiene 0x60 (<a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf" target="_blank">Bosch Sensortec, BME280 Datasheet</a>). El sensor entrega valores crudos (<code>adc_T</code> de 20 bits en 0xFA–0xFC) que deben compensarse con coeficientes de fábrica almacenados en su memoria (<code>dig_T1</code> a <code>dig_T3</code> en 0x88–0x8D); la biblioteca lo hace automáticamente, pero la versión por registros lo hace explícitamente con el código entero que publica la hoja de datos. Para monitoreo meteorológico, la hoja de datos recomienda modo forzado, una muestra por minuto, sobremuestreo ×1 y filtro desactivado, lo que reduce el autocalentamiento y el consumo.</p>
+<p>El periférico <strong>TWI</strong> del ATmega328P implementa I²C. La frecuencia de SCL es fSCL=fCPU/(16+2⋅TWBR⋅4TWPS)f_{SCL} = f_{CPU} / (16 + 2 \cdot TWBR \cdot 4^{TWPS})fSCL​=fCPU​/(16+2⋅TWBR⋅4TWPS); con <code>TWBR = 72</code> y preescalador 1 se obtienen 100 kHz. Cada operación se lanza escribiendo en <code>TWCR</code> con <code>TWINT</code> = 1, se espera a que el hardware vuelva a activar <code>TWINT</code> y se comprueba el código de estado en <code>TWSR &amp; 0xF8</code> (0x08 START, 0x10 START repetido, 0x18 SLA+W con ACK, 0x28 dato con ACK, 0x40 SLA+R con ACK) (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P, sección 22</a>). La biblioteca <code>Wire</code> encapsula esa misma máquina de estados (<a href="https://docs.arduino.cc/language-reference/en/functions/communication/wire/" target="_blank">Arduino, Wire</a>). El bus I²C se presentó en el Tema 1, apartado 3.9.</p>
+<h3 id="esquema-descrito-pin-por-pin-">Esquema descrito (pin por pin) <a href="#esquema-descrito-pin-por-pin" id="esquema-descrito-pin-por-pin"></a></h3>
+<table>
+<thead>
+<tr>
+<th>Terminal del módulo BME280</th>
+<th>Conexión en la Arduino Uno</th>
+<th>Puerto / periférico del ATmega328P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VIN</td>
+<td>5 V (el regulador del módulo entrega 3.3 V al chip)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SCL (SCK)</td>
+<td>A5 (también rotulado SCL junto a AREF)</td>
+<td>PC5 / SCL del TWI</td>
+</tr>
+<tr>
+<td>SDA (SDI)</td>
+<td>A4 (también rotulado SDA junto a AREF)</td>
+<td>PC4 / SDA del TWI</td>
+</tr>
+<tr>
+<td>SDO (si el módulo lo expone)</td>
+<td>GND para dirección 0x76; 3.3 V para 0x77</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CS (si el módulo lo expone)</td>
+<td>Sin conectar o a 3.3 V (selecciona I²C)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Los módulos con traductor de nivel ya incluyen resistencias de pull-up en SDA y SCL. Si se usa un módulo de 3.3 V sin traductor, se requiere un traductor de nivel externo (apartado 10.5; <a href="https://www.ti.com/lit/an/slva704/slva704.pdf" target="_blank">Texas Instruments, SLVA704</a>).</p>
+<h3 id="procedimiento-">Procedimiento <a href="#procedimiento" id="procedimiento"></a></h3>
+<ol>
+<li>Montar el circuito y ejecutar un escáner I²C (ejemplo incluido en la documentación de <code>Wire</code>) para confirmar la dirección 0x76 o 0x77.</li>
+<li>Instalar la biblioteca <code>Adafruit BME280 Library</code> y su dependencia <code>Adafruit Unified Sensor</code> (<a href="https://github.com/adafruit/Adafruit_BME280_Library" target="_blank">Adafruit, BME280 Library</a>).</li>
+<li>Cargar el sketch de alto nivel, abrir el Monitor Serie a 115200 baudios y verificar el encabezado CSV y los datos.</li>
+<li>Abrir el Serial Plotter del Arduino IDE para observar la evolución de las tres variables; soplar suavemente cerca del sensor y observar la respuesta de la humedad y la temperatura.</li>
+<li>Registrar al menos 10 minutos de datos con el periodo de 2 s, copiar la salida del Monitor Serie a un archivo <code>p3_datos.csv</code> y graficarla.</li>
+<li>Comparar temperatura con el DS18B20, humedad con el higrómetro y presión con la estación meteorológica, reducida a la altitud del laboratorio (la presión disminuye aproximadamente 12 hPa por cada 100 m cerca del nivel del mar).</li>
+<li>Cargar la versión por registros y comprobar que el identificador leído es 0x60 y que la temperatura coincide con la de la biblioteca (±0.1 °C).</li>
+</ol>
+<h3 id="código-de-ejemplo-alto-nivel-">Código de ejemplo (alto nivel) <a href="#cdigo-de-ejemplo-alto-nivel" id="cdigo-de-ejemplo-alto-nivel"></a></h3>
+<pre><code>// Práctica 3 - BME280 por I2C con la biblioteca Adafruit_BME280 y registro CSV por Serial
+#include &lt;Wire.h&gt;
+#include &lt;Adafruit_Sensor.h&gt;
+#include &lt;Adafruit_BME280.h&gt;
+
+const uint8_t DIRECCION_BME280 = 0x76;   // 0x77 si SDO está a VDDIO
+const unsigned long PERIODO_MS = 2000;    // 2 s en el laboratorio; 60 s para monitoreo meteorológico
+
+Adafruit_BME280 bme;
+unsigned long ultimo = 0;
+
+void setup() {
+  Serial.begin(115200);
+  if (!bme.begin(DIRECCION_BME280)) {          // Inicia Wire y verifica el chip id 0x60
+    Serial.println(F("# Error: no se encontró el BME280. Revise conexiones y dirección."));
+    while (true) { }
+  }
+  // Configuración recomendada por Bosch para monitoreo meteorológico:
+  // modo forzado, sobremuestreo x1 en T, P y HR, filtro IIR desactivado
+  bme.setSampling(Adafruit_BME280::MODE_FORCED,
+                  Adafruit_BME280::SAMPLING_X1,   // temperatura
+                  Adafruit_BME280::SAMPLING_X1,   // presión
+                  Adafruit_BME280::SAMPLING_X1,   // humedad
+                  Adafruit_BME280::FILTER_OFF);
+  Serial.println(F("t_ms,T_C,P_hPa,HR_pct"));     // Encabezado CSV
+}
+
+void loop() {
+  if (millis() - ultimo &gt;= PERIODO_MS) {
+    ultimo = millis();
+    bme.takeForcedMeasurement();                   // Una conversión y vuelve a reposo
+    float t = bme.readTemperature();               // °C
+    float p = bme.readPressure() / 100.0F;         // Pa -&gt; hPa
+    float h = bme.readHumidity();                  // %HR
+    Serial.print(ultimo); Serial.print(',');
+    Serial.print(t, 2);   Serial.print(',');
+    Serial.print(p, 2);   Serial.print(',');
+    Serial.println(h, 2);
+  }
+}
+</code></pre><h3 id="código-equivalente-por-acceso-directo-a-registros-">Código equivalente por acceso directo a registros <a href="#cdigo-equivalente-por-acceso-directo-a-registros" id="cdigo-equivalente-por-acceso-directo-a-registros"></a></h3>
+<p>Esta versión no incluye <code>Wire</code> ni la biblioteca del sensor: implementa las primitivas I²C con los registros TWI y lee sólo la temperatura para mantener el código breve. La extensión a presión y humedad sigue el mismo patrón con los coeficientes <code>dig_P1</code>–<code>dig_P9</code> y <code>dig_H1</code>–<code>dig_H6</code> y las funciones de compensación de la sección 4.2.3 de la hoja de datos, y se deja como reto opcional. Las fórmulas de <code>var1</code>, <code>var2</code> y <code>t_fine</code> se transcriben de la hoja de datos del BME280.</p>
+<pre><code>// Práctica 3 - Versión por registros TWI: lectura de id, calibración y temperatura del BME280
+#include &lt;avr/io.h&gt;
+
+#define BME_DIR       0x76     // Dirección de 7 bits
+#define REG_ID        0xD0     // Debe contener 0x60
+#define REG_CALIB_T   0x88     // dig_T1..dig_T3 (6 bytes)
+#define REG_CTRL_HUM  0xF2
+#define REG_STATUS    0xF3
+#define REG_CTRL_MEAS 0xF4
+#define REG_TEMP_MSB  0xFA     // 0xFA, 0xFB, 0xFC
+
+uint16_t dig_T1; int16_t dig_T2, dig_T3;
+
+// ---------- Primitivas TWI ----------
+void twiInit() {
+  TWSR = 0;                                  // TWPS1:0 = 00 -&gt; preescalador 1
+  TWBR = 72;                                 // 16 MHz / (16 + 2*72) = 100 kHz
+  TWCR = (1 &lt;&lt; TWEN);                        // Habilita el TWI (toma PC4 y PC5)
+}
+
+uint8_t twiEsperar() {
+  while (!(TWCR &amp; (1 &lt;&lt; TWINT))) { }         // El hardware activa TWINT al terminar
+  return TWSR &amp; 0xF8;                        // Código de estado sin bits de preescalador
+}
+
+uint8_t twiStart() {
+  TWCR = (1 &lt;&lt; TWINT) | (1 &lt;&lt; TWSTA) | (1 &lt;&lt; TWEN);
+  return twiEsperar();                       // 0x08 START o 0x10 START repetido
+}
+
+void twiStop() {
+  TWCR = (1 &lt;&lt; TWINT) | (1 &lt;&lt; TWSTO) | (1 &lt;&lt; TWEN);
+  while (TWCR &amp; (1 &lt;&lt; TWSTO)) { }            // TWSTO se limpia al enviarse el STOP
+}
+
+uint8_t twiEscribir(uint8_t dato) {
+  TWDR = dato;
+  TWCR = (1 &lt;&lt; TWINT) | (1 &lt;&lt; TWEN);
+  return twiEsperar();                       // 0x18 SLA+W ACK, 0x28 dato ACK, 0x40 SLA+R ACK
+}
+
+uint8_t twiLeer(bool ack) {
+  TWCR = (1 &lt;&lt; TWINT) | (1 &lt;&lt; TWEN) | (ack ? (1 &lt;&lt; TWEA) : 0); // ACK salvo el último byte
+  twiEsperar();
+  return TWDR;
+}
+
+// ---------- Acceso a registros del BME280 ----------
+bool bmeEscribir(uint8_t reg, uint8_t valor) {
+  if (twiStart() != 0x08) { twiStop(); return false; }
+  if (twiEscribir(BME_DIR &lt;&lt; 1) != 0x18) { twiStop(); return false; }   // SLA+W
+  if (twiEscribir(reg) != 0x28) { twiStop(); return false; }
+  if (twiEscribir(valor) != 0x28) { twiStop(); return false; }
+  twiStop();
+  return true;
+}
+
+bool bmeLeer(uint8_t reg, uint8_t *buf, uint8_t n) {
+  if (twiStart() != 0x08) { twiStop(); return false; }
+  if (twiEscribir(BME_DIR &lt;&lt; 1) != 0x18) { twiStop(); return false; }   // SLA+W
+  if (twiEscribir(reg) != 0x28) { twiStop(); return false; }            // Registro inicial
+  if (twiStart() != 0x10) { twiStop(); return false; }                  // START repetido
+  if (twiEscribir((BME_DIR &lt;&lt; 1) | 1) != 0x40) { twiStop(); return false; } // SLA+R
+  for (uint8_t i = 0; i &lt; n; i++) buf[i] = twiLeer(i &lt; n - 1);          // Autoincremento
+  twiStop();
+  return true;
+}
+
+// ---------- Compensación entera de la hoja de datos (resultado en 0.01 °C) ----------
+int32_t compensarT(int32_t adc_T) {
+  int32_t var1, var2, t_fine;
+  var1 = ((((adc_T &gt;&gt; 3) - ((int32_t)dig_T1 &lt;&lt; 1))) * ((int32_t)dig_T2)) &gt;&gt; 11;
+  var2 = (((((adc_T &gt;&gt; 4) - ((int32_t)dig_T1)) * ((adc_T &gt;&gt; 4) - ((int32_t)dig_T1))) &gt;&gt; 12) *
+          ((int32_t)dig_T3)) &gt;&gt; 14;
+  t_fine = var1 + var2;
+  return (t_fine * 5 + 128) &gt;&gt; 8;
+}
+
+void setup() {
+  Serial.begin(115200);                 // Serial sólo para mostrar resultados
+  twiInit();
+
+  uint8_t id = 0;
+  if (!bmeLeer(REG_ID, &amp;id, 1) || id != 0x60) {
+    Serial.print(F("# Error: id leído = 0x")); Serial.println(id, HEX);
+    while (true) { }
+  }
+  Serial.println(F("# BME280 detectado, id = 0x60"));
+
+  uint8_t c[6];
+  bmeLeer(REG_CALIB_T, c, 6);           // Little endian: LSB primero
+  dig_T1 = (uint16_t)(c[1] &lt;&lt; 8 | c[0]);
+  dig_T2 = (int16_t)(c[3] &lt;&lt; 8 | c[2]);
+  dig_T3 = (int16_t)(c[5] &lt;&lt; 8 | c[4]);
+  Serial.print(F("# dig_T1=")); Serial.print(dig_T1);
+  Serial.print(F(" dig_T2="));  Serial.print(dig_T2);
+  Serial.print(F(" dig_T3="));  Serial.println(dig_T3);
+  Serial.println(F("t_ms,adc_T,T_C"));
+}
+
+void loop() {
+  bmeEscribir(REG_CTRL_HUM, 0x01);      // osrs_h = x1 (se aplica al escribir ctrl_meas)
+  bmeEscribir(REG_CTRL_MEAS, 0x25);     // osrs_t = 001, osrs_p = 001, mode = 01 (forzado)
+
+  uint8_t st;
+  do { bmeLeer(REG_STATUS, &amp;st, 1); } while (st &amp; 0x08);  // Bit measuring[3]
+
+  uint8_t r[3];
+  bmeLeer(REG_TEMP_MSB, r, 3);
+  int32_t adc_T = ((int32_t)r[0] &lt;&lt; 12) | ((int32_t)r[1] &lt;&lt; 4) | (r[2] &gt;&gt; 4); // 20 bits
+  int32_t t100 = compensarT(adc_T);
+
+  Serial.print(millis()); Serial.print(',');
+  Serial.print(adc_T);    Serial.print(',');
+  Serial.println(t100 / 100.0, 2);
+  delay(2000);
+}
+</code></pre><p><strong>Nota técnica:</strong> inmediatamente después de escribir <code>ctrl_meas</code>, el bit <code>measuring</code> puede tardar unos microsegundos en activarse; si la primera lectura resulta igual a la anterior, añadir <code>delay(10)</code> antes del bucle de espera (con sobremuestreo ×1 la conversión forzada de T, P y HR dura menos de 10 ms según el apéndice de tiempos de la hoja de datos).</p>
+<p><strong>Comparación pedida en el reporte:</strong> identificar, en el código de la biblioteca <code>Adafruit_BME280</code> (archivo <code>Adafruit_BME280.cpp</code>), las funciones que corresponden a <code>bmeLeer()</code>, a la lectura de coeficientes y a <code>compensarT()</code>, y explicar qué hace <code>Wire.requestFrom()</code> en términos de los estados TWI 0x10 y 0x40.</p>
+<h3 id="tabla-de-mediciones-y-análisis-de-error-">Tabla de mediciones y análisis de error <a href="#tabla-de-mediciones-y-anlisis-de-error" id="tabla-de-mediciones-y-anlisis-de-error"></a></h3>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Media BME280 (10 min)</th>
+<th>Desv. est.</th>
+<th>Valor de referencia</th>
+<th>Instrumento de referencia</th>
+<th>Error absoluto</th>
+<th>Error relativo (%)</th>
+<th>¿Dentro de la exactitud de la hoja de datos?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperatura (°C)</td>
+<td></td>
+<td></td>
+<td></td>
+<td>DS18B20</td>
+<td></td>
+<td></td>
+<td>±0.5 °C (BME280) y ±0.5 °C (DS18B20)</td>
+</tr>
+<tr>
+<td>Humedad relativa (%HR)</td>
+<td></td>
+<td></td>
+<td></td>
+<td>Higrómetro</td>
+<td></td>
+<td></td>
+<td>±3 %HR</td>
+</tr>
+<tr>
+<td>Presión absoluta (hPa)</td>
+<td></td>
+<td></td>
+<td></td>
+<td>Estación meteorológica reducida a la altitud local</td>
+<td></td>
+<td></td>
+<td>±1.0 hPa</td>
+</tr>
+<tr>
+<td>Temperatura por registros (°C)</td>
+<td></td>
+<td></td>
+<td>Media de la biblioteca</td>
+<td>Sketch de alto nivel</td>
+<td></td>
+<td></td>
+<td>±0.1 °C esperado</td>
+</tr>
+</tbody>
+</table>
+<p>Analizar la gráfica temporal: identificar el autocalentamiento (comparar la temperatura con periodo de 2 s y con periodo de 60 s), el tiempo de respuesta al soplar y el ruido de la presión. Estimar la altitud a partir de la presión medida y compararla con la altitud conocida del laboratorio.</p>
+<h3 id="cuestionario-">Cuestionario <a href="#cuestionario" id="cuestionario"></a></h3>
+<ol>
+<li>¿Por qué <code>dig_T1</code> se declara sin signo y <code>dig_T2</code> y <code>dig_T3</code> con signo? ¿Qué error aparecería si todos se declararan <code>uint16_t</code>?</li>
+<li>Describa la secuencia completa de estados TWI (con sus códigos) para leer 3 bytes desde el registro 0xFA.</li>
+<li>¿Por qué la escritura en <code>ctrl_hum</code> (0xF2) sólo surte efecto después de escribir <code>ctrl_meas</code> (0xF4)? Cite la sección de la hoja de datos.</li>
+<li>Calcule el valor de <code>TWBR</code> para una frecuencia SCL de 400 kHz. ¿Qué limitaciones físicas del bus habría que considerar?</li>
+<li>¿Qué diferencia de temperatura observó entre el periodo de 2 s y el de 60 s? Explíquela con el concepto de autocalentamiento.</li>
+<li>¿Por qué la presión que reporta una estación meteorológica no coincide directamente con la del BME280 y cómo se corrige?</li>
+<li>¿Qué ventajas tiene el formato CSV con encabezado para el registro de datos frente a imprimir texto libre? Proponga cómo añadir una marca de tiempo real sin un reloj de tiempo real.</li>
+</ol>
+<hr></hr>
+<h3 id="formato-común-del-reporte-de-laboratorio-">Formato común del reporte de laboratorio <a href="#formato-comn-del-reporte-de-laboratorio" id="formato-comn-del-reporte-de-laboratorio"></a></h3>
+<p>Cada práctica se entrega con la misma estructura, que corresponde al criterio “Reporte de laboratorio” del Instrumento 3:</p>
+<ol>
+<li><strong>Portada:</strong> institución, asignatura y clave (Sistemas Programables, SCC-1023), número y nombre de la práctica, integrantes, grupo y fecha.</li>
+<li><strong>Objetivo:</strong> el de la práctica, reformulado por el equipo en sus propias palabras.</li>
+<li><strong>Marco teórico:</strong> máximo una cuartilla, con al menos dos referencias a hojas de datos (fabricante, documento, página o sección y URL).</li>
+<li><strong>Material y equipo:</strong> lista real utilizada, incluidos números de parte y valores medidos de los componentes.</li>
+<li><strong>Esquema:</strong> tabla pin por pin y fotografía del montaje con los cables identificables.</li>
+<li><strong>Código:</strong> versión de alto nivel y versión por registros, comentadas, con una tabla que indique qué registro y qué bits modifica cada instrucción de la versión por registros.</li>
+<li><strong>Resultados:</strong> tablas de mediciones completas, capturas del Monitor Serie o Serial Plotter y archivo CSV anexo.</li>
+<li><strong>Análisis de error:</strong> cálculos de error absoluto y relativo, desviación estándar, incertidumbre simplificada y, cuando aplique, calibración, con su interpretación.</li>
+<li><strong>Cuestionario:</strong> respuestas numeradas con justificación técnica.</li>
+<li><strong>Conclusiones:</strong> individuales, de 5 a 10 líneas cada una, que relacionen lo observado con el objetivo y con al menos un concepto del apartado A.</li>
+<li><strong>Referencias:</strong> en formato numerado y con URL verificable.</li>
+</ol>
 
                                 
                                 </section>
@@ -1083,7 +2015,7 @@ M1001 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlis
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"2.5 Prácticas","level":"1.3.6","depth":2,"next":{"title":"2.6 Evaluaciones","level":"1.3.7","depth":2,"path":"chapters/capitulo2/2.6-evaluaciones.md","ref":"chapters/capitulo2/2.6-evaluaciones.md","articles":[]},"previous":{"title":"2.4 Proximidad","level":"1.3.5","depth":2,"path":"chapters/capitulo2/2.4-proximidad.md","ref":"chapters/capitulo2/2.4-proximidad.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo2/2.5-practicas.md","mtime":"2026-12-02T16:34:33.647Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-02T16:47:10.776Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"2.5 Prácticas","level":"1.3.6","depth":2,"next":{"title":"2.6 Evaluaciones","level":"1.3.7","depth":2,"path":"chapters/capitulo2/2.6-evaluaciones.md","ref":"chapters/capitulo2/2.6-evaluaciones.md","articles":[]},"previous":{"title":"2.4 Proximidad","level":"1.3.5","depth":2,"path":"chapters/capitulo2/2.4-proximidad.md","ref":"chapters/capitulo2/2.4-proximidad.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo2/2.5-practicas.md","mtime":"2026-12-02T17:41:06.506Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-02T17:42:36.780Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
