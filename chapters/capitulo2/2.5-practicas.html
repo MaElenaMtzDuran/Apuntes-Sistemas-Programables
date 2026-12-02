@@ -1631,51 +1631,12 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 <h4 id="objetivo-">Objetivo <a href="#objetivo" id="objetivo"></a></h4>
 <p>Leer temperatura, presión y humedad del sensor digital BME280 por el bus I²C, primero con la biblioteca <code>Adafruit_BME280</code> en modo forzado y con registro de datos en formato CSV por <code>Serial</code> (<a href="https://docs.arduino.cc/language-reference/en/functions/communication/serial/" target="_blank">Arduino, Serial</a>), y después con acceso directo a los registros TWI del ATmega328P (<code>TWBR</code>, <code>TWCR</code>, <code>TWDR</code>, <code>TWSR</code>) para leer el identificador del chip, los coeficientes de calibración de fábrica y la temperatura cruda, y aplicar la compensación entera de la hoja de datos.</p>
 <h3 id="material-y-equipo-">Material y equipo <a href="#material-y-equipo" id="material-y-equipo"></a></h3>
-<table>
-<thead>
-<tr>
-<th>Cantidad</th>
-<th>Componente</th>
-<th>Observación</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Arduino Uno Rev3 y cable USB</td>
-<td>—</td>
-</tr>
-<tr>
-<td>1</td>
-<td>Módulo BME280 con regulador de 3.3 V y traductor de nivel I²C (por ejemplo, Adafruit 2652 o equivalente de 4 pines “VIN, GND, SCL, SDA”)</td>
-<td>El chip BME280 trabaja a 1.71–3.6 V; no conectar un módulo sin regulador a 5 V</td>
-</tr>
-<tr>
-<td>1</td>
-<td>Protoboard y cables cortos (menos de 20 cm)</td>
-<td>Reduce la capacitancia del bus</td>
-</tr>
-<tr>
-<td>1</td>
-<td>Sensor DS18B20 de la Práctica 1 o termómetro</td>
-<td>Referencia de temperatura</td>
-</tr>
-<tr>
-<td>1</td>
-<td>Higrómetro digital (opcional)</td>
-<td>Referencia de humedad</td>
-</tr>
-<tr>
-<td>—</td>
-<td>Dato de presión de una estación meteorológica cercana y altitud del laboratorio</td>
-<td>Referencia de presión</td>
-</tr>
-</tbody>
-</table>
-<h3 id="marco-teórico-breve-">Marco teórico breve <a href="#marco-terico-breve" id="marco-terico-breve"></a></h3>
+<table><thead><tr><th width="100">Cantidad</th><th>Componente</th><th>Observación</th></tr></thead><tbody><tr><td>1</td><td>Arduino Uno Rev3 y cable USB</td><td>—</td></tr><tr><td>1</td><td>Módulo BME280 con regulador de 3.3 V y traductor de nivel I²C (por ejemplo, Adafruit 2652 o equivalente de 4 pines “VIN, GND, SCL, SDA”)</td><td>El chip BME280 trabaja a 1.71–3.6 V; no conectar un módulo sin regulador a 5 V</td></tr><tr><td>1</td><td>Protoboard y cables cortos (menos de 20 cm)</td><td>Reduce la capacitancia del bus</td></tr><tr><td>1</td><td>Sensor DS18B20 de la Práctica 1 o termómetro</td><td>Referencia de temperatura</td></tr><tr><td>1</td><td>Higrómetro digital (opcional)</td><td>Referencia de humedad</td></tr><tr><td>—</td><td>Dato de presión de una estación meteorológica cercana y altitud del laboratorio</td><td>Referencia de presión</td></tr></tbody></table>
+
+<h4 id="marco-teórico-breve-">Marco teórico breve <a href="#marco-terico-breve" id="marco-terico-breve"></a></h4>
 <p>El BME280 de Bosch Sensortec integra sensores de humedad, presión y temperatura, con exactitud absoluta de ±3 %HR (20 % a 80 %HR), ±1.0 hPa (300 hPa a 1100 hPa, de 0 °C a 65 °C) y ±0.5 °C (de 0 °C a 65 °C), interfaces I²C y SPI, y una dirección I²C de 7 bits de 0x76 (SDO a GND) o 0x77 (SDO a VDDIO); su registro <code>id</code> (0xD0) contiene 0x60 (<a href="https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf" target="_blank">Bosch Sensortec, BME280 Datasheet</a>). El sensor entrega valores crudos (<code>adc_T</code> de 20 bits en 0xFA–0xFC) que deben compensarse con coeficientes de fábrica almacenados en su memoria (<code>dig_T1</code> a <code>dig_T3</code> en 0x88–0x8D); la biblioteca lo hace automáticamente, pero la versión por registros lo hace explícitamente con el código entero que publica la hoja de datos. Para monitoreo meteorológico, la hoja de datos recomienda modo forzado, una muestra por minuto, sobremuestreo ×1 y filtro desactivado, lo que reduce el autocalentamiento y el consumo.</p>
-<p>El periférico <strong>TWI</strong> del ATmega328P implementa I²C. La frecuencia de SCL es fSCL=fCPU/(16+2⋅TWBR⋅4TWPS)f_{SCL} = f_{CPU} / (16 + 2 \cdot TWBR \cdot 4^{TWPS})fSCL​=fCPU​/(16+2⋅TWBR⋅4TWPS); con <code>TWBR = 72</code> y preescalador 1 se obtienen 100 kHz. Cada operación se lanza escribiendo en <code>TWCR</code> con <code>TWINT</code> = 1, se espera a que el hardware vuelva a activar <code>TWINT</code> y se comprueba el código de estado en <code>TWSR &amp; 0xF8</code> (0x08 START, 0x10 START repetido, 0x18 SLA+W con ACK, 0x28 dato con ACK, 0x40 SLA+R con ACK) (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P, sección 22</a>). La biblioteca <code>Wire</code> encapsula esa misma máquina de estados (<a href="https://docs.arduino.cc/language-reference/en/functions/communication/wire/" target="_blank">Arduino, Wire</a>). El bus I²C se presentó en el Tema 1, apartado 3.9.</p>
-<h3 id="esquema-descrito-pin-por-pin-">Esquema descrito (pin por pin) <a href="#esquema-descrito-pin-por-pin" id="esquema-descrito-pin-por-pin"></a></h3>
+<p>El periférico <strong>TWI</strong> del ATmega328P implementa I²C. La frecuencia de SCL es f<sub>SCL</sub>=f<sub>CPU</sub> / (16 + 2 ⋅ TWBR ⋅ 4<sup>TWPS</sup>); con <code>TWBR = 72</code> y preescalador 1 se obtienen 100 kHz. Cada operación se lanza escribiendo en <code>TWCR</code> con <code>TWINT</code> = 1, se espera a que el hardware vuelva a activar <code>TWINT</code> y se comprueba el código de estado en <code>TWSR &amp; 0xF8</code> (0x08 START, 0x10 START repetido, 0x18 SLA+W con ACK, 0x28 dato con ACK, 0x40 SLA+R con ACK) (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P, sección 22</a>). La biblioteca <code>Wire</code> encapsula esa misma máquina de estados (<a href="https://docs.arduino.cc/language-reference/en/functions/communication/wire/" target="_blank">Arduino, Wire</a>). El bus I²C se presentó en el Tema 1.</p>
+<h4 id="esquema-descrito-pin-por-pin-">Esquema descrito (pin por pin) <a href="#esquema-descrito-pin-por-pin" id="esquema-descrito-pin-por-pin"></a></h4>
 <table>
 <thead>
 <tr>
@@ -1717,8 +1678,8 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 </tr>
 </tbody>
 </table>
-<p>Los módulos con traductor de nivel ya incluyen resistencias de pull-up en SDA y SCL. Si se usa un módulo de 3.3 V sin traductor, se requiere un traductor de nivel externo (apartado 10.5; <a href="https://www.ti.com/lit/an/slva704/slva704.pdf" target="_blank">Texas Instruments, SLVA704</a>).</p>
-<h3 id="procedimiento-">Procedimiento <a href="#procedimiento" id="procedimiento"></a></h3>
+<p>Los módulos con traductor de nivel ya incluyen resistencias de pull-up en SDA y SCL. Si se usa un módulo de 3.3 V sin traductor, se requiere un traductor de nivel externo (<a href="https://www.ti.com/lit/an/slva704/slva704.pdf" target="_blank">Texas Instruments, SLVA704</a>).</p>
+<h4 id="procedimiento-">Procedimiento <a href="#procedimiento" id="procedimiento"></a></h4>
 <ol>
 <li>Montar el circuito y ejecutar un escáner I²C (ejemplo incluido en la documentación de <code>Wire</code>) para confirmar la dirección 0x76 o 0x77.</li>
 <li>Instalar la biblioteca <code>Adafruit BME280 Library</code> y su dependencia <code>Adafruit Unified Sensor</code> (<a href="https://github.com/adafruit/Adafruit_BME280_Library" target="_blank">Adafruit, BME280 Library</a>).</li>
@@ -1728,169 +1689,171 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 <li>Comparar temperatura con el DS18B20, humedad con el higrómetro y presión con la estación meteorológica, reducida a la altitud del laboratorio (la presión disminuye aproximadamente 12 hPa por cada 100 m cerca del nivel del mar).</li>
 <li>Cargar la versión por registros y comprobar que el identificador leído es 0x60 y que la temperatura coincide con la de la biblioteca (±0.1 °C).</li>
 </ol>
-<h3 id="código-de-ejemplo-alto-nivel-">Código de ejemplo (alto nivel) <a href="#cdigo-de-ejemplo-alto-nivel" id="cdigo-de-ejemplo-alto-nivel"></a></h3>
-<pre><code>// Práctica 3 - BME280 por I2C con la biblioteca Adafruit_BME280 y registro CSV por Serial
-#include &lt;Wire.h&gt;
-#include &lt;Adafruit_Sensor.h&gt;
-#include &lt;Adafruit_BME280.h&gt;
+<h4 id="código-de-ejemplo-alto-nivel-">Código de ejemplo (alto nivel) <a href="#cdigo-de-ejemplo-alto-nivel" id="cdigo-de-ejemplo-alto-nivel"></a></h4>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 3 - BME280 por I2C con la biblioteca Adafruit_BME280 y registro CSV por Serial</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;Wire.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;Adafruit_Sensor.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;Adafruit_BME280.h&gt;</span></span>
 
-const uint8_t DIRECCION_BME280 = 0x76;   // 0x77 si SDO está a VDDIO
-const unsigned long PERIODO_MS = 2000;    // 2 s en el laboratorio; 60 s para monitoreo meteorológico
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> DIRECCION_BME280 = <span class="hljs-number">0x76</span>;   <span class="hljs-comment">// 0x77 si SDO está a VDDIO</span>
+<span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> PERIODO_MS = <span class="hljs-number">2000</span>;    <span class="hljs-comment">// 2 s en el laboratorio; 60 s para monitoreo meteorológico</span>
 
 Adafruit_BME280 bme;
-unsigned long ultimo = 0;
+<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> ultimo = <span class="hljs-number">0</span>;
 
-void setup() {
-  Serial.begin(115200);
-  if (!bme.begin(DIRECCION_BME280)) {          // Inicia Wire y verifica el chip id 0x60
-    Serial.println(F("# Error: no se encontró el BME280. Revise conexiones y dirección."));
-    while (true) { }
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">115200</span>);
+  <span class="hljs-keyword">if</span> (!bme.<span class="hljs-built_in">begin</span>(DIRECCION_BME280)) {          <span class="hljs-comment">// Inicia Wire y verifica el chip id 0x60</span>
+    Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"# Error: no se encontró el BME280. Revise conexiones y dirección."</span>));
+    <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) { }
   }
-  // Configuración recomendada por Bosch para monitoreo meteorológico:
-  // modo forzado, sobremuestreo x1 en T, P y HR, filtro IIR desactivado
-  bme.setSampling(Adafruit_BME280::MODE_FORCED,
-                  Adafruit_BME280::SAMPLING_X1,   // temperatura
-                  Adafruit_BME280::SAMPLING_X1,   // presión
-                  Adafruit_BME280::SAMPLING_X1,   // humedad
+  <span class="hljs-comment">// Configuración recomendada por Bosch para monitoreo meteorológico:</span>
+  <span class="hljs-comment">// modo forzado, sobremuestreo x1 en T, P y HR, filtro IIR desactivado</span>
+  bme.<span class="hljs-built_in">setSampling</span>(Adafruit_BME280::MODE_FORCED,
+                  Adafruit_BME280::SAMPLING_X1,   <span class="hljs-comment">// temperatura</span>
+                  Adafruit_BME280::SAMPLING_X1,   <span class="hljs-comment">// presión</span>
+                  Adafruit_BME280::SAMPLING_X1,   <span class="hljs-comment">// humedad</span>
                   Adafruit_BME280::FILTER_OFF);
-  Serial.println(F("t_ms,T_C,P_hPa,HR_pct"));     // Encabezado CSV
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"t_ms,T_C,P_hPa,HR_pct"</span>));     <span class="hljs-comment">// Encabezado CSV</span>
 }
 
-void loop() {
-  if (millis() - ultimo &gt;= PERIODO_MS) {
-    ultimo = millis();
-    bme.takeForcedMeasurement();                   // Una conversión y vuelve a reposo
-    float t = bme.readTemperature();               // °C
-    float p = bme.readPressure() / 100.0F;         // Pa -&gt; hPa
-    float h = bme.readHumidity();                  // %HR
-    Serial.print(ultimo); Serial.print(',');
-    Serial.print(t, 2);   Serial.print(',');
-    Serial.print(p, 2);   Serial.print(',');
-    Serial.println(h, 2);
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">millis</span>() - ultimo &gt;= PERIODO_MS) {
+    ultimo = <span class="hljs-built_in">millis</span>();
+    bme.<span class="hljs-built_in">takeForcedMeasurement</span>();                   <span class="hljs-comment">// Una conversión y vuelve a reposo</span>
+    <span class="hljs-type">float</span> t = bme.<span class="hljs-built_in">readTemperature</span>();               <span class="hljs-comment">// °C</span>
+    <span class="hljs-type">float</span> p = bme.<span class="hljs-built_in">readPressure</span>() / <span class="hljs-number">100.0F</span>;         <span class="hljs-comment">// Pa -&gt; hPa</span>
+    <span class="hljs-type">float</span> h = bme.<span class="hljs-built_in">readHumidity</span>();                  <span class="hljs-comment">// %HR</span>
+    Serial.<span class="hljs-built_in">print</span>(ultimo); Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+    Serial.<span class="hljs-built_in">print</span>(t, <span class="hljs-number">2</span>);   Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+    Serial.<span class="hljs-built_in">print</span>(p, <span class="hljs-number">2</span>);   Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+    Serial.<span class="hljs-built_in">println</span>(h, <span class="hljs-number">2</span>);
   }
 }
-</code></pre><h3 id="código-equivalente-por-acceso-directo-a-registros-">Código equivalente por acceso directo a registros <a href="#cdigo-equivalente-por-acceso-directo-a-registros" id="cdigo-equivalente-por-acceso-directo-a-registros"></a></h3>
+</code></pre>
+<h4 id="código-equivalente-por-acceso-directo-a-registros-">Código equivalente por acceso directo a registros <a href="#cdigo-equivalente-por-acceso-directo-a-registros" id="cdigo-equivalente-por-acceso-directo-a-registros"></a></h4>
 <p>Esta versión no incluye <code>Wire</code> ni la biblioteca del sensor: implementa las primitivas I²C con los registros TWI y lee sólo la temperatura para mantener el código breve. La extensión a presión y humedad sigue el mismo patrón con los coeficientes <code>dig_P1</code>–<code>dig_P9</code> y <code>dig_H1</code>–<code>dig_H6</code> y las funciones de compensación de la sección 4.2.3 de la hoja de datos, y se deja como reto opcional. Las fórmulas de <code>var1</code>, <code>var2</code> y <code>t_fine</code> se transcriben de la hoja de datos del BME280.</p>
-<pre><code>// Práctica 3 - Versión por registros TWI: lectura de id, calibración y temperatura del BME280
-#include &lt;avr/io.h&gt;
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 3 - Versión por registros TWI: lectura de id, calibración y temperatura del BME280</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;avr/io.h&gt;</span></span>
 
-#define BME_DIR       0x76     // Dirección de 7 bits
-#define REG_ID        0xD0     // Debe contener 0x60
-#define REG_CALIB_T   0x88     // dig_T1..dig_T3 (6 bytes)
-#define REG_CTRL_HUM  0xF2
-#define REG_STATUS    0xF3
-#define REG_CTRL_MEAS 0xF4
-#define REG_TEMP_MSB  0xFA     // 0xFA, 0xFB, 0xFC
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> BME_DIR       0x76     <span class="hljs-comment">// Dirección de 7 bits</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> REG_ID        0xD0     <span class="hljs-comment">// Debe contener 0x60</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> REG_CALIB_T   0x88     <span class="hljs-comment">// dig_T1..dig_T3 (6 bytes)</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> REG_CTRL_HUM  0xF2</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> REG_STATUS    0xF3</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> REG_CTRL_MEAS 0xF4</span>
+<span class="hljs-meta">#<span class="hljs-keyword">define</span> REG_TEMP_MSB  0xFA     <span class="hljs-comment">// 0xFA, 0xFB, 0xFC</span></span>
 
-uint16_t dig_T1; int16_t dig_T2, dig_T3;
+<span class="hljs-type">uint16_t</span> dig_T1; <span class="hljs-type">int16_t</span> dig_T2, dig_T3;
 
-// ---------- Primitivas TWI ----------
-void twiInit() {
-  TWSR = 0;                                  // TWPS1:0 = 00 -&gt; preescalador 1
-  TWBR = 72;                                 // 16 MHz / (16 + 2*72) = 100 kHz
-  TWCR = (1 &lt;&lt; TWEN);                        // Habilita el TWI (toma PC4 y PC5)
+<span class="hljs-comment">// ---------- Primitivas TWI ----------</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">twiInit</span><span class="hljs-params">()</span> </span>{
+  TWSR = <span class="hljs-number">0</span>;                                  <span class="hljs-comment">// TWPS1:0 = 00 -&gt; preescalador 1</span>
+  TWBR = <span class="hljs-number">72</span>;                                 <span class="hljs-comment">// 16 MHz / (16 + 2*72) = 100 kHz</span>
+  TWCR = (<span class="hljs-number">1</span> &lt;&lt; TWEN);                        <span class="hljs-comment">// Habilita el TWI (toma PC4 y PC5)</span>
 }
 
-uint8_t twiEsperar() {
-  while (!(TWCR &amp; (1 &lt;&lt; TWINT))) { }         // El hardware activa TWINT al terminar
-  return TWSR &amp; 0xF8;                        // Código de estado sin bits de preescalador
+<span class="hljs-function"><span class="hljs-type">uint8_t</span> <span class="hljs-title">twiEsperar</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-keyword">while</span> (!(TWCR &amp; (<span class="hljs-number">1</span> &lt;&lt; TWINT))) { }         <span class="hljs-comment">// El hardware activa TWINT al terminar</span>
+  <span class="hljs-keyword">return</span> TWSR &amp; <span class="hljs-number">0xF8</span>;                        <span class="hljs-comment">// Código de estado sin bits de preescalador</span>
 }
 
-uint8_t twiStart() {
-  TWCR = (1 &lt;&lt; TWINT) | (1 &lt;&lt; TWSTA) | (1 &lt;&lt; TWEN);
-  return twiEsperar();                       // 0x08 START o 0x10 START repetido
+<span class="hljs-function"><span class="hljs-type">uint8_t</span> <span class="hljs-title">twiStart</span><span class="hljs-params">()</span> </span>{
+  TWCR = (<span class="hljs-number">1</span> &lt;&lt; TWINT) | (<span class="hljs-number">1</span> &lt;&lt; TWSTA) | (<span class="hljs-number">1</span> &lt;&lt; TWEN);
+  <span class="hljs-keyword">return</span> <span class="hljs-built_in">twiEsperar</span>();                       <span class="hljs-comment">// 0x08 START o 0x10 START repetido</span>
 }
 
-void twiStop() {
-  TWCR = (1 &lt;&lt; TWINT) | (1 &lt;&lt; TWSTO) | (1 &lt;&lt; TWEN);
-  while (TWCR &amp; (1 &lt;&lt; TWSTO)) { }            // TWSTO se limpia al enviarse el STOP
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">twiStop</span><span class="hljs-params">()</span> </span>{
+  TWCR = (<span class="hljs-number">1</span> &lt;&lt; TWINT) | (<span class="hljs-number">1</span> &lt;&lt; TWSTO) | (<span class="hljs-number">1</span> &lt;&lt; TWEN);
+  <span class="hljs-keyword">while</span> (TWCR &amp; (<span class="hljs-number">1</span> &lt;&lt; TWSTO)) { }            <span class="hljs-comment">// TWSTO se limpia al enviarse el STOP</span>
 }
 
-uint8_t twiEscribir(uint8_t dato) {
+<span class="hljs-function"><span class="hljs-type">uint8_t</span> <span class="hljs-title">twiEscribir</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> dato)</span> </span>{
   TWDR = dato;
-  TWCR = (1 &lt;&lt; TWINT) | (1 &lt;&lt; TWEN);
-  return twiEsperar();                       // 0x18 SLA+W ACK, 0x28 dato ACK, 0x40 SLA+R ACK
+  TWCR = (<span class="hljs-number">1</span> &lt;&lt; TWINT) | (<span class="hljs-number">1</span> &lt;&lt; TWEN);
+  <span class="hljs-keyword">return</span> <span class="hljs-built_in">twiEsperar</span>();                       <span class="hljs-comment">// 0x18 SLA+W ACK, 0x28 dato ACK, 0x40 SLA+R ACK</span>
 }
 
-uint8_t twiLeer(bool ack) {
-  TWCR = (1 &lt;&lt; TWINT) | (1 &lt;&lt; TWEN) | (ack ? (1 &lt;&lt; TWEA) : 0); // ACK salvo el último byte
-  twiEsperar();
-  return TWDR;
+<span class="hljs-function"><span class="hljs-type">uint8_t</span> <span class="hljs-title">twiLeer</span><span class="hljs-params">(<span class="hljs-type">bool</span> ack)</span> </span>{
+  TWCR = (<span class="hljs-number">1</span> &lt;&lt; TWINT) | (<span class="hljs-number">1</span> &lt;&lt; TWEN) | (ack ? (<span class="hljs-number">1</span> &lt;&lt; TWEA) : <span class="hljs-number">0</span>); <span class="hljs-comment">// ACK salvo el último byte</span>
+  <span class="hljs-built_in">twiEsperar</span>();
+  <span class="hljs-keyword">return</span> TWDR;
 }
 
-// ---------- Acceso a registros del BME280 ----------
-bool bmeEscribir(uint8_t reg, uint8_t valor) {
-  if (twiStart() != 0x08) { twiStop(); return false; }
-  if (twiEscribir(BME_DIR &lt;&lt; 1) != 0x18) { twiStop(); return false; }   // SLA+W
-  if (twiEscribir(reg) != 0x28) { twiStop(); return false; }
-  if (twiEscribir(valor) != 0x28) { twiStop(); return false; }
-  twiStop();
-  return true;
+<span class="hljs-comment">// ---------- Acceso a registros del BME280 ----------</span>
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">bmeEscribir</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> reg, <span class="hljs-type">uint8_t</span> valor)</span> </span>{
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">twiStart</span>() != <span class="hljs-number">0x08</span>) { <span class="hljs-built_in">twiStop</span>(); <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; }
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">twiEscribir</span>(BME_DIR &lt;&lt; <span class="hljs-number">1</span>) != <span class="hljs-number">0x18</span>) { <span class="hljs-built_in">twiStop</span>(); <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; }   <span class="hljs-comment">// SLA+W</span>
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">twiEscribir</span>(reg) != <span class="hljs-number">0x28</span>) { <span class="hljs-built_in">twiStop</span>(); <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; }
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">twiEscribir</span>(valor) != <span class="hljs-number">0x28</span>) { <span class="hljs-built_in">twiStop</span>(); <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; }
+  <span class="hljs-built_in">twiStop</span>();
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
 }
 
-bool bmeLeer(uint8_t reg, uint8_t *buf, uint8_t n) {
-  if (twiStart() != 0x08) { twiStop(); return false; }
-  if (twiEscribir(BME_DIR &lt;&lt; 1) != 0x18) { twiStop(); return false; }   // SLA+W
-  if (twiEscribir(reg) != 0x28) { twiStop(); return false; }            // Registro inicial
-  if (twiStart() != 0x10) { twiStop(); return false; }                  // START repetido
-  if (twiEscribir((BME_DIR &lt;&lt; 1) | 1) != 0x40) { twiStop(); return false; } // SLA+R
-  for (uint8_t i = 0; i &lt; n; i++) buf[i] = twiLeer(i &lt; n - 1);          // Autoincremento
-  twiStop();
-  return true;
+<span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">bmeLeer</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> reg, <span class="hljs-type">uint8_t</span> *buf, <span class="hljs-type">uint8_t</span> n)</span> </span>{
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">twiStart</span>() != <span class="hljs-number">0x08</span>) { <span class="hljs-built_in">twiStop</span>(); <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; }
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">twiEscribir</span>(BME_DIR &lt;&lt; <span class="hljs-number">1</span>) != <span class="hljs-number">0x18</span>) { <span class="hljs-built_in">twiStop</span>(); <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; }   <span class="hljs-comment">// SLA+W</span>
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">twiEscribir</span>(reg) != <span class="hljs-number">0x28</span>) { <span class="hljs-built_in">twiStop</span>(); <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; }            <span class="hljs-comment">// Registro inicial</span>
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">twiStart</span>() != <span class="hljs-number">0x10</span>) { <span class="hljs-built_in">twiStop</span>(); <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; }                  <span class="hljs-comment">// START repetido</span>
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">twiEscribir</span>((BME_DIR &lt;&lt; <span class="hljs-number">1</span>) | <span class="hljs-number">1</span>) != <span class="hljs-number">0x40</span>) { <span class="hljs-built_in">twiStop</span>(); <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>; } <span class="hljs-comment">// SLA+R</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">uint8_t</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) buf[i] = <span class="hljs-built_in">twiLeer</span>(i &lt; n - <span class="hljs-number">1</span>);          <span class="hljs-comment">// Autoincremento</span>
+  <span class="hljs-built_in">twiStop</span>();
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
 }
 
-// ---------- Compensación entera de la hoja de datos (resultado en 0.01 °C) ----------
-int32_t compensarT(int32_t adc_T) {
-  int32_t var1, var2, t_fine;
-  var1 = ((((adc_T &gt;&gt; 3) - ((int32_t)dig_T1 &lt;&lt; 1))) * ((int32_t)dig_T2)) &gt;&gt; 11;
-  var2 = (((((adc_T &gt;&gt; 4) - ((int32_t)dig_T1)) * ((adc_T &gt;&gt; 4) - ((int32_t)dig_T1))) &gt;&gt; 12) *
-          ((int32_t)dig_T3)) &gt;&gt; 14;
+<span class="hljs-comment">// ---------- Compensación entera de la hoja de datos (resultado en 0.01 °C) ----------</span>
+<span class="hljs-function"><span class="hljs-type">int32_t</span> <span class="hljs-title">compensarT</span><span class="hljs-params">(<span class="hljs-type">int32_t</span> adc_T)</span> </span>{
+  <span class="hljs-type">int32_t</span> var1, var2, t_fine;
+  var1 = ((((adc_T &gt;&gt; <span class="hljs-number">3</span>) - ((<span class="hljs-type">int32_t</span>)dig_T1 &lt;&lt; <span class="hljs-number">1</span>))) * ((<span class="hljs-type">int32_t</span>)dig_T2)) &gt;&gt; <span class="hljs-number">11</span>;
+  var2 = (((((adc_T &gt;&gt; <span class="hljs-number">4</span>) - ((<span class="hljs-type">int32_t</span>)dig_T1)) * ((adc_T &gt;&gt; <span class="hljs-number">4</span>) - ((<span class="hljs-type">int32_t</span>)dig_T1))) &gt;&gt; <span class="hljs-number">12</span>) *
+          ((<span class="hljs-type">int32_t</span>)dig_T3)) &gt;&gt; <span class="hljs-number">14</span>;
   t_fine = var1 + var2;
-  return (t_fine * 5 + 128) &gt;&gt; 8;
+  <span class="hljs-keyword">return</span> (t_fine * <span class="hljs-number">5</span> + <span class="hljs-number">128</span>) &gt;&gt; <span class="hljs-number">8</span>;
 }
 
-void setup() {
-  Serial.begin(115200);                 // Serial sólo para mostrar resultados
-  twiInit();
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">115200</span>);                 <span class="hljs-comment">// Serial sólo para mostrar resultados</span>
+  <span class="hljs-built_in">twiInit</span>();
 
-  uint8_t id = 0;
-  if (!bmeLeer(REG_ID, &amp;id, 1) || id != 0x60) {
-    Serial.print(F("# Error: id leído = 0x")); Serial.println(id, HEX);
-    while (true) { }
+  <span class="hljs-type">uint8_t</span> id = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">if</span> (!<span class="hljs-built_in">bmeLeer</span>(REG_ID, &amp;id, <span class="hljs-number">1</span>) || id != <span class="hljs-number">0x60</span>) {
+    Serial.<span class="hljs-built_in">print</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"# Error: id leído = 0x"</span>)); Serial.<span class="hljs-built_in">println</span>(id, HEX);
+    <span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) { }
   }
-  Serial.println(F("# BME280 detectado, id = 0x60"));
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"# BME280 detectado, id = 0x60"</span>));
 
-  uint8_t c[6];
-  bmeLeer(REG_CALIB_T, c, 6);           // Little endian: LSB primero
-  dig_T1 = (uint16_t)(c[1] &lt;&lt; 8 | c[0]);
-  dig_T2 = (int16_t)(c[3] &lt;&lt; 8 | c[2]);
-  dig_T3 = (int16_t)(c[5] &lt;&lt; 8 | c[4]);
-  Serial.print(F("# dig_T1=")); Serial.print(dig_T1);
-  Serial.print(F(" dig_T2="));  Serial.print(dig_T2);
-  Serial.print(F(" dig_T3="));  Serial.println(dig_T3);
-  Serial.println(F("t_ms,adc_T,T_C"));
+  <span class="hljs-type">uint8_t</span> c[<span class="hljs-number">6</span>];
+  <span class="hljs-built_in">bmeLeer</span>(REG_CALIB_T, c, <span class="hljs-number">6</span>);           <span class="hljs-comment">// Little endian: LSB primero</span>
+  dig_T1 = (<span class="hljs-type">uint16_t</span>)(c[<span class="hljs-number">1</span>] &lt;&lt; <span class="hljs-number">8</span> | c[<span class="hljs-number">0</span>]);
+  dig_T2 = (<span class="hljs-type">int16_t</span>)(c[<span class="hljs-number">3</span>] &lt;&lt; <span class="hljs-number">8</span> | c[<span class="hljs-number">2</span>]);
+  dig_T3 = (<span class="hljs-type">int16_t</span>)(c[<span class="hljs-number">5</span>] &lt;&lt; <span class="hljs-number">8</span> | c[<span class="hljs-number">4</span>]);
+  Serial.<span class="hljs-built_in">print</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"# dig_T1="</span>)); Serial.<span class="hljs-built_in">print</span>(dig_T1);
+  Serial.<span class="hljs-built_in">print</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">" dig_T2="</span>));  Serial.<span class="hljs-built_in">print</span>(dig_T2);
+  Serial.<span class="hljs-built_in">print</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">" dig_T3="</span>));  Serial.<span class="hljs-built_in">println</span>(dig_T3);
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"t_ms,adc_T,T_C"</span>));
 }
 
-void loop() {
-  bmeEscribir(REG_CTRL_HUM, 0x01);      // osrs_h = x1 (se aplica al escribir ctrl_meas)
-  bmeEscribir(REG_CTRL_MEAS, 0x25);     // osrs_t = 001, osrs_p = 001, mode = 01 (forzado)
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-built_in">bmeEscribir</span>(REG_CTRL_HUM, <span class="hljs-number">0x01</span>);      <span class="hljs-comment">// osrs_h = x1 (se aplica al escribir ctrl_meas)</span>
+  <span class="hljs-built_in">bmeEscribir</span>(REG_CTRL_MEAS, <span class="hljs-number">0x25</span>);     <span class="hljs-comment">// osrs_t = 001, osrs_p = 001, mode = 01 (forzado)</span>
 
-  uint8_t st;
-  do { bmeLeer(REG_STATUS, &amp;st, 1); } while (st &amp; 0x08);  // Bit measuring[3]
+  <span class="hljs-type">uint8_t</span> st;
+  <span class="hljs-keyword">do</span> { <span class="hljs-built_in">bmeLeer</span>(REG_STATUS, &amp;st, <span class="hljs-number">1</span>); } <span class="hljs-keyword">while</span> (st &amp; <span class="hljs-number">0x08</span>);  <span class="hljs-comment">// Bit measuring[3]</span>
 
-  uint8_t r[3];
-  bmeLeer(REG_TEMP_MSB, r, 3);
-  int32_t adc_T = ((int32_t)r[0] &lt;&lt; 12) | ((int32_t)r[1] &lt;&lt; 4) | (r[2] &gt;&gt; 4); // 20 bits
-  int32_t t100 = compensarT(adc_T);
+  <span class="hljs-type">uint8_t</span> r[<span class="hljs-number">3</span>];
+  <span class="hljs-built_in">bmeLeer</span>(REG_TEMP_MSB, r, <span class="hljs-number">3</span>);
+  <span class="hljs-type">int32_t</span> adc_T = ((<span class="hljs-type">int32_t</span>)r[<span class="hljs-number">0</span>] &lt;&lt; <span class="hljs-number">12</span>) | ((<span class="hljs-type">int32_t</span>)r[<span class="hljs-number">1</span>] &lt;&lt; <span class="hljs-number">4</span>) | (r[<span class="hljs-number">2</span>] &gt;&gt; <span class="hljs-number">4</span>); <span class="hljs-comment">// 20 bits</span>
+  <span class="hljs-type">int32_t</span> t100 = <span class="hljs-built_in">compensarT</span>(adc_T);
 
-  Serial.print(millis()); Serial.print(',');
-  Serial.print(adc_T);    Serial.print(',');
-  Serial.println(t100 / 100.0, 2);
-  delay(2000);
+  Serial.<span class="hljs-built_in">print</span>(<span class="hljs-built_in">millis</span>()); Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">print</span>(adc_T);    Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">println</span>(t100 / <span class="hljs-number">100.0</span>, <span class="hljs-number">2</span>);
+  <span class="hljs-built_in">delay</span>(<span class="hljs-number">2000</span>);
 }
-</code></pre><p><strong>Nota técnica:</strong> inmediatamente después de escribir <code>ctrl_meas</code>, el bit <code>measuring</code> puede tardar unos microsegundos en activarse; si la primera lectura resulta igual a la anterior, añadir <code>delay(10)</code> antes del bucle de espera (con sobremuestreo ×1 la conversión forzada de T, P y HR dura menos de 10 ms según el apéndice de tiempos de la hoja de datos).</p>
+</code></pre>
+<p><strong>Nota técnica:</strong> inmediatamente después de escribir <code>ctrl_meas</code>, el bit <code>measuring</code> puede tardar unos microsegundos en activarse; si la primera lectura resulta igual a la anterior, añadir <code>delay(10)</code> antes del bucle de espera (con sobremuestreo ×1 la conversión forzada de T, P y HR dura menos de 10 ms según el apéndice de tiempos de la hoja de datos).</p>
 <p><strong>Comparación pedida en el reporte:</strong> identificar, en el código de la biblioteca <code>Adafruit_BME280</code> (archivo <code>Adafruit_BME280.cpp</code>), las funciones que corresponden a <code>bmeLeer()</code>, a la lectura de coeficientes y a <code>compensarT()</code>, y explicar qué hace <code>Wire.requestFrom()</code> en términos de los estados TWI 0x10 y 0x40.</p>
-<h3 id="tabla-de-mediciones-y-análisis-de-error-">Tabla de mediciones y análisis de error <a href="#tabla-de-mediciones-y-anlisis-de-error" id="tabla-de-mediciones-y-anlisis-de-error"></a></h3>
+<h4 id="tabla-de-mediciones-y-análisis-de-error-">Tabla de mediciones y análisis de error <a href="#tabla-de-mediciones-y-anlisis-de-error" id="tabla-de-mediciones-y-anlisis-de-error"></a></h4>
 <table>
 <thead>
 <tr>
@@ -2015,7 +1978,7 @@ void loop() {
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"2.5 Prácticas","level":"1.3.6","depth":2,"next":{"title":"2.6 Evaluaciones","level":"1.3.7","depth":2,"path":"chapters/capitulo2/2.6-evaluaciones.md","ref":"chapters/capitulo2/2.6-evaluaciones.md","articles":[]},"previous":{"title":"2.4 Proximidad","level":"1.3.5","depth":2,"path":"chapters/capitulo2/2.4-proximidad.md","ref":"chapters/capitulo2/2.4-proximidad.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo2/2.5-practicas.md","mtime":"2026-12-02T17:41:06.506Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-02T17:42:36.780Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"2.5 Prácticas","level":"1.3.6","depth":2,"next":{"title":"2.6 Evaluaciones","level":"1.3.7","depth":2,"path":"chapters/capitulo2/2.6-evaluaciones.md","ref":"chapters/capitulo2/2.6-evaluaciones.md","articles":[]},"previous":{"title":"2.4 Proximidad","level":"1.3.5","depth":2,"path":"chapters/capitulo2/2.4-proximidad.md","ref":"chapters/capitulo2/2.4-proximidad.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo2/2.5-practicas.md","mtime":"2026-12-02T18:24:29.501Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-02T18:25:36.485Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
