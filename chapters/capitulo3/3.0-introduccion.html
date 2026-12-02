@@ -710,7 +710,123 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="30-introducción">3.0 Introducción</h1>
-<h2 id="fundamentos-de-actuadores">Fundamentos de actuadores</h2>
+<h3 id="301-¿qué-es-un-actuador">3.0.1 ¿Qué es un actuador?</h3>
+<p>Un <strong>actuador</strong> es el dispositivo que convierte una señal de mando en una acción física sobre el proceso: movimiento, fuerza, apertura de una válvula, emisión de luz o sonido, o conmutación de un circuito de potencia. Un sensor traduce una magnitud física en una señal eléctrica. El actuador recorre el camino inverso: toma una señal eléctrica de baja energía y, con una fuente de energía auxiliar, produce un efecto físico de mayor energía.</p>
+<p>Esta distinción tiene una consecuencia práctica inmediata. Un pin del ATmega328P entrega como máximo absoluto <strong>40 mA</strong>, y por todos los pines VCC y GND en conjunto pueden circular <strong>200 mA</strong> (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P DS40002061B, “Absolute Maximum Ratings”</a>). Casi ningún actuador real puede alimentarse directamente desde un pin. El microcontrolador sólo <em>ordena</em>; la energía la aporta otra fuente a través de una <strong>etapa de potencia</strong>.</p>
+<figure><img src="../../.gitbook/assets/image (22).png" alt=""></img><figcaption><p>Imagen 3.1. Actuadores que se utilizan con Arduino. Tomado de aprende.domotica: <a href="https://www.instagram.com/p/Df8KKLiivPC/" target="_blank">https://www.instagram.com/p/Df8KKLiivPC/</a></p></figcaption></figure>
+
+<h3 id="302-cadena-de-actuación-">3.0.2 Cadena de actuación <a href="#id-22-cadena-de-actuacin" id="id-22-cadena-de-actuacin"></a></h3>
+<p><img src="https://d2z0o16i8xm8ak.cloudfront.net/artifacts/160620656/ce172a94-3c96-4e77-b199-3748893a080d/ce172a94-3c96-4e77-b199-3748893a080d/6d17c742-4086-43c9-8763-4c59c37f4bfd/cadena_actuacion.svg?response-content-disposition=attachment%3B+filename%3D%22cadena_actuacion.svg%22%3B+filename%2A%3DUTF-8%27%27cadena_actuacion.svg\&amp;Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9kMnowbzE2aTh4bThhay5jbG91ZGZyb250Lm5ldC9hcnRpZmFjdHMvMTYwNjIwNjU2L2NlMTcyYTk0LTNjOTYtNGU3Ny1iMTk5LTM3NDg4OTNhMDgwZC9jZTE3MmE5NC0zYzk2LTRlNzctYjE5OS0zNzQ4ODkzYTA4MGQvNmQxN2M3NDItNDA4Ni00M2M5LTg3NjMtNGM1OWMzN2Y0YmZkL2NhZGVuYV9hY3R1YWNpb24uc3ZnP3Jlc3BvbnNlLWNvbnRlbnQtZGlzcG9zaXRpb249YXR0YWNobWVudCUzQitmaWxlbmFtZSUzRCUyMmNhZGVuYV9hY3R1YWNpb24uc3ZnJTIyJTNCK2ZpbGVuYW1lJTJBJTNEVVRGLTglMjclMjdjYWRlbmFfYWN0dWFjaW9uLnN2ZyoiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTY4NDg2Mzd9fX1dfQ__\&amp;Signature=A5vsbSbTrc7sHQjbMOfkJfSczhfa3mE0ipSgdZgJj1gBKwLJBuUHLIfMAuIggCsJB2HBm~dhMzd5A9RXWTbphdvre8CUOAK5iRC4ofZBY8ppVYxqkes3d10tYrxDw9E7ju0or0XLgpACeVnAXIqM~pLWLUbq~fum1V-AxjrQ41RtYg38OG6D4nMRvf6qe7SHTs1gg6mukbLPKOytyEnVhDIZnDWi4nK6s1G~wMA~33KOhvKo~Hu6nHYb0CanbdxuNVTUSS9SqU29-WcvARvI2qlAKf0De-YT4ZcUKg3ITmsLaZAVmfnta52GbYNEsdqAJh6boEdI2iFYmWwkHMHolQ__\&amp;Key-Pair-Id=K1BF7XGXAIMYNX" alt="Imagen 3.2. Cadena de actuación: el microcontrolador genera una señal lógica, la etapa de potencia la amplifica con energía de una fuente auxiliar, el actuador actúa sobre el proceso y, en lazo cerrado, un sensor realimenta el resultado. Diagrama propio."></img></p>
+<p>La imagen 3.2 resume los cuatro bloques que aparecen en todas las prácticas del tema:</p>
+<ol>
+<li><strong>Controlador.</strong> El ATmega328P decide qué hacer y genera una señal lógica de 0 / 5 V: un nivel fijo, un tren PWM, un pulso de ancho controlado o una secuencia de pasos.</li>
+<li><strong>Etapa de potencia (driver).</strong> Transistores, puentes H, drivers integrados o relevadores. Aíslan al microcontrolador de la corriente y de los transitorios de la carga.</li>
+<li><strong>Actuador.</strong> Motor, servomotor, motor a paso, solenoide, relevador o electroválvula.</li>
+<li><strong>Realimentación (opcional).</strong> Si un sensor mide el resultado, el sistema trabaja en <strong>lazo cerrado</strong>.</li>
+</ol>
+<h3 id="303-clasificación-">3.0.3 Clasificación <a href="#id-23-clasificacin" id="id-23-clasificacin"></a></h3>
+<p>En el programa oficial de la asignatura se realiza una clasificación de los actuadores por la <strong>energía que manejan</strong>: eléctricos, mecánicos e hidráulicos. La Tabla 3.1 amplía esa clasificación con la neumática y con la forma del movimiento.</p>
+<p><strong>Tabla 3.1.</strong> Clasificación de actuadores usada en este tema.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Clases</th>
+<th>Ejemplos en este tema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Energía de trabajo (programa oficial)</td>
+<td>Eléctricos, mecánicos, hidráulicos (y neumáticos como ampliación)</td>
+<td>Motor DC, servo, motor a paso, relevador, solenoide; engranes, tornillo sin fin; cilindro hidráulico, bomba, electroválvula</td>
+</tr>
+<tr>
+<td>Tipo de movimiento</td>
+<td>Rotatorio, lineal, de conmutación (todo o nada), de señalización</td>
+<td>Motores; solenoides, cilindros, husillos; relevadores, válvulas; LED, zumbador, display</td>
+</tr>
+<tr>
+<td>Control de la posición</td>
+<td>Sin control de posición, posición en lazo abierto, posición en lazo cerrado</td>
+<td>Motor DC; motor a paso; servomotor</td>
+</tr>
+<tr>
+<td>Señal de mando</td>
+<td>Nivel lógico, PWM, ancho de pulso, secuencia de fases, pulso STEP/DIR</td>
+<td>Relevador; motor DC; servo; 28BYJ-48; NEMA 17 con A4988</td>
+</tr>
+</tbody>
+</table>
+<p>Los actuadores “electrónicos” se interpretarán como los dispositivos de estado sólido que conmutan o modulan la energía: transistores, MOSFET, puentes H integrados y relevadores de estado sólido.</p>
+<h3 id="304-principios-electromagnéticos-">3.0.4 Principios electromagnéticos <a href="#id-24-principios-electromagnticos" id="id-24-principios-electromagnticos"></a></h3>
+<p>La primera competencia específica pide <strong>aplicar principios de electromagnetismo para analizar actuadores</strong>. Cuatro leyes explican casi todos los actuadores eléctricos de este tema:</p>
+<ol>
+<li><strong>Fuerza sobre un conductor con corriente (Lorentz).</strong> Un conductor de longitud <em>L</em> con corriente <em>I</em> dentro de un campo magnético <em>B</em> experimenta una fuerza <em>F = I ⋅ L ⋅ B ⋅ sin ⁡θ</em> (<a href="https://openstax.org/books/university-physics-volume-2/pages/11-4-magnetic-force-on-a-current-carrying-conductor" target="_blank">OpenStax, University Physics Vol. 2, 11.4</a>). Es el principio del motor DC: el par crece con la corriente.</li>
+<li><strong>Inducción (Faraday).</strong> Un flujo magnético variable induce una fuerza electromotriz <em>ε = −N ⋅ ΔΦ / Δt</em> (<a href="https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law" target="_blank">OpenStax, University Physics Vol. 2, 13.1</a>). En un motor que gira aparece la <strong>fuerza contraelectromotriz</strong>, proporcional a la velocidad.</li>
+<li><strong>Ley de Lenz.</strong> La fem inducida se opone al cambio que la produce (<a href="https://openstax.org/books/university-physics-volume-2/pages/13-2-lenzs-law" target="_blank">OpenStax, University Physics Vol. 2, 13.2</a>). Por eso, al interrumpir bruscamente la corriente de una bobina, aparece un pico de voltaje que puede destruir el transistor. El <strong>diodo de rueda libre</strong> le ofrece un camino de descarga.</li>
+<li><strong>Circuito RL.</strong> La corriente de una bobina no cambia instantáneamente: sube con constante de tiempo τ = L / R (<a href="https://openstax.org/books/university-physics-volume-2/pages/14-4-rl-circuits" target="_blank">OpenStax, University Physics Vol. 2, 14.4</a>). Esto limita la velocidad de los motores a paso y explica por qué el PWM a varios kilohertz produce una corriente casi continua en el motor.</li>
+</ol>
+<p>Un <strong>electroimán</strong> concentra el campo de una bobina en un núcleo ferromagnético. La fuerza de atracción sobre una armadura móvil es la base del relevador, del solenoide y de la electroválvula.</p>
+<h3 id="305-características-de-un-actuador-">3.0.5 Características de un actuador <a href="#id-25-caractersticas-de-un-actuador" id="id-25-caractersticas-de-un-actuador"></a></h3>
+<p>Los actuadores tienen como características las siguientes magnitudes, que siempre deben leerse en la hoja de datos junto con sus condiciones de prueba:</p>
+<p><strong>Tabla 3.2.</strong> Características que se especifican para un actuador.</p>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Significado</th>
+<th>Ejemplo verificado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voltaje nominal / intervalo de operación</td>
+<td>Voltaje con el que se especifica el desempeño</td>
+<td>MG996R: 4.8–7.2 V (<a href="https://www.electronicoscaldas.com/datasheet/MG996R_Tower-Pro.pdf" target="_blank">Tower Pro MG996R</a>)</td>
+</tr>
+<tr>
+<td>Corriente en operación y de bloqueo</td>
+<td>Corriente en marcha y con el eje detenido</td>
+<td>Motorreductor TT: 1.1–1.5 A bloqueado de 3 a 6 V (<a href="https://www.adafruit.com/product/3777" target="_blank">Adafruit 3777</a>)</td>
+</tr>
+<tr>
+<td>Par o fuerza</td>
+<td>Capacidad de mover una carga</td>
+<td>SG90: 1.8 kgf·cm (<a href="https://www.friendlywire.com/projects/ne555-servo-safe/SG90-datasheet.pdf" target="_blank">SG90 datasheet</a>)</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>rpm o tiempo para recorrer un ángulo</td>
+<td>SG90: 0.1 s/60°</td>
+</tr>
+<tr>
+<td>Resolución</td>
+<td>Mínimo desplazamiento controlable</td>
+<td>NEMA 17HS4401: 1.8° por paso (<a href="https://www.handsontec.com/dataspecs/17HS4401S.pdf" target="_blank">Handson Technology 17HS4401S</a>)</td>
+</tr>
+<tr>
+<td>Tiempo de respuesta</td>
+<td>Retardo entre la orden y la acción</td>
+<td>Relevador SRD-05VDC: liberación ≤ 5 ms (<a href="https://www.circuitbasics.com/wp-content/uploads/2015/11/SRD-05VDC-SL-C-Datasheet.pdf" target="_blank">Songle SRD</a>)</td>
+</tr>
+<tr>
+<td>Banda muerta</td>
+<td>Cambio mínimo de la señal que produce movimiento</td>
+<td>SG90: 10 µs; MG996R: 5 µs</td>
+</tr>
+<tr>
+<td>Potencia y eficiencia</td>
+<td>Potencia mecánica útil / potencia eléctrica</td>
+<td>Depende del punto de operación (<a href="https://ww1.microchip.com/downloads/en/AppNotes/00905B.pdf" target="_blank">Microchip AN905</a>)</td>
+</tr>
+<tr>
+<td>Ciclo de trabajo</td>
+<td>Tiempo encendido admisible sin sobrecalentarse</td>
+<td>Solenoides y bombas pequeñas</td>
+</tr>
+</tbody>
+</table>
 
                                 
                                 </section>
@@ -752,7 +868,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"3.0 Introducción","level":"1.4.1","depth":2,"next":{"title":"3.1 Eléctricos","level":"1.4.2","depth":2,"path":"chapters/capitulo3/3.1-electricos.md","ref":"chapters/capitulo3/3.1-electricos.md","articles":[]},"previous":{"title":"Tema 3: Actuadores","level":"1.4","depth":1,"path":"chapters/capitulo3/README.md","ref":"chapters/capitulo3/README.md","articles":[{"title":"3.0 Introducción","level":"1.4.1","depth":2,"path":"chapters/capitulo3/3.0-introduccion.md","ref":"chapters/capitulo3/3.0-introduccion.md","articles":[]},{"title":"3.1 Eléctricos","level":"1.4.2","depth":2,"path":"chapters/capitulo3/3.1-electricos.md","ref":"chapters/capitulo3/3.1-electricos.md","articles":[]},{"title":"3.2 Mecánicos","level":"1.4.3","depth":2,"path":"chapters/capitulo3/3.2-mecanicos.md","ref":"chapters/capitulo3/3.2-mecanicos.md","articles":[]},{"title":"3.3 Hidráulicos","level":"1.4.4","depth":2,"path":"chapters/capitulo3/3.3-hidraulicos.md","ref":"chapters/capitulo3/3.3-hidraulicos.md","articles":[]},{"title":"3.4 Prácticas","level":"1.4.5","depth":2,"path":"chapters/capitulo3/3.4-practicas.md","ref":"chapters/capitulo3/3.4-practicas.md","articles":[]},{"title":"3.5 Evaluaciones","level":"1.4.6","depth":2,"path":"chapters/capitulo3/3.5-evaluaciones.md","ref":"chapters/capitulo3/3.5-evaluaciones.md","articles":[]},{"title":"3.6 Fuentes de información","level":"1.4.7","depth":2,"path":"chapters/capitulo3/3.6-fuentes-de-informacion.md","ref":"chapters/capitulo3/3.6-fuentes-de-informacion.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.0-introduccion.md","mtime":"2026-12-02T20:41:54.538Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-02T20:43:24.923Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"icon":"arrows-to-circle","title":"3.0 Introducción","level":"1.4.1","depth":2,"next":{"title":"3.1 Eléctricos","level":"1.4.2","depth":2,"path":"chapters/capitulo3/3.1-electricos.md","ref":"chapters/capitulo3/3.1-electricos.md","articles":[]},"previous":{"title":"Tema 3: Actuadores","level":"1.4","depth":1,"path":"chapters/capitulo3/README.md","ref":"chapters/capitulo3/README.md","articles":[{"title":"3.0 Introducción","level":"1.4.1","depth":2,"path":"chapters/capitulo3/3.0-introduccion.md","ref":"chapters/capitulo3/3.0-introduccion.md","articles":[]},{"title":"3.1 Eléctricos","level":"1.4.2","depth":2,"path":"chapters/capitulo3/3.1-electricos.md","ref":"chapters/capitulo3/3.1-electricos.md","articles":[]},{"title":"3.2 Mecánicos","level":"1.4.3","depth":2,"path":"chapters/capitulo3/3.2-mecanicos.md","ref":"chapters/capitulo3/3.2-mecanicos.md","articles":[]},{"title":"3.3 Hidráulicos","level":"1.4.4","depth":2,"path":"chapters/capitulo3/3.3-hidraulicos.md","ref":"chapters/capitulo3/3.3-hidraulicos.md","articles":[]},{"title":"3.4 Prácticas","level":"1.4.5","depth":2,"path":"chapters/capitulo3/3.4-practicas.md","ref":"chapters/capitulo3/3.4-practicas.md","articles":[]},{"title":"3.5 Evaluaciones","level":"1.4.6","depth":2,"path":"chapters/capitulo3/3.5-evaluaciones.md","ref":"chapters/capitulo3/3.5-evaluaciones.md","articles":[]},{"title":"3.6 Fuentes de información","level":"1.4.7","depth":2,"path":"chapters/capitulo3/3.6-fuentes-de-informacion.md","ref":"chapters/capitulo3/3.6-fuentes-de-informacion.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.0-introduccion.md","mtime":"2026-12-02T22:52:16.203Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-02T22:53:30.824Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

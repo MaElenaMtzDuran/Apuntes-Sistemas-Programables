@@ -711,9 +711,99 @@
                                 
                                 <h1 id="31-eléctricos">3.1 Eléctricos</h1>
 <h3 id="311-tipos">3.1.1 Tipos</h3>
-<h3 id="312-funcionamiento">3.1.2 Funcionamiento</h3>
-<h3 id="313-características">3.1.3 Características</h3>
+<p>El subtema oficial 2.1 abarca todos los actuadores que transforman energía eléctrica directamente. Para el desarrollo del tema los agruparemos en: <strong>de conmutación</strong> (relevador), <strong>lineales</strong> (solenoide), <strong>rotatorios</strong> (motor DC, servomotor, motor a paso) y <strong>de señalización</strong> (LED, display, zumbador).</p>
+<h3 id="312-funcionamiento--313-características-">3.1.2 Funcionamiento , 3.1.3 Características </h3>
+<h4 id="relevador-electromecánico-">Relevador electromecánico <a href="#id-32-relevador-electromecnico" id="id-32-relevador-electromecnico"></a></h4>
+<p>Un <strong>relevador</strong> es un interruptor accionado por un electroimán. Al energizar la bobina, la armadura cierra el contacto normalmente abierto (NA) y abre el normalmente cerrado (NC). La gran ventaja es el <strong>aislamiento galvánico</strong>: el circuito de la bobina, a 5 V, no tiene conexión eléctrica con el de los contactos. La desventaja es la lentitud, de varios milisegundos, y el desgaste mecánico.</p>
+<p>El relevador más común en los módulos para Arduino es el Songle SRD-05VDC-SL-C. Según su hoja de datos, la bobina de 5 V consume <strong>71.4 mA</strong> (70 Ω, ≈ 0.36 W) en la versión de alta sensibilidad y <strong>89.3 mA</strong> (55 Ω, ≈ 0.45 W) en la estándar. Opera con ≤ 75 % del voltaje nominal y libera con ≥ 10 %. Sus contactos se especifican hasta <strong>10 A a 250 VAC o 30 VDC</strong>, y el tiempo de liberación es de 5 ms como máximo (<a href="https://www.circuitbasics.com/wp-content/uploads/2015/11/SRD-05VDC-SL-C-Datasheet.pdf" target="_blank">Songle, SRD-05VDC-SL-C</a>). Las dos corrientes de bobina superan los 40 mA de un pin, así que el relevador <strong>siempre</strong> requiere un transistor (Figura 9.1). Los módulos comerciales ya lo incluyen, junto con el diodo de rueda libre y un LED indicador.</p>
+<figure><img src="../../.gitbook/assets/image (23).png" alt=""></img><figcaption><p><strong>Imagen 3.3.</strong> Módulo de relevador de un canal con el relevador SRD-05VDC-SL-C, borneras NA / común / NC y conector de mando. Fotografía: Suyash Dwivedi, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:SRD-05VDC-SL-C_5V_one-channel_relay_module.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/image (24).png" alt="" width="563"></img><figcaption><p><strong>Imagen 3.4.</strong> Relevador electromecánico encapsulado de la marca Songle; la bobina y los contactos quedan dentro de la cápsula. Fotografía: Retired electrician, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank">CC0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Songle_SMIH_series_relay_01.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<blockquote>
+<p><mark style="color:$danger;"><strong>Advertencia de seguridad.</strong></mark> <mark style="color:$danger;">&lt;/mark&gt;<mark style="color:$danger;">Aunque los contactos admiten 250 VAC,</mark> <mark style="color:$danger;">&lt;/mark&gt;<mark style="color:$danger;"><strong>en este curso los relevadores sólo conmutan cargas de muy bajo voltaje en corriente directa (≤ 12 V)</strong></mark><mark style="color:$danger;">. Un módulo de bajo costo montado en protoboard no ofrece distancias de aislamiento, envolvente ni protección adecuadas para la red eléctrica.</mark></mark></mark></p>
+</blockquote>
+<p>Para conmutar cargas de corriente directa con mayor frecuencia o sin desgaste se usan <strong>MOSFET</strong> o <strong>relevadores de estado sólido (SSR)</strong>. Un SSR para corriente alterna usa un optoacoplador y un TRIAC; no sirve para corriente directa, salvo que el modelo lo especifique.</p>
+<h4 id="solenoide-lineal-">Solenoide lineal <a href="#id-33-solenoide-lineal" id="id-33-solenoide-lineal"></a></h4>
+<p>Un <strong>solenoide</strong> es una bobina con un émbolo ferromagnético móvil. Al energizarse, el campo atrae el émbolo hacia el centro de la bobina, y un resorte lo regresa al desenergizarla (Imagen 3.5). Es un actuador <strong>todo o nada</strong> de carrera corta: cerraduras eléctricas, expulsores, mecanismos de golpeteo y el núcleo de las electroválvulas.</p>
+<p>Como ejemplo de producto, el solenoide de empuje y tirón Adafruit 412 trabaja a 12 VDC, consume del orden de <strong>300 mA</strong> y tiene una carrera de <strong>5.5 mm</strong>. Su ficha indica expresamente que requiere un diodo de protección y un transistor de potencia (<a href="https://www.adafruit.com/product/412" target="_blank">Adafruit, producto 412</a>). La fuerza de un solenoide disminuye rápidamente al aumentar el entrehierro, por lo que es máxima al final de la carrera.</p>
+<p><img src="https://d2z0o16i8xm8ak.cloudfront.net/artifacts/160620656/ce172a94-3c96-4e77-b199-3748893a080d/ce172a94-3c96-4e77-b199-3748893a080d/a5c53f00-3079-4216-8560-aff01431bb57/solenoide_esquema.svg?response-content-disposition=attachment%3B+filename%3D%22solenoide_esquema.svg%22%3B+filename%2A%3DUTF-8%27%27solenoide_esquema.svg\&amp;Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9kMnowbzE2aTh4bThhay5jbG91ZGZyb250Lm5ldC9hcnRpZmFjdHMvMTYwNjIwNjU2L2NlMTcyYTk0LTNjOTYtNGU3Ny1iMTk5LTM3NDg4OTNhMDgwZC9jZTE3MmE5NC0zYzk2LTRlNzctYjE5OS0zNzQ4ODkzYTA4MGQvYTVjNTNmMDAtMzA3OS00MjE2LTg1NjAtYWZmMDE0MzFiYjU3L3NvbGVub2lkZV9lc3F1ZW1hLnN2Zz9yZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWF0dGFjaG1lbnQlM0IrZmlsZW5hbWUlM0QlMjJzb2xlbm9pZGVfZXNxdWVtYS5zdmclMjIlM0IrZmlsZW5hbWUlMkElM0RVVEYtOCUyNyUyN3NvbGVub2lkZV9lc3F1ZW1hLnN2ZyoiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTY4NDg2Mzd9fX1dfQ__\&amp;Signature=anOKFqsvbP6g3IaU9Nd2ftlJWRdbvx0W5EQcMzt3HC3BS8JtFOdQdNqrJFjdgCpj4mO9htuqPF7PmkrR5lOok1Ipd~fUB99a67jruKWmOFw6HYSPLHHJ9-cA-sGn3w934v4XYty3j9LLpyMQGSJ2~GZFLEWMKHtgupPhqbz~8nswiqq3wmTsDeAkrPRbulsFemOmFLwfBK65NNIuhleUnuV~f~AGlPOYjiqtSDmFW084BDoopKUBWshXpKsgS5My0rRwrK438OCHqGGi7qBfTs3ZclPdWAW1gglG-YAnjh7Bn-146vlA3m1L7hopzURuuHVksrTqKPxZvC8mOYjb-Q__\&amp;Key-Pair-Id=K1BF7XGXAIMYNX" alt="Imagen 3.5. Solenoide lineal de empuje y tirón. Ilustración esquemática elaborada para este documento (no se localizó una fotografía con licencia libre), basada en la ficha del solenoide Adafruit 412."></img></p>
+<h4 id="actuadores-de-señalización-zumbador-led-y-display-">Actuadores de señalización: zumbador, LED y display <a href="#id-34-actuadores-de-sealizacin-zumbador-led-y-display" id="id-34-actuadores-de-sealizacin-zumbador-led-y-display"></a></h4>
+<p>Los <strong>zumbadores</strong> convierten una señal eléctrica en sonido. El <strong>activo</strong> contiene un oscilador y suena con sólo aplicarle un nivel de voltaje fijo. El <strong>pasivo</strong> es un transductor piezoeléctrico o magnético que necesita una señal alterna: el microcontrolador fija el tono con <code>tone()</code> o con un temporizador en modo CTC. La función <code>tone()</code> genera ondas cuadradas de 31 Hz como mínimo, maneja un solo tono a la vez e interfiere con el PWM de los pines 3 y 11 porque usa el Timer2 (<a href="https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/" target="_blank">Arduino, tone()</a>).</p>
+<figure><img src="../../.gitbook/assets/image (25).png" alt="" width="563"></img><figcaption><p><strong>Imagen 3.6.</strong> Discos piezoeléctricos, el elemento activo de un zumbador pasivo: la placa metálica se flexiona con el voltaje aplicado. Fotografía: Stefan Riepl (Quark48), <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.en" target="_blank">CC BY-SA 2.0 de</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Piezo.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<p>Los <strong>LED</strong> y los <strong>displays de siete segmentos</strong> son actuadores de señalización que ya se estudiaron en el Tema 1. En el programa oficial, los displays forman parte del tema de microcontroladores, por lo que aquí sólo se usan como indicadores de estado en la Práctica 4.</p>
+<figure><img src="../../.gitbook/assets/image (26).png" alt="" width="563"></img><figcaption><p><strong>Imagen 3.7.</strong> Display LED de siete segmentos en protoboard, actuador de señalización controlado por GPIO. Fotografía: RetroEditor, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:LED_7_Segment_Display.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
 <h3 id="314-modo-de-comunicación">3.1.4 Modo de comunicación</h3>
+<p>“Modo de comunicación” significa aquí <strong>el tipo de señal con que el microcontrolador le ordena al actuador qué hacer</strong>. </p>
+<p><strong>Tabla 3.3.</strong> Modo de comunicación de los actuadores eléctricos con el microcontrolador.</p>
+<table>
+<thead>
+<tr>
+<th>Actuador</th>
+<th>Señal de mando</th>
+<th>Periférico del ATmega328P</th>
+<th>Driver típico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Relevador, solenoide, electroválvula</td>
+<td>Nivel lógico (todo o nada)</td>
+<td>GPIO (<code>PORTx</code>)</td>
+<td>Transistor + diodo, o módulo</td>
+</tr>
+<tr>
+<td>LED</td>
+<td>Nivel lógico o PWM (brillo)</td>
+<td>GPIO o temporizador</td>
+<td>Resistencia; transistor si excede la corriente</td>
+</tr>
+<tr>
+<td>Zumbador pasivo</td>
+<td>Onda cuadrada de frecuencia variable</td>
+<td>Temporizador en modo CTC</td>
+<td>Transistor si el consumo lo exige</td>
+</tr>
+<tr>
+<td>Motor DC</td>
+<td>PWM (velocidad) + dos líneas de sentido</td>
+<td>Timer0 / Timer2 / Timer1 + GPIO</td>
+<td>Puente H (L298N, TB6612FNG, L293D)</td>
+</tr>
+<tr>
+<td>Servomotor</td>
+<td>Pulso de 1–2 ms cada 20 ms</td>
+<td>Timer1 (16 bits)</td>
+<td>Ninguno: la electrónica viene integrada</td>
+</tr>
+<tr>
+<td>Motor a paso unipolar</td>
+<td>Secuencia de cuatro fases</td>
+<td>GPIO + temporizador para la cadencia</td>
+<td>ULN2003</td>
+</tr>
+<tr>
+<td>Motor a paso bipolar</td>
+<td>Pulsos STEP + nivel DIR</td>
+<td>Temporizador en CTC con conmutación</td>
+<td>A4988 / DRV8825</td>
+</tr>
+<tr>
+<td>Actuadores con bus</td>
+<td>Comandos digitales</td>
+<td>UART, I²C, SPI</td>
+<td>Controladora propia (p. ej., servos “inteligentes”)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="315-motores-de-corriente-directa-">3.1.5 Motores de corriente directa <a href="#id-4-motores-de-corriente-directa" id="id-4-motores-de-corriente-directa"></a></h3>
+<h4 id="principio-y-modelo-eléctrico-">Principio y modelo eléctrico <a href="#id-41-principio-y-modelo-elctrico" id="id-41-principio-y-modelo-elctrico"></a></h4>
+<p>El motor de corriente directa con escobillas es el actuador rotatorio más sencillo. Un <strong>rotor</strong> bobinado (armadura) gira dentro del campo de imanes permanentes. Un <strong>conmutador</strong> de delgas y unas <strong>escobillas</strong> invierten la corriente en cada bobina en el momento adecuado, de modo que la fuerza de Lorentz produce siempre par en el mismo sentido (<a href="https://ww1.microchip.com/downloads/en/AppNotes/00905B.pdf" target="_blank">Microchip AN905, Brushed DC Motor Fundamentals</a>).</p>
+<figure><img src="../../.gitbook/assets/image (27).png" alt=""></img><figcaption><p><strong>Imagen 3.8.</strong> Partes de un motor DC con escobillas: carcasa con imanes, rotor con conmutador y tapa con escobillas. Fotografía: Ilia Krivoruk, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Brushed_dc_motor_assembly.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/image (28).png" alt=""></img><figcaption><p><strong>Imagen 3.9.</strong> Rotor de un motor DC pequeño: devanados sobre el núcleo laminado y, a la derecha, el conmutador de delgas de cobre. Fotografía: Jjmontero9, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Small_DC_Motor_Rotor.JPG" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
 
                                 
                                 </section>
@@ -755,7 +845,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"3.1 Eléctricos","level":"1.4.2","depth":2,"next":{"title":"3.2 Mecánicos","level":"1.4.3","depth":2,"path":"chapters/capitulo3/3.2-mecanicos.md","ref":"chapters/capitulo3/3.2-mecanicos.md","articles":[]},"previous":{"title":"3.0 Introducción","level":"1.4.1","depth":2,"path":"chapters/capitulo3/3.0-introduccion.md","ref":"chapters/capitulo3/3.0-introduccion.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.1-electricos.md","mtime":"2026-12-02T20:41:54.539Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-02T20:43:24.923Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"icon":"square-bolt","title":"3.1 Eléctricos","level":"1.4.2","depth":2,"next":{"title":"3.2 Mecánicos","level":"1.4.3","depth":2,"path":"chapters/capitulo3/3.2-mecanicos.md","ref":"chapters/capitulo3/3.2-mecanicos.md","articles":[]},"previous":{"title":"3.0 Introducción","level":"1.4.1","depth":2,"path":"chapters/capitulo3/3.0-introduccion.md","ref":"chapters/capitulo3/3.0-introduccion.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.1-electricos.md","mtime":"2026-12-02T22:52:16.204Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-02T22:53:30.824Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
