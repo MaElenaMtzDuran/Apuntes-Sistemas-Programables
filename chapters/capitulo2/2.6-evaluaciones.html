@@ -710,13 +710,288 @@
 <h4 id="actividad-8-caso-de-selección-de-sensores-y-panorama-de-fabricantes-">Actividad 8. Caso de selección de sensores y panorama de fabricantes <a href="#actividad-8-caso-de-seleccin-de-sensores-y-panoram" id="actividad-8-caso-de-seleccin-de-sensores-y-panoram"></a></h4>
 <ul>
 <li><strong>Objetivo:</strong> tomar una decisión técnica justificada con una matriz ponderada.</li>
-<li><strong>Instrucciones:</strong> para uno de tres casos (estación ambiental escolar, contador de personas en una puerta, monitor de nivel de un tinaco), proponer tres sensores candidatos, construir una matriz como la del apartado 13.2 con pesos justificados y verificar en el sitio oficial de cada fabricante (apartado 13.3) que el componente sigue en producción.\
-<strong>Producto esperado:</strong> matriz de decisión, ficha de una cuartilla por candidato con enlaces a hoja de datos, y recomendación final con dos riesgos identificados.</li>
+<li><strong>Instrucciones:</strong> para uno de tres casos (estación ambiental escolar, contador de personas en una puerta, monitor de nivel de un tinaco), proponer tres sensores candidatos, construir una matriz como la del punto Matriz de decisión de la sección 2.5 con pesos justificados y verificar en el sitio oficial de cada fabricante (punto Panorama de fabricantes) que el componente sigue en producción.</li>
+<li><strong>Producto esperado:</strong> matriz de decisión, ficha de una cuartilla por candidato con enlaces a hoja de datos, y recomendación final con dos riesgos identificados.</li>
 </ul>
-<h3 id="actividad-9-del-sensor-al-registro-preparación-de-las-prácticas-en-arduino-uno-">Actividad 9. Del sensor al registro: preparación de las prácticas en Arduino Uno <a href="#actividad-9-del-sensor-al-registro-preparacin-de-l" id="actividad-9-del-sensor-al-registro-preparacin-de-l"></a></h3>
-<p><strong>Objetivo:</strong> conectar cada sensor de las prácticas con el pin, el puerto y el registro del ATmega328P que lo atiende, retomando la Actividad 9 del Tema 1.\
-<strong>Instrucciones:</strong> con el <a href="https://content.arduino.cc/assets/Pinout-UNOrev3_latest.pdf" target="_blank">pinout oficial</a> y el <a href="https://www.arduino.cc/en/uploads/Main/Arduino_Uno_Rev3-schematic.pdf" target="_blank">esquemático</a> de la Uno y la <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">hoja de datos del ATmega328P</a>, completar la tabla para los pines A0, A1, D7, D8, A4 y A5: función Arduino, puerto y bit, periférico interno (ADC, GPIO, ICP1, TWI) y registros que lo configuran. Escribir y probar un sketch mínimo que lea A0 con <code>analogRead()</code> y otro que lo lea configurando <code>ADMUX</code> y <code>ADCSRA</code>, y comparar ambos resultados.\
-<strong>Producto esperado:</strong> tabla pin ↔ puerto ↔ periférico ↔ registro, los dos sketches comentados y una captura del Monitor Serie con ambas lecturas.</p>
+<h4 id="actividad-9-del-sensor-al-registro-preparación-de-las-prácticas-en-arduino-uno-">Actividad 9. Del sensor al registro: preparación de las prácticas en Arduino Uno <a href="#actividad-9-del-sensor-al-registro-preparacin-de-l" id="actividad-9-del-sensor-al-registro-preparacin-de-l"></a></h4>
+<ul>
+<li><strong>Objetivo:</strong> conectar cada sensor de las prácticas con el pin, el puerto y el registro del ATmega328P que lo atiende.</li>
+<li><strong>Instrucciones:</strong> con el <a href="https://content.arduino.cc/assets/Pinout-UNOrev3_latest.pdf" target="_blank">pinout oficial</a> y el <a href="https://www.arduino.cc/en/uploads/Main/Arduino_Uno_Rev3-schematic.pdf" target="_blank">esquemático</a> de la Uno y la <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">hoja de datos del ATmega328P</a>, completar la tabla para los pines A0, A1, D7, D8, A4 y A5: función Arduino, puerto y bit, periférico interno (ADC, GPIO, ICP1, TWI) y registros que lo configuran. Escribir y probar un sketch mínimo que lea A0 con <code>analogRead()</code> y otro que lo lea configurando <code>ADMUX</code> y <code>ADCSRA</code>, y comparar ambos resultados. </li>
+<li><strong>Producto esperado:</strong> tabla pin ↔ puerto ↔ periférico ↔ registro, los sketches comentados y una captura del Monitor Serie con ambas lecturas.</li>
+</ul>
+<h3 id="preguntas-para-desarrollar-el-pensamiento-crítico-">Preguntas para desarrollar el pensamiento crítico <a href="#c-preguntas-para-desarrollar-el-pensamiento-crtico" id="c-preguntas-para-desarrollar-el-pensamiento-crtico"></a></h3>
+<ol>
+<li>Un sensor con resolución de 0.0625 °C y exactitud de ±0.5 °C, ¿permite afirmar que la temperatura subió 0.1 °C? ¿Y que la temperatura es 25.1 °C? Justifique la diferencia entre medir cambios y medir valores absolutos.</li>
+<li>¿Por qué la medición ratiométrica de un NTC en divisor no depende del valor exacto de VCC, mientras que la del LM35 con referencia AVCC sí? ¿Qué se gana y qué se pierde al cambiar el LM35 a la referencia interna de 1.1 V?</li>
+<li>Si un estudiante promedia 64 lecturas del ADC y obtiene un valor “más estable”, ¿ha mejorado la exactitud, la precisión o ambas? ¿En qué caso promediar no reduce el error en absoluto?</li>
+<li>¿Qué evidencia necesitaría para asegurar que la diferencia entre su BME280 y la estación meteorológica oficial se debe al sensor y no a la altitud, al autocalentamiento o a la ubicación?</li>
+<li>El HC-SR04 es barato y popular, pero su hoja de datos proviene de un fabricante de módulos y no del fabricante del transductor. ¿Qué riesgos implica esto para un producto comercial y cómo los mitigaría?</li>
+<li>¿Cuándo es preferible medir un pulso con <code>pulseIn()</code> y cuándo con la captura de entrada del Timer1? Considere bloqueo de la CPU, resolución y otras tareas del sistema.</li>
+<li>Un sensor de gas MQ-2 cambia su lectura cuando alguien abre la ventana. ¿Cómo distinguiría un cambio de concentración de gas de un cambio de temperatura o humedad, y qué implica esto para un detector de fugas?</li>
+<li>¿Es ético o seguro usar un sensor de bajo costo no certificado en una aplicación que afecte la salud o la seguridad de personas (por ejemplo, alarma de gas o de temperatura de un refrigerador de vacunas)? ¿Qué requisitos adicionales impondría?</li>
+<li>Si dos sensores I²C del mismo modelo tienen la misma dirección fija, ¿qué alternativas de hardware y de software existen para usarlos en el mismo bus? Compare con la solución que ofrece el código ROM de 64 bits del DS18B20.</li>
+<li>Usar una biblioteca como <code>Adafruit_BME280</code> oculta la compensación con coeficientes de fábrica. ¿Qué podría salir mal si un estudiante nunca revisa la hoja de datos? Relacione su respuesta con la decisión del curso de exigir una versión por registros en cada práctica.</li>
+<li>Según Yole, Bosch lidera los MEMS por ingresos, pero eso no implica que sus sensores sean la mejor opción para todo proyecto. Proponga un caso en el que un fabricante con menor participación sea técnicamente preferible y justifíquelo con hojas de datos.</li>
+</ol>
+<h3 id="actividades-para-la-evaluación-de-contenidos-">Actividades para la evaluación de contenidos <a href="#d-actividades-para-la-evaluacin-de-contenidos" id="d-actividades-para-la-evaluacin-de-contenidos"></a></h3>
+<h4 id="instrumento-1-examen-escrito-">Instrumento 1: examen escrito <a href="#id-14-instrumento-1-examen-escrito" id="id-14-instrumento-1-examen-escrito"></a></h4>
+<ul>
+<li><strong>Valor:</strong> 40 puntos.</li>
+<li><strong>Tiempo:</strong> 70 minutos.</li>
+<li><strong>Criterio:</strong> 24 puntos de opción múltiple y 16 de desarrollo. Se permite calculadora; no se permite consultar hojas de datos salvo los extractos que el docente entregue con el examen.</li>
+</ul>
+<h4 id="parte-i-opción-múltiple-12-reactivos-×-2-puntos-">Parte I. Opción múltiple (12 reactivos × 2 puntos) <a href="#parte-i-opcin-mltiple-12-reactivos--2-puntos" id="parte-i-opcin-mltiple-12-reactivos--2-puntos"></a></h4>
+<ol>
+<li>Según el VIM, el elemento de un sistema de medida directamente afectado por el fenómeno que porta la magnitud a medir es:\
+A) el transductor de salida; B) el sensor; C) el acondicionador; D) el indicador.</li>
+<li>¿Cuál de los siguientes es un sensor activo (autogenerador)?\
+A) Termistor NTC; B) LDR; C) Termopar; D) Galga extensométrica.</li>
+<li>Diez lecturas muy agrupadas pero desplazadas 2 °C del valor verdadero indican:\
+A) alta exactitud y baja precisión; B) alta precisión y baja exactitud; C) alta exactitud y alta precisión; D) histéresis.</li>
+<li>Con el ADC de 10 bits del Arduino Uno y referencia de 5 V, la resolución aproximada de un LM35 (10 mV/°C) es:\
+A) 0.05 °C; B) 0.11 °C; C) 0.49 °C; D) 4.9 °C.</li>
+<li>Para obtener resolución completa, el reloj del ADC del ATmega328P debe estar entre:\
+A) 1 y 10 kHz; B) 50 y 200 kHz; C) 1 y 2 MHz; D) 8 y 16 MHz.</li>
+<li>El HC-SR04 entrega la medición como:\
+A) un voltaje analógico; B) un dato I²C; C) la duración de un pulso en ECHO; D) una frecuencia en TRIG.</li>
+<li>Si ECHO dura 1160 µs, la distancia aproximada (58 µs/cm) es:\
+A) 2 cm; B) 20 cm; C) 58 cm; D) 116 cm.</li>
+<li>El pin de la Arduino Uno conectado a la entrada de captura ICP1 del Timer1 es:\
+A) D2; B) D3; C) D8; D) A0.</li>
+<li>El DS18B20 permite varios sensores en un mismo pin porque:\
+A) cada uno tiene un código ROM único de 64 bits; B) usa SPI con selección; C) cada uno usa una dirección I²C distinta; D) usa frecuencias distintas.</li>
+<li>La dirección I²C de 7 bits del BME280 con SDO conectado a GND es:\
+A) 0x60; B) 0x76; C) 0x77; D) 0xD0.</li>
+<li>Un sensor de proximidad inductivo detecta:\
+A) cualquier material; B) sólo metales; C) sólo líquidos; D) sólo cuerpos calientes.</li>
+<li>El propósito de la histéresis en un detector de proximidad es:\
+A) aumentar el rango; B) evitar oscilaciones de la salida cerca del umbral; C) mejorar la exactitud del valor medido; D) reducir el consumo.</li>
+</ol>
+<h4 id="parte-ii-desarrollo-4-reactivos-×-4-puntos-">Parte II. Desarrollo (4 reactivos × 4 puntos) <a href="#parte-ii-desarrollo-4-reactivos--4-puntos" id="parte-ii-desarrollo-4-reactivos--4-puntos"></a></h4>
+<ol>
+<li>Un NTC de 10 kΩ (B = 3977 K) se conecta entre A1 y GND, con una resistencia fija de 10 kΩ entre 5 V y A1. El ADC (referencia AVCC) lee 410. Calcule la resistencia del NTC y la temperatura en °C con la ecuación Beta. Indique dos fuentes de error.</li>
+<li>Diseñe el acondicionamiento para leer un LM35 de 0 °C a 50 °C con la máxima resolución posible en el ADC de la Uno. Compare dos soluciones: referencia interna de 1.1 V contra amplificador no inversor con referencia de 5 V. Calcule la resolución de cada una.</li>
+<li>Explique, con un diagrama de tiempos y los registros involucrados (<code>TCCR1B</code>, <code>ICES1</code>, <code>ICR1</code>, <code>ICF1</code>), cómo medir el ancho del pulso ECHO del HC-SR04 con la captura de entrada del Timer1. Calcule la resolución en distancia con preescalador 8 a 16 MHz.</li>
+<li>Se calibra un sensor de temperatura con dos puntos: lee 1.2 °C cuando la referencia marca 0.0 °C y 48.5 °C cuando la referencia marca 50.0 °C. Obtenga la ecuación de corrección y corrija una lectura de 30.0 °C.</li>
+</ol>
+<h4 id="clave-y-guía-de-calificación-">Clave y guía de calificación <a href="#clave-y-gua-de-calificacin" id="clave-y-gua-de-calificacin"></a></h4>
+<p><strong>Opción múltiple:</strong> 1-B, 2-C, 3-B, 4-C, 5-B, 6-C, 7-B, 8-C, 9-A, 10-B, 11-B, 12-B.</p>
+<ul>
+<li><strong>13 (4 puntos):</strong> R<sub>NTC</sub>=10 000⋅410/(1024−410)≈6678 Ω (1);  1/T=1/298.15+ln⁡(0.6678)/3977 → T ≈ 307.9T ≈ <strong>34.8 °C</strong> (1.5); dos fuentes de error justificadas, por ejemplo tolerancia de R25 y de la resistencia fija, autocalentamiento, cuantización o modelo Beta en lugar de Steinhart-Hart (1.5). Se acepta 34.7–34.9 °C según el redondeo; también se acepta el uso de 1023 en lugar de 1024 si se justifica.</li>
+<li><strong>14 (4 puntos):</strong> con 1.1 V: 0–500 mV caben en 0–1.1 V, LSB ≈ 1.07 mV → ≈ 0.11 °C (1.5); con ganancia 10 y 5 V: 0–5 V, LSB ≈ 4.88 mV / 10 → ≈ 0.049 °C (1.5); comparación razonada (tolerancia de 1.0–1.2 V de la referencia interna, necesidad de un amplificador rail-to-rail, costo y ruido) (1).</li>
+<li><strong>15 (4 puntos):</strong> secuencia correcta de flanco de subida → guardar <code>ICR1</code> → cambiar <code>ICES1</code> → limpiar <code>ICF1</code> → flanco de bajada → guardar <code>ICR1</code> (2); tick de 0.5 µs (8/16 MHz) → resolución ≈ 0.5/58 cm ≈ <strong>0.086 mm</strong> teórica, aunque la del módulo está limitada a ≈ 3 mm (1.5); mención del límite de desbordamiento de 32.8 ms (0.5).</li>
+<li><strong>16 (4 puntos):</strong> ganancia (50.0−0.0)/(48.5−1.2)≈1.0571 (1.5); T<sub>corr</sub>=0.0+(T<sub>med</sub>−1.2)⋅1.0571 (1); para 30.0 °C → <strong>30.4 °C</strong> (1.5).</li>
+</ul>
+<h4 id="instrumento-2-rúbrica-de-investigación-y-exposición-">Instrumento 2: rúbrica de investigación y exposición <a href="#id-15-instrumento-2-rbrica-de-investigacin-y-exposici" id="id-15-instrumento-2-rbrica-de-investigacin-y-exposici"></a></h4>
+<p><strong>Producto:</strong> cuadro sinóptico o ficha técnica (Actividades 1, 3 u 8) y exposición. <strong>Valor total:</strong> 100 puntos.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Peso</th>
+<th>Excelente</th>
+<th>Competente</th>
+<th>Básico</th>
+<th>Insuficiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exactitud técnica</td>
+<td>25%</td>
+<td>Datos correctos, con unidades y condiciones de prueba</td>
+<td>1–2 imprecisiones menores</td>
+<td>Omite condiciones importantes</td>
+<td>Errores que invalidan la conclusión</td>
+</tr>
+<tr>
+<td>Uso de fuentes</td>
+<td>15%</td>
+<td>Hojas de datos primarias, con página o sección y URL</td>
+<td>Fuentes primarias sin localización completa</td>
+<td>Predominan fuentes secundarias</td>
+<td>Sin trazabilidad</td>
+</tr>
+<tr>
+<td>Principio físico y funcionamiento</td>
+<td>15%</td>
+<td>Explica el principio, el modelo matemático y sus límites</td>
+<td>Explicación correcta con omisiones menores</td>
+<td>Descripción superficial</td>
+<td>Confunde principios</td>
+</tr>
+<tr>
+<td>Características y modo de comunicación</td>
+<td>20%</td>
+<td>Distingue estáticas y dinámicas; explica la interfaz con el MCU</td>
+<td>Mayormente correcto</td>
+<td>Lista datos sin interpretarlos</td>
+<td>No identifica la interfaz</td>
+</tr>
+<tr>
+<td>Aplicación y selección</td>
+<td>10%</td>
+<td>Vincula el sensor con una aplicación y justifica la elección</td>
+<td>Vinculación correcta</td>
+<td>Ejemplo genérico</td>
+<td>No aplica</td>
+</tr>
+<tr>
+<td>Comunicación visual y oral</td>
+<td>10%</td>
+<td>Clara, dentro del tiempo, diagramas legibles</td>
+<td>Comprensible</td>
+<td>Desorden o exceso de texto</td>
+<td>Incomprensible</td>
+</tr>
+<tr>
+<td>Respuesta crítica</td>
+<td>5%</td>
+<td>Responde con evidencia y reconoce límites</td>
+<td>Responde adecuadamente</td>
+<td>Respuestas vagas</td>
+<td>No sustenta</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Conversión por criterio:</strong> <ul>
+<li>Excelente = 100% del peso; </li>
+<li>Competente = 80%; </li>
+<li>Básico = 70%; </li>
+<li>Insuficiente = 69% o menos.</li>
+</ul>
+</li>
+<li><strong>Condición de autenticidad:</strong> una cifra sin fuente verificable no puede obtener nivel Excelente.</li>
+<li><strong>Retroalimentación:</strong> registrar dos fortalezas, dos mejoras y una pregunta adicional que el equipo debería investigar.</li>
+</ul>
+<h4 id="instrumento-3-rúbrica-de-evaluación-de-las-prácticas-con-arduino-">Instrumento 3: rúbrica de evaluación de las prácticas con Arduino <a href="#id-16-instrumento-3-rbrica-de-evaluacin-de-las-prctic" id="id-16-instrumento-3-rbrica-de-evaluacin-de-las-prctic"></a></h4>
+<ul>
+<li><strong>Producto:</strong> reporte de laboratorio de cada una de las tres prácticas<ul>
+<li>Práctica 1: temperatura analógica con LM35 y NTC, y calibración; </li>
+<li>Práctica 2: distancia con HC-SR04 por medición de pulsos y Timer1; </li>
+<li>Práctica 3: sensor digital I²C BME280 con registro de datos por Serial), todas desarrolladas sobre Arduino Uno. </li>
+</ul>
+</li>
+<li><strong>Valor total:</strong> 100 puntos por práctica. Se aplica de manera idéntica a las tres prácticas para comparar el progreso del estudiante.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Peso</th>
+<th>Excelente</th>
+<th>Competente</th>
+<th>Básico</th>
+<th>Insuficiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Montaje del circuito y acondicionamiento</td>
+<td>15%</td>
+<td>Conexiones correctas, rotuladas y coincidentes con el esquema; desacoplo y niveles de voltaje adecuados (5 V / 3.3 V)</td>
+<td>1–2 desviaciones menores sin afectar el resultado</td>
+<td>Funcional pero desordenado o sin desacoplo</td>
+<td>No coincide con el esquema o pone en riesgo un componente</td>
+</tr>
+<tr>
+<td>Funcionamiento del sketch (alto nivel)</td>
+<td>20%</td>
+<td>El programa con funciones Arduino (<code>analogRead()</code>, <code>pulseIn()</code>, <code>Wire</code> / biblioteca del sensor, según la práctica) cumple el objetivo sin errores</td>
+<td>Funciona con 1–2 defectos menores</td>
+<td>Funciona parcialmente o con ayuda</td>
+<td>No compila o no cumple el objetivo</td>
+</tr>
+<tr>
+<td>Acceso directo a registros</td>
+<td>20%</td>
+<td>Implementa y explica la versión por registros (<code>ADMUX</code> / <code>ADCSRA</code>, <code>TCCR1B</code> / <code>ICR1</code> / <code>TIMSK1</code>, <code>TWBR</code> / <code>TWCR</code> / <code>TWDR</code>, según la práctica), indicando qué bit modifica cada instrucción, y la compara con la de alto nivel</td>
+<td>Implementa la versión por registros con explicación incompleta</td>
+<td>Copia el código sin poder explicarlo</td>
+<td>No incluye ni intenta la versión por registros</td>
+</tr>
+<tr>
+<td>Mediciones, calibración y análisis de error</td>
+<td>20%</td>
+<td>Tabla completa contra referencia, error absoluto y relativo, incertidumbre simplificada y corrección por calibración con discusión de causas</td>
+<td>Mediciones completas con análisis superficial</td>
+<td>Mediciones incompletas o sin referencia</td>
+<td>Sin mediciones o sin análisis numérico</td>
+</tr>
+<tr>
+<td>Reporte de laboratorio</td>
+<td>15%</td>
+<td>Sigue el formato común (apartado E), redacción clara, evidencias de circuito, código y Monitor Serie</td>
+<td>Formato con 1–2 apartados incompletos</td>
+<td>Formato incompleto o pocas evidencias</td>
+<td>No entrega el formato</td>
+</tr>
+<tr>
+<td>Respuestas al cuestionario</td>
+<td>10%</td>
+<td>Todas las preguntas respondidas con evidencia técnica y referencia a la hoja de datos</td>
+<td>Mayoría correctas</td>
+<td>Superficiales o incompletas</td>
+<td>No responde o son incorrectas</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Conversión por criterio:</strong> <ul>
+<li>Excelente = 100% del peso; </li>
+<li>Competente = 80%; </li>
+<li>Básico = 70%; </li>
+<li>Insuficiente = 69% o menos.</li>
+</ul>
+</li>
+<li><strong>Condición de autenticidad:</strong> una medición sin evidencia (foto, captura del Monitor Serie o archivo CSV) no puede obtener nivel Excelente en “Mediciones, calibración y análisis de error”.</li>
+<li><strong>Nota sobre la competencia de registros:</strong> el criterio “Acceso directo a registros” pondera 20 % porque garantiza que, al usar bibliotecas de alto nivel para sensores, el estudiante conserve la competencia trabajada en el Tema 1 y la aplique al ADC, al Timer1 y al TWI.</li>
+<li><strong>Retroalimentación:</strong> registrar dos fortalezas, dos áreas de mejora y una prueba adicional (por ejemplo, un caso límite del rango del sensor) que el estudiante debería ejecutar antes de la siguiente práctica.</li>
+</ul>
+<h4 id="tabla-de-ponderación-final-de-las-tres-prácticas-">Tabla de ponderación final de las tres prácticas <a href="#tabla-de-ponderacin-final-de-las-tres-prcticas" id="tabla-de-ponderacin-final-de-las-tres-prcticas"></a></h4>
+<p>La calificación de las prácticas se integra con las tres aplicaciones del Instrumento 3, ponderadas según su complejidad creciente: la Práctica 1 introduce la adquisición analógica, la referencia del ADC y la calibración; la Práctica 2 añade la medición de tiempo por hardware con interrupciones y la corrección por temperatura; y la Práctica 3 integra un bus digital, la lectura de registros de un dispositivo externo, la compensación con coeficientes de fábrica y el registro de datos.</p>
+<table>
+<thead>
+<tr>
+<th>Práctica</th>
+<th>Contenido evaluado</th>
+<th>Peso dentro del bloque de prácticas</th>
+<th>Calificación (rúbrica × peso)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Práctica 1: temperatura analógica con LM35 y NTC, y calibración</td>
+<td>ADC de 10 bits, referencia AVCC e interna de 1.1 V, ecuación Beta, calibración de dos puntos, registros <code>ADMUX</code> / <code>ADCSRA</code></td>
+<td>25%</td>
+<td>Nota Práctica 1 × 0.25</td>
+</tr>
+<tr>
+<td>Práctica 2: distancia con HC-SR04 por medición de pulsos y Timer1</td>
+<td><code>pulseIn()</code>, captura de entrada del Timer1, interrupción <code>TIMER1_CAPT_vect</code>, corrección por velocidad del sonido, registros <code>TCCR1B</code> / <code>ICR1</code> / <code>TIMSK1</code></td>
+<td>35%</td>
+<td>Nota Práctica 2 × 0.35</td>
+</tr>
+<tr>
+<td>Práctica 3: sensor digital I²C BME280 con registro de datos por Serial</td>
+<td>Bus I²C, biblioteca <code>Adafruit_BME280</code>, registros del BME280 y compensación, registro CSV por <code>Serial</code>, registros <code>TWBR</code> / <code>TWCR</code> / <code>TWDR</code> / <code>TWSR</code></td>
+<td>40%</td>
+<td>Nota Práctica 3 × 0.40</td>
+</tr>
+<tr>
+<td><strong>Total del bloque de prácticas</strong></td>
+<td>—</td>
+<td><strong>100%</strong></td>
+<td><strong>Suma de las tres filas anteriores</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fórmula de la calificación del bloque:</strong></p>
+<pre><code>Calificación prácticas = (0.25 × N1) + (0.35 × N2) + (0.40 × N3)
+</code></pre><p>donde <code>N1</code>, <code>N2</code> y <code>N3</code> son las calificaciones (sobre 100) de las Prácticas 1, 2 y 3 al aplicar el Instrumento 3.</p>
+<p><strong>Criterio de aprobación del bloque:</strong> calificación ponderada mínima de 70/100 <strong>y</strong> calificación mínima individual de 60/100 en cada práctica, para evitar que una práctica sobresaliente compense una práctica no realizada o reprobada. Ejemplo: N1 = 85, N2 = 78 y N3 = 90 dan 0.25·85 + 0.35·78 + 0.40·90 = 21.25 + 27.30 + 36.00 = <strong>84.55</strong>, bloque aprobado.</p>
+<p><strong>Relación con la evaluación global de la unidad:</strong> el programa oficial no fija porcentajes entre instrumentos y deja la ponderación al docente). Como propuesta: <strong>40 % bloque de prácticas</strong> (tabla anterior), <strong>35 % examen escrito</strong> (Instrumento 1, convertido a escala de 100) y <strong>25 % investigación y exposición</strong> (Instrumento 2), ajustable por el docente titular.</p>
 
                                 
                                 </section>
@@ -758,7 +1033,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"title":"2.6 Evaluaciones","level":"1.3.7","depth":2,"next":{"title":"2.7 Fuentes de información","level":"1.3.8","depth":2,"path":"chapters/capitulo2/2.7-fuentes-de-informacion.md","ref":"chapters/capitulo2/2.7-fuentes-de-informacion.md","articles":[]},"previous":{"title":"2.5 Prácticas","level":"1.3.6","depth":2,"path":"chapters/capitulo2/2.5-practicas.md","ref":"chapters/capitulo2/2.5-practicas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo2/2.6-evaluaciones.md","mtime":"2026-12-01T23:35:26.349Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-01T23:36:55.002Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"2.6 Evaluaciones","level":"1.3.7","depth":2,"next":{"title":"2.7 Fuentes de información","level":"1.3.8","depth":2,"path":"chapters/capitulo2/2.7-fuentes-de-informacion.md","ref":"chapters/capitulo2/2.7-fuentes-de-informacion.md","articles":[]},"previous":{"title":"2.5 Prácticas","level":"1.3.6","depth":2,"path":"chapters/capitulo2/2.5-practicas.md","ref":"chapters/capitulo2/2.5-practicas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo2/2.6-evaluaciones.md","mtime":"2026-12-02T16:34:33.647Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-02T16:47:10.776Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
