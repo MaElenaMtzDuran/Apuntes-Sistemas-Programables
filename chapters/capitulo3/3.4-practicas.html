@@ -710,6 +710,446 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="34-prácticas">3.4 Prácticas</h1>
+<h3 id="341-etapas-de-potencia-e-interfaz-eléctrica">3.4.1 Etapas de potencia e interfaz eléctrica</h3>
+<h4 id="límites-eléctricos-del-microcontrolador-">Límites eléctricos del microcontrolador <a href="#id-91-lmites-elctricos-del-microcontrolador" id="id-91-lmites-elctricos-del-microcontrolador"></a></h4>
+<p>Antes de conectar cualquier actuador, conviene recordar lo siguiente: Un pin del ATmega328P admite como máximo absoluto 40 mA, y la suma de corrientes por los pines VCC y GND no debe exceder 200 mA (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, ATmega328P DS40002061B</a>). Un máximo absoluto no es un punto de operación: el diseño debe quedar con holgura, del orden de 10 a 20 mA por pin. Además, el regulador de la tarjeta y el puerto USB de la computadora no están pensados para alimentar motores. Un pico de corriente provoca caídas de voltaje que reinician el microcontrolador, un síntoma muy común en el laboratorio.</p>
+<h4 id="transistor-como-interruptor-">Transistor como interruptor <a href="#id-92-transistor-como-interruptor" id="id-92-transistor-como-interruptor"></a></h4>
+<p>Para cargas de un solo sentido (relevador, solenoide, electroválvula, motor que sólo gira en un sentido), basta un transistor en conmutación del lado de tierra (<em>low side</em>), como en la Imagen 3.37.</p>
+<figure><img src="../../.gitbook/assets/image (57).png" alt=""></img><figcaption><p><strong>Imagen 3.37.</strong> Etapa de potencia con transistor NPN en conmutación y diodo de rueda libre en paralelo con la bobina. Diagrama propio.</p></figcaption></figure>
+
+<p><strong>Ejemplo de diseño: bobina del relevador SRD-05VDC-SL-C estándar</strong> (89.3 mA a 5 V).</p>
+<ol>
+<li>Corriente de colector: I<sub>C</sub> ≈ 89 mA.</li>
+<li>El P2N2222A tiene una ganancia mínima de 100 a 150 mA con VCE = 10 V, pero sólo de 50 con VCE = 1 V. Su VCE(sat) es ≤ 0.3 V con I<sub>C</sub> = 150 mA e I<sub>B</sub> = 15 mA (<a href="https://www.onsemi.com/download/data-sheet/pdf/p2n2222a-d.pdf" target="_blank">onsemi, P2N2222A</a>). Para asegurar la saturación se diseña con una <strong>ganancia forzada de 10</strong>: I<sub>B</sub> ≈ I<sub>C</sub>/10 ≈ 9 mA.</li>
+<li>Con VBE(sat) ≈ 0.9 V (la hoja de datos da de 0.6 a 1.2 V): R<sub>B</sub> =(5−0.9)/0.009 ≈ 455 Ω. Se elige el valor comercial <strong>470 Ω</strong>, que da I<sub>B</sub> ≈ 8.7 mA, dentro de la holgura del pin.</li>
+</ol>
+<p><strong>Ejemplo: electroválvula de 12 V y 320 mA.</strong> El P2N2222A trabajaría cerca de sus límites, así que conviene un Darlington. El TIP120 tiene hFE ≥ 1000 con I<sub>C</sub> = 0.5 A, VBE(on) ≤ 2.5 V y VCE(sat) ≤ 2.0 V con I<sub>C</sub> = 3 A (<a href="https://www.onsemi.com/download/data-sheet/pdf/tip120-d.pdf" target="_blank">onsemi, TIP120</a>). Con R<sub>B</sub> = 1 kΩ, I<sub>B</sub> ≈ (5 − 2.5)/1000 = 2.5 mA, más que suficiente. Su desventaja es la caída de voltaje del Darlington: con ~1 V a 320 mA disipa unos 0.3 W. Un <strong>MOSFET de nivel lógico</strong>, con RDS(on) especificada para VGS = 4.5 V o menos, disipa mucho menos y no requiere corriente de compuerta en régimen permanente.</p>
+<h4 id="diodo-de-rueda-libre-">Diodo de rueda libre <a href="#id-93-diodo-de-rueda-libre" id="id-93-diodo-de-rueda-libre"></a></h4>
+<p>Al apagar el transistor, la corriente de la bobina no puede anularse instantáneamente (ley de Lenz y constante L/R). Sin un camino de descarga, el voltaje en el colector se eleva hasta romper el transistor. El <strong>diodo de rueda libre</strong>, en antiparalelo con la bobina (cátodo a +V), da ese camino. Para relevadores y solenoides lentos basta un 1N4007 (1 A, 1000 V; <a href="https://www.vishay.com/docs/88503/1n4001.pdf" target="_blank">Vishay, 1N4001–1N4007</a>). En puentes H que conmutan por PWM se prefieren diodos rápidos o Schottky, como exige ST para el L298.</p>
+<p>El diodo alarga un poco el tiempo de liberación del relevador, porque la corriente decae lentamente a través de él. Cuando se requiere liberación rápida, se añade un diodo Zener en serie con el diodo de rueda libre, para permitir un voltaje de bloqueo mayor sin rebasar el VCE máximo.</p>
+<p>Varios drivers integran estos diodos: el ULN2003A (<a href="https://www.ti.com/lit/ds/symlink/uln2003a.pdf" target="_blank">TI</a>), el L293D (<a href="https://www.ti.com/lit/ds/symlink/l293.pdf" target="_blank">TI</a>) y los módulos de relevador. <strong>El L298 no los integra</strong>; el módulo L298N los añade en la tarjeta.</p>
+<h4 id="alimentación-separada-tierra-común-y-presupuesto-de-corriente">Alimentación separada, tierra común y presupuesto de corriente</h4>
+<figure><img src="../../.gitbook/assets/image (58).png" alt=""></img><figcaption><p><strong>Imagen 3.38.</strong> Alimentación separada de lógica y potencia, con capacitor de reserva y tierra común en un punto. Diagrama propio.</p></figcaption></figure>
+
+<p>Las reglas de alimentación de todas las prácticas son:</p>
+<ol>
+<li><strong>La lógica y la potencia se alimentan por separado.</strong> El Arduino toma 5 V del USB; los motores, de una fuente externa o de un paquete de baterías.</li>
+<li><strong>Las tierras se unen.</strong> La señal del Arduino se mide respecto de su GND, y el driver debe compartir esa referencia.</li>
+<li><strong>La corriente de motor no circula por la tierra de la tarjeta.</strong> El cable de retorno del motor va directo a la fuente y la unión con el GND del Arduino se hace en un solo punto (estrella).</li>
+<li><strong>Capacitor de reserva (</strong><em><strong>bulk</strong></em><strong>)</strong> cerca del driver: al menos 47 µF en VMOT para el A4988 y el DRV8825, según Pololu (<a href="https://www.pololu.com/product/1182" target="_blank">Pololu, A4988</a>), y de 470 a 1000 µF para servos.</li>
+<li><strong>Capacitores de desacoplo</strong> de 100 nF entre cada alimentación del driver y GND, lo más cerca posible del circuito integrado. ST los pide para VS y VSS del L298 (<a href="https://www.st.com/resource/en/datasheet/l298.pdf" target="_blank">ST, L298, apartado 5.2</a>).</li>
+</ol>
+<p><strong>Tabla 3.11.</strong> Presupuesto de corriente de los actuadores del tema, para dimensionar la fuente.</p>
+<table>
+<thead>
+<tr>
+<th>Actuador</th>
+<th>Condición</th>
+<th>Corriente</th>
+<th>Fuente del dato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SG90</td>
+<td>Reposo, movimiento, bloqueo</td>
+<td>Medir en la Práctica 1</td>
+<td>La hoja de datos no la especifica</td>
+</tr>
+<tr>
+<td>MG996R</td>
+<td>Operación / bloqueo (6 V)</td>
+<td>0.5–0.9 A / 2.5 A</td>
+<td><a href="https://www.electronicoscaldas.com/datasheet/MG996R_Tower-Pro.pdf" target="_blank">Tower Pro</a></td>
+</tr>
+<tr>
+<td>Motorreductor TT</td>
+<td>Vacío / bloqueo (6 V)</td>
+<td>~0.16 A / 1.5 A</td>
+<td><a href="https://www.adafruit.com/product/3777" target="_blank">Adafruit 3777</a></td>
+</tr>
+<tr>
+<td>28BYJ-48 (5 V, 50 Ω)</td>
+<td>Dos fases energizadas</td>
+<td>≈ 2 × 5 V / 50 Ω = 0.2 A</td>
+<td><a href="https://cdn.sparkfun.com/assets/8/e/0/8/e/step-motor-5v-28byj48-datasheet.pdf" target="_blank">Kiatronics</a></td>
+</tr>
+<tr>
+<td>NEMA 17HS4401 + A4988</td>
+<td>Límite de corriente ajustado</td>
+<td>≤ 1 A por fase (la fuente entrega menos, por el <em>chopper</em>)</td>
+<td><a href="https://www.pololu.com/product/1182" target="_blank">Pololu</a></td>
+</tr>
+<tr>
+<td>Relevador SRD-05VDC</td>
+<td>Bobina energizada</td>
+<td>71.4–89.3 mA</td>
+<td><a href="https://www.circuitbasics.com/wp-content/uploads/2015/11/SRD-05VDC-SL-C-Datasheet.pdf" target="_blank">Songle</a></td>
+</tr>
+<tr>
+<td>Electroválvula 12 V</td>
+<td>Energizada</td>
+<td>0.32 A</td>
+<td><a href="https://www.adafruit.com/product/997" target="_blank">Adafruit 997</a></td>
+</tr>
+<tr>
+<td>Bomba sumergible 3 V</td>
+<td>Operación</td>
+<td>~0.1 A</td>
+<td><a href="https://www.adafruit.com/product/4547" target="_blank">Adafruit 4547</a></td>
+</tr>
+</tbody>
+</table>
+<p>La fuente debe cubrir la <strong>suma de los picos que pueden coincidir</strong>, con un margen del 25 % al 50 %. Por ejemplo, un MG996R y un motor TT que arrancan juntos requieren de 2.5 + 1.5 = 4 A durante un instante, aunque en promedio consuman mucho menos.</p>
+<h4 id="ruido-aislamiento-y-adaptación-de-niveles-">Ruido, aislamiento y adaptación de niveles <a href="#id-95-ruido-aislamiento-y-adaptacin-de-niveles" id="id-95-ruido-aislamiento-y-adaptacin-de-niveles"></a></h4>
+<ul>
+<li>Los motores con escobillas generan ruido eléctrico. Un capacitor cerámico de 100 nF soldado entre los terminales del motor lo reduce.</li>
+<li>Los cables de potencia deben ser cortos y estar trenzados por pares (ida y retorno), lejos de los cables de señal y de los sensores analógicos.</li>
+<li>Cuando se requiere <strong>aislamiento galvánico</strong> completo entre la lógica y la potencia, se usa un optoacoplador o un relevador.</li>
+<li>Si el microcontrolador fuera de 3.3 V, debe verificarse que el driver reconozca 3.3 V como nivel alto. El L298 reconoce como alto desde 2.3 V y el TB6612FNG opera con lógica de 2.7 a 5.5 V (<a href="https://www.st.com/resource/en/datasheet/l298.pdf" target="_blank">ST, L298</a>; <a href="https://cdn.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf" target="_blank">Toshiba, TB6612FNG</a>).</li>
+</ul>
+<h3 id="342-interfaz-con-el-microcontrolador-temporizadores-y-pwm">3.4.2 Interfaz con el microcontrolador: temporizadores y PWM</h3>
+<h4 id="temporizadores-y-pines-del-atmega328p-">Temporizadores y pines del ATmega328P <a href="#id-101-temporizadores-y-pines-del-atmega328p" id="id-101-temporizadores-y-pines-del-atmega328p"></a></h4>
+<p>En el Tema 1 se presentó los temporizadores; el Tema 2 los usó para <strong>medir</strong> pulsos. En este tema se usan para <strong>generar</strong> formas de onda. La Tabla 3.12 relaciona cada temporizador con sus pines y con las funciones de Arduino que lo ocupan.</p>
+<p><strong>Tabla 3.12.</strong> Temporizadores del ATmega328P en la Arduino Uno (<a href="https://docs.arduino.cc/tutorials/generic/secrets-of-arduino-pwm/" target="_blank">Arduino, Secrets of Arduino PWM</a>; <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, DS40002061B, secciones 15, 16 y 18</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Temporizador</th>
+<th>Ancho</th>
+<th>Salidas (pin Arduino / puerto)</th>
+<th>PWM por omisión de <code>analogWrite()</code></th>
+<th>Lo ocupan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Timer0</td>
+<td>8 bits</td>
+<td>OC0A = D6 / PD6; OC0B = D5 / PD5</td>
+<td>PWM rápido, ≈ 976.6 Hz</td>
+<td><code>millis()</code>, <code>micros()</code>, <code>delay()</code></td>
+</tr>
+<tr>
+<td>Timer1</td>
+<td>16 bits</td>
+<td>OC1A = D9 / PB1; OC1B = D10 / PB2</td>
+<td>Fase correcta, ≈ 490.2 Hz</td>
+<td>Biblioteca <code>Servo</code></td>
+</tr>
+<tr>
+<td>Timer2</td>
+<td>8 bits</td>
+<td>OC2A = D11 / PB3; OC2B = D3 / PD3</td>
+<td>Fase correcta, ≈ 490.2 Hz</td>
+<td><code>tone()</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="modos-pwm-y-fórmulas-de-frecuencia-">Modos PWM y fórmulas de frecuencia <a href="#id-102-modos-pwm-y-frmulas-de-frecuencia" id="id-102-modos-pwm-y-frmulas-de-frecuencia"></a></h4>
+<p>En <strong>PWM rápido</strong>, el contador sube de 0 a TOP y vuelve a 0. La salida se pone en alto al reiniciar y en bajo al coincidir con el registro de comparación (modo no invertido). En <strong>PWM de fase correcta</strong>, el contador sube y baja, lo que produce pulsos centrados y la mitad de frecuencia. Con reloj f<sub>clk</sub> = 16 MHz y preescalador <em>N</em> (<a href="https://docs.arduino.cc/tutorials/generic/secrets-of-arduino-pwm/" target="_blank">Arduino, Secrets of Arduino PWM</a>):</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>f</mi><mrow><mi>r</mi><mover accent="true"><mi>a</mi><mo>ˊ</mo></mover><mi>p</mi><mi>i</mi><mi>d</mi><mi>o</mi></mrow></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>c</mi><mi>l</mi><mi>k</mi></mrow></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>N</mi><mo>⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>T</mi><mi>O</mi><mi>P</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mspace width="2em"></mspace><msub><mi>f</mi><mrow><mi>f</mi><mi>a</mi><mi>s</mi><mi>e</mi><mtext>&nbsp;</mtext><mi>c</mi><mi>o</mi><mi>r</mi><mi>r</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>a</mi></mrow></msub><mo>=</mo><msub><mi>f</mi><mrow><mi>c</mi><mi>l</mi><mi>k</mi></mrow></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mo>⋅</mo><mi>N</mi><mo>⋅</mo><mi>T</mi><mi>O</mi><mi>P</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f_{rápido} = f_{clk} / (N \cdot (1 + TOP)) \qquad f_{fase\ correcta} = f_{clk} / (2 \cdot N \cdot TOP)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord accent mtight"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.7em;"><span class="pstrut" style="height:2.7em;"></span><span class="mord mathnormal mtight">a</span></span><span style="top:-2.7em;"><span class="pstrut" style="height:2.7em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord mtight">ˊ</span></span></span></span></span></span></span><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">i</span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">o</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mclose">))</span><span class="mspace" style="margin-right:2em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">se</span><span class="mspace mtight"><span class="mtight">&nbsp;</span></span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">cor</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">ec</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mopen">(</span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mclose">)</span></span></span></span></span></p>
+<p>Con TOP = 255 y N = 64, el PWM rápido da 976.6 Hz (Timer0) y el de fase correcta da 490.2 Hz (Timer1 y Timer2 de Arduino). Los preescaladores disponibles son 1, 8, 64, 256 y 1024 para el Timer0 y el Timer1, y 1, 8, 32, 64, 128, 256 y 1024 para el Timer2 (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, DS40002061B, sección 18</a>).</p>
+<p><strong>Tabla 3.13.</strong> Configuraciones del Timer2 para el PWM del motor DC en el pin D3 (OC2B).</p>
+<table>
+<thead>
+<tr>
+<th>Configuración</th>
+<th><code>TCCR2A</code></th>
+<th><code>TCCR2B</code></th>
+<th>Frecuencia</th>
+<th>Uso recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino por omisión</td>
+<td><code>(1&lt;&lt;WGM20)</code> y <code>COM2B1</code> al usar <code>analogWrite()</code></td>
+<td><code>(1&lt;&lt;CS22)</code> (N = 64)</td>
+<td>490.2 Hz</td>
+<td>Funciona, pero el motor zumba</td>
+</tr>
+<tr>
+<td>PWM rápido, N = 8</td>
+<td><code>(1&lt;&lt;COM2B1)</code> \</td>
+<td><code>(1&lt;&lt;WGM21)</code> \</td>
+<td><code>(1&lt;&lt;WGM20)</code></td>
+<td><code>(1&lt;&lt;CS21)</code></td>
+<td>7812.5 Hz</td>
+<td><strong>L298N (Práctica 2)</strong></td>
+</tr>
+<tr>
+<td>Fase correcta, N = 1</td>
+<td><code>(1&lt;&lt;COM2B1)</code> \</td>
+<td><code>(1&lt;&lt;WGM20)</code></td>
+<td><code>(1&lt;&lt;CS20)</code></td>
+<td>31 372.5 Hz</td>
+<td><strong>TB6612FNG</strong>; inaudible</td>
+</tr>
+</tbody>
+</table>
+<p><strong>¿Por qué 7.8 kHz para el L298 y no 31 kHz?</strong> El L298 se especifica con una frecuencia de conmutación típica de <strong>25 kHz</strong> y máxima de 40 kHz (IL = 2 A). Además, sus retardos de encendido y apagado a través de ENABLE son de algunos microsegundos: por ejemplo, 3 µs para el retardo de apagado de la corriente de fuente (<a href="https://www.st.com/resource/en/datasheet/l298.pdf" target="_blank">ST, L298 DS0218, características eléctricas</a>). A 31.4 kHz el periodo es de 31.9 µs, y unos 3 µs de retardo distorsionan cerca del 10 % del ciclo, con más pérdidas de conmutación en sus transistores bipolares. A 7.8 kHz el periodo es de 128 µs: los retardos representan alrededor del 2 %, la frecuencia queda muy por debajo del valor típico especificado y el zumbido es mucho menor que a 490 Hz. El TB6612FNG, con MOSFET y hasta 100 kHz, sí admite 31.4 kHz.</p>
+<blockquote>
+<p><strong>Detalle del PWM rápido.</strong> Con <code>OCR2B = 0</code>, el modo rápido no produce una salida nula: genera un pulso estrecho de un ciclo de reloj en cada periodo, comportamiento descrito en la hoja de datos del ATmega328P (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, DS40002061B, sección 18</a>). Para un paro limpio hay que desconectar la salida (<code>COM2B1 = 0</code>) y poner el pin en bajo. <code>analogWrite(pin, 0)</code> ya lo hace internamente.</p>
+</blockquote>
+<h4 id="timer1-en-modo-14-para-el-servomotor-">Timer1 en modo 14 para el servomotor <a href="#id-103-timer1-en-modo-14-para-el-servomotor" id="id-103-timer1-en-modo-14-para-el-servomotor"></a></h4>
+<p>Para generar exactamente 50 Hz con buena resolución se usa el Timer1 (16 bits) en el <strong>modo 14: PWM rápido con TOP = ICR1</strong> (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, DS40002061B, sección 16</a>). Con N = 8, cada cuenta dura 8/16 MHz=0.5 μs:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mi>C</mi><mi>R</mi><mn>1</mn><mo>=</mo><msub><mi>f</mi><mrow><mi>c</mi><mi>l</mi><mi>k</mi></mrow></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>N</mi><mo>⋅</mo><mi>f</mi><mo stretchy="false">)</mo><mo>−</mo><mn>1</mn><mo>=</mo><mn>16</mn><mtext> </mtext><mn>000</mn><mtext> </mtext><mn>000</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>8</mn><mo>⋅</mo><mn>50</mn><mo stretchy="false">)</mo><mo>−</mo><mn>1</mn><mo>=</mo><mn>39</mn><mtext> </mtext><mn>999</mn></mrow><annotation encoding="application/x-tex">ICR1 = f_{clk} / (N \cdot f) - 1 = 16\,000\,000 / (8 \cdot 50) - 1 = 39\,999</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">16</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">000/</span><span class="mopen">(</span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">50</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">39</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">999</span></span></span></span></span></p>
+<p>El ancho del pulso en alto es de (OCR1A + 1) cuentas, es decir, OCR1A=2⋅t<sub>μs</sub>−1: 1999 para 1 ms, 2999 para 1.5 ms y 3999 para 2 ms. La resolución es de 0.5 µs, diez veces menor que la banda muerta del SG90.</p>
+<figure><img src="../../.gitbook/assets/image (59).png" alt=""></img><figcaption><p><strong>Imagen 3.39.</strong> Timer1 en modo 14: el contador sube hasta ICR1 (periodo de 20 ms) y la salida OC1A (D9) permanece en alto hasta que TCNT1 alcanza OCR1A. Diagrama propio.</p></figcaption></figure>
+
+<p><strong>Tabla 3.14.</strong> Bits del Timer1 para el servomotor.</p>
+<table>
+<thead>
+<tr>
+<th>Registro</th>
+<th>Bits activos</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TCCR1A</code></td>
+<td><code>COM1A1</code>, <code>WGM11</code></td>
+<td>OC1A no invertido; parte del modo 14</td>
+</tr>
+<tr>
+<td><code>TCCR1B</code></td>
+<td><code>WGM13</code>, <code>WGM12</code>, <code>CS11</code></td>
+<td>Completa el modo 14 (WGM13:0 = 1110); N = 8</td>
+</tr>
+<tr>
+<td><code>ICR1</code></td>
+<td>39999</td>
+<td>TOP: periodo de 20 ms</td>
+</tr>
+<tr>
+<td><code>OCR1A</code></td>
+<td>1999–3999</td>
+<td>Ancho del pulso de 1 a 2 ms</td>
+</tr>
+<tr>
+<td><code>DDRB</code></td>
+<td><code>DDB1</code></td>
+<td>D9 como salida</td>
+</tr>
+</tbody>
+</table>
+<h4 id="modo-ctc-cadencia-de-pasos-señal-step-y-zumbador-">Modo CTC: cadencia de pasos, señal STEP y zumbador <a href="#id-104-modo-ctc-cadencia-de-pasos-seal-step-y-zumbado" id="id-104-modo-ctc-cadencia-de-pasos-seal-step-y-zumbado"></a></h4>
+<p>En el <strong>modo CTC</strong> (<em>Clear Timer on Compare</em>), el contador se reinicia al llegar a OCRnA. Sirve para dos cosas:</p>
+<ol>
+<li><strong>Generar una interrupción periódica.</strong> Cada coincidencia dispara la ISR <code>TIMERn_COMPA_vect</code>, con periodo <em>T = N ⋅ (1 + OCRnA) / f</em><sub><em>clk</em></sub>​. En la Práctica 3a, la ISR del Timer1 avanza un paso del 28BYJ-48 cada 2 ms (N = 64, OCR1A = 499).</li>
+<li><strong>Conmutar un pin por hardware.</strong> Con <code>COMnA0 = 1</code>, la salida OCnA se invierte en cada coincidencia. Se genera así una onda cuadrada con <em>f=f</em><sub><em>clk</em></sub><em>/(2⋅N⋅(1+OCRnA))</em>, sin intervención de la CPU. En la Práctica 3b, esa onda es la señal STEP del A4988 en D9 (OC1A); en la Práctica 4, es el tono del zumbador en D11 (OC2A).</li>
+</ol>
+<p>El Timer1 en modo CTC con TOP = OCR1A es el <strong>modo 4</strong> (WGM12 = 1). El Timer2 en CTC es el <strong>modo 2</strong> (WGM21 = 1).</p>
+<h4 id="interrupción-externa-int0-para-medir-velocidad-">Interrupción externa INT0 para medir velocidad <a href="#id-105-interrupcin-externa-int0-para-medir-velocidad" id="id-105-interrupcin-externa-int0-para-medir-velocidad"></a></h4>
+<p>Para la extensión opcional de la Práctica 2, un sensor ranurado o un encoder en el eje del motor entrega un pulso por cada ranura del disco. La entrada <strong>INT0</strong> está en D2 (PD2). Se configura en <code>EICRA</code> (bits <code>ISC01</code> e <code>ISC00</code> para el flanco) y se habilita con <code>INT0</code> en <code>EIMSK</code> (<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">Microchip, DS40002061B, sección de interrupciones externas</a>). La velocidad se calcula contando pulsos durante una ventana de tiempo Δt:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>r</mi><mi>p</mi><mi>m</mi><mo>=</mo><mn>60</mn><mo>⋅</mo><msub><mi>n</mi><mrow><mi>p</mi><mi>u</mi><mi>l</mi><mi>s</mi><mi>o</mi><mi>s</mi></mrow></msub><mtext>​</mtext><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msub><mi>N</mi><mrow><mi>r</mi><mi>a</mi><mi>n</mi><mi>u</mi><mi>r</mi><mi>a</mi><mi>s</mi></mrow></msub><mtext>​</mtext><mo>⋅</mo><mi mathvariant="normal">Δ</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">rpm=60⋅n_{pulsos}​/(N_{ranuras}​⋅Δt)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">p</span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">60</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">p</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">sos</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord">​/</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">an</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">r</span><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight">s</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">​</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Δ</span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span></span></p>
+<p>INT1, la otra interrupción externa, está en D3, que en la Práctica 2 se usa como PWM (OC2B). Por eso el sensor se conecta a D2.</p>
+<h4 id="conflictos-de-recursos-">Conflictos de recursos <a href="#id-106-conflictos-de-recursos" id="id-106-conflictos-de-recursos"></a></h4>
+<p><strong>Tabla 3.15.</strong> Conflictos de recursos que deben planearse antes de combinar actuadores.</p>
+<table>
+<thead>
+<tr>
+<th>Si se usa…</th>
+<th>Ocupa</th>
+<th>Deja de funcionar o cambia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Biblioteca <code>Servo</code></td>
+<td>Timer1</td>
+<td><code>analogWrite()</code> en D9 y D10 (<a href="https://docs.arduino.cc/libraries/servo/" target="_blank">Arduino, Servo</a>); Timer1 por registros</td>
+</tr>
+<tr>
+<td><code>tone()</code></td>
+<td>Timer2</td>
+<td><code>analogWrite()</code> en D3 y D11 (<a href="https://docs.arduino.cc/language-reference/en/functions/advanced-io/tone/" target="_blank">Arduino, tone()</a>)</td>
+</tr>
+<tr>
+<td>Timer2 reconfigurado para el motor</td>
+<td>Timer2</td>
+<td><code>tone()</code>; la frecuencia de <code>analogWrite()</code> en D11</td>
+</tr>
+<tr>
+<td>Timer0 reconfigurado</td>
+<td>Timer0</td>
+<td><code>millis()</code>, <code>delay()</code>; no se recomienda</td>
+</tr>
+<tr>
+<td><code>Stepper.step()</code></td>
+<td>CPU (bloqueante)</td>
+<td>Nada más se ejecuta hasta completar los pasos</td>
+</tr>
+<tr>
+<td><code>pulseIn()</code></td>
+<td>CPU (bloqueante)</td>
+<td>Ídem, hasta el tiempo límite</td>
+</tr>
+</tbody>
+</table>
+<p>En el miniproyecto integrador opcional, el reparto propuesto es: Timer0 para <code>millis()</code>, Timer1 para el servo, Timer2 para el PWM del motor DC y el 28BYJ-48 por software no bloqueante con <code>millis()</code>.</p>
+<h3 id="343-estrategias-de-control-de-actuadores-">3.4.3 Estrategias de control de actuadores <a href="#id-11-estrategias-de-control-de-actuadores" id="id-11-estrategias-de-control-de-actuadores"></a></h3>
+<h4 id="lazo-abierto-y-lazo-cerrado-">Lazo abierto y lazo cerrado <a href="#id-111-lazo-abierto-y-lazo-cerrado" id="id-111-lazo-abierto-y-lazo-cerrado"></a></h4>
+<p>En <strong>lazo abierto</strong>, el microcontrolador ordena y supone que el actuador obedeció: un motor DC con un PWM fijo o un motor a paso que cuenta pulsos. En <strong>lazo cerrado</strong>, un sensor mide el resultado y el programa corrige la orden según el error. El servomotor es un lazo cerrado interno; la Práctica 4 cierra el lazo en el microcontrolador, con el HC-SR04 del Tema 2 como sensor.</p>
+<h4 id="control-todo-o-nada-con-histéresis-">Control todo o nada con histéresis <a href="#id-112-control-todo-o-nada-con-histresis" id="id-112-control-todo-o-nada-con-histresis"></a></h4>
+<p>Un control <strong>todo o nada</strong> (<em>on/off</em>) enciende el actuador si la variable está por debajo de un umbral y lo apaga si está por encima. Con un solo umbral, el ruido del sensor provoca conmutaciones rápidas que desgastan el relevador y la bomba. La solución es la <strong>histéresis</strong>, ya estudiada en el Tema 2: dos umbrales separados.</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>s</mi><mi>i</mi><mi>h</mi><mo>&lt;</mo><msub><mi>h</mi><mrow><mi>b</mi><mi>a</mi><mi>j</mi><mi>o</mi></mrow></msub><mo>⇒</mo><mtext>bomba&nbsp;encendida</mtext><mspace width="2em"></mspace><mtext>si</mtext><mi>h</mi><mo>&gt;</mo><msub><mi>h</mi><mrow><mi>a</mi><mi>l</mi><mi>t</mi><mi>o</mi></mrow></msub><mo>⇒</mo><mtext>bomba&nbsp;apagada</mtext></mrow><annotation encoding="application/x-tex">si h&lt;h_{bajo} ⇒ \text{bomba encendida} \qquad \text{si} h&gt;h_{alto} ⇒\text{bomba apagada}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">s</span><span class="mord mathnormal">ih</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0572em;">baj</span><span class="mord mathnormal mtight">o</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord text"><span class="mord">bomba&nbsp;encendida</span></span><span class="mspace" style="margin-right:2em;"></span><span class="mord text"><span class="mord">si</span></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">a</span><span class="mord mathnormal mtight" style="margin-right:0.0197em;">l</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">o</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">bomba&nbsp;apagada</span></span></span></span></span></span></p>
+<p>Entre los dos umbrales, el actuador conserva su último estado. El ancho de la banda se elige mayor que el ruido del sensor; en la Práctica 4 se mide antes de fijarla.</p>
+<h4 id="control-proporcional-">Control proporcional <a href="#id-113-control-proporcional" id="id-113-control-proporcional"></a></h4>
+<p>En un control <strong>proporcional</strong>, la orden es proporcional al error: <em>u = K</em><sub><em>p</em></sub><em>⋅ (r−y)</em>, donde <em>r</em> es la referencia y <em>y</em> la medición. Por ejemplo, un servo que sigue la luz con dos LDR del Tema 2 puede girar un ángulo proporcional a la diferencia de sus lecturas. Un <em>K</em><sub><em>p</em></sub> pequeño produce una respuesta lenta, y uno grande, oscilaciones. Los controles PI y PID añaden términos integral y derivativo, y quedan como tema de profundización.</p>
+<h4 id="máquinas-de-estados-">Máquinas de estados <a href="#id-114-mquinas-de-estados" id="id-114-mquinas-de-estados"></a></h4>
+<p>Cuando un sistema combina varios actuadores (llenar, mezclar, vaciar), el programa se organiza como una <strong>máquina de estados</strong>. Cada estado define qué actuadores están activos y qué condición produce la transición al siguiente. Esto evita los <code>delay()</code> largos y permite atender sensores y alarmas en todo momento. El miniproyecto integrador opcional (práctica 4) usa esta técnica.</p>
+<h3 id="344-criterios-de-selección-y-panorama-de-fabricantes-">3.4.4. Criterios de selección y panorama de fabricantes <a href="#id-12-criterios-de-seleccin-y-panorama-de-fabricantes" id="id-12-criterios-de-seleccin-y-panorama-de-fabricantes"></a></h3>
+<h4 id="proceso-de-selección-">Proceso de selección <a href="#id-121-proceso-de-seleccin" id="id-121-proceso-de-seleccin"></a></h4>
+<ol>
+<li><strong>Definir el movimiento:</strong> rotatorio o lineal, recorrido, velocidad y si se necesita conocer la posición.</li>
+<li><strong>Calcular la carga:</strong> par o fuerza, incluyendo fricción, inercia y un factor de seguridad de 1.5 a 2.</li>
+<li><strong>Elegir la tecnología:</strong> eléctrica, hidráulica o neumática (Tabla 3.10).</li>
+<li><strong>Elegir el actuador:</strong> con la tabla de características (Tabla 3.2) y la comparación de rotatorios (Tabla 3.9).</li>
+<li><strong>Elegir el driver y la fuente:</strong> corriente de bloqueo, voltaje, caída del driver y presupuesto de corriente (Tabla 3.11).</li>
+<li><strong>Verificar los recursos del microcontrolador:</strong> temporizadores y pines libres (Tablas 3.12 y 3.15).</li>
+<li><strong>Verificar disponibilidad:</strong> que el componente siga en producción y tenga hoja de datos del fabricante.</li>
+</ol>
+<h4 id="matriz-de-decisión-de-ejemplo-">Matriz de decisión de ejemplo <a href="#id-122-matriz-de-decisin-de-ejemplo" id="id-122-matriz-de-decisin-de-ejemplo"></a></h4>
+<p><strong>Caso:</strong> abrir y cerrar a 90° la compuerta de un comedero automático, con una carga de 0.5 kgf·cm, con batería y de bajo costo. Los pesos y calificaciones (de 1 a 5) son ilustrativos y deben justificarse en cada caso.</p>
+<p><strong>Tabla 3.16.</strong> Matriz de decisión ponderada para el caso del comedero.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Peso</th>
+<th>SG90</th>
+<th>MG996R</th>
+<th>28BYJ-48 + ULN2003</th>
+<th>Motor TT + L298N + final de carrera</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Par suficiente con margen</td>
+<td>25 %</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Control de posición sencillo</td>
+<td>25 %</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Consumo en reposo</td>
+<td>15 %</td>
+<td>4</td>
+<td>3</td>
+<td>2 (o 5 si se desenergiza)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Costo</td>
+<td>15 %</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Complejidad del circuito</td>
+<td>10 %</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Robustez mecánica</td>
+<td>10 %</td>
+<td>2</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td><strong>Puntaje ponderado</strong></td>
+<td>100 %</td>
+<td><strong>4.35</strong></td>
+<td><strong>4.50</strong></td>
+<td><strong>4.05</strong></td>
+<td><strong>3.55</strong></td>
+</tr>
+</tbody>
+</table>
+<p>El MG996R obtiene el mejor puntaje, seguido de cerca por el SG90. La decisión final depende de la robustez exigida y de si la fuente puede entregar los 2.5 A de bloqueo del MG996R. Una calificación sin justificación con la hoja de datos no es aceptable en la Actividad 8.</p>
+<h4 id="panorama-de-fabricantes-">Panorama de fabricantes <a href="#id-123-panorama-de-fabricantes" id="id-123-panorama-de-fabricantes"></a></h4>
+<p><strong>Tabla 3.17.</strong> Fabricantes de los componentes citados en este tema.</p>
+<table>
+<thead>
+<tr>
+<th>Fabricante</th>
+<th>Componentes citados</th>
+<th>Documento de referencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microchip</td>
+<td>ATmega328P; notas de aplicación de motores</td>
+<td><a href="https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf" target="_blank">DS40002061B</a>; <a href="https://ww1.microchip.com/downloads/en/AppNotes/00905B.pdf" target="_blank">AN905</a>; <a href="https://ww1.microchip.com/downloads/en/AppNotes/00907a.pdf" target="_blank">AN907</a></td>
+</tr>
+<tr>
+<td>STMicroelectronics</td>
+<td>L298 (puente H doble)</td>
+<td><a href="https://www.st.com/resource/en/datasheet/l298.pdf" target="_blank">L298</a></td>
+</tr>
+<tr>
+<td>Texas Instruments</td>
+<td>L293D, ULN2003A, DRV8825</td>
+<td><a href="https://www.ti.com/lit/ds/symlink/l293.pdf" target="_blank">L293</a>; <a href="https://www.ti.com/lit/ds/symlink/uln2003a.pdf" target="_blank">ULN2003A</a>; <a href="https://www.ti.com/lit/ds/symlink/drv8825.pdf" target="_blank">DRV8825</a></td>
+</tr>
+<tr>
+<td>Toshiba</td>
+<td>TB6612FNG</td>
+<td><a href="https://cdn.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf" target="_blank">TB6612FNG</a></td>
+</tr>
+<tr>
+<td>Allegro MicroSystems</td>
+<td>A4988</td>
+<td><a href="https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf" target="_blank">A4988</a></td>
+</tr>
+<tr>
+<td>Pololu</td>
+<td>Tarjetas portadoras A4988 y DRV8825</td>
+<td><a href="https://www.pololu.com/product/1182" target="_blank">1182</a>; <a href="https://www.pololu.com/product/2133" target="_blank">2133</a></td>
+</tr>
+<tr>
+<td>onsemi</td>
+<td>P2N2222A, TIP120</td>
+<td><a href="https://www.onsemi.com/download/data-sheet/pdf/p2n2222a-d.pdf" target="_blank">P2N2222A</a>; <a href="https://www.onsemi.com/download/data-sheet/pdf/tip120-d.pdf" target="_blank">TIP120</a></td>
+</tr>
+<tr>
+<td>Tower Pro</td>
+<td>SG90, MG996R</td>
+<td><a href="https://www.friendlywire.com/projects/ne555-servo-safe/SG90-datasheet.pdf" target="_blank">SG90</a>; <a href="https://www.electronicoscaldas.com/datasheet/MG996R_Tower-Pro.pdf" target="_blank">MG996R</a></td>
+</tr>
+<tr>
+<td>Songle</td>
+<td>SRD-05VDC-SL-C</td>
+<td><a href="https://www.circuitbasics.com/wp-content/uploads/2015/11/SRD-05VDC-SL-C-Datasheet.pdf" target="_blank">SRD</a></td>
+</tr>
+<tr>
+<td>Festo Didactic</td>
+<td>Material didáctico de hidráulica</td>
+<td><a href="https://labvolt.festo.com/downloads/30794_F2.pdf" target="_blank">30794-F2</a></td>
+</tr>
+</tbody>
+</table>
+<p>Varias hojas de datos de componentes de modelismo (SG90, MG996R, 28BYJ-48, relevador Songle) se obtuvieron de copias alojadas por distribuidores, porque el fabricante no las publica en un sitio propio estable. Para un producto comercial, esa falta de trazabilidad es un riesgo que debe documentarse.</p>
 
                                 
                                 </section>
@@ -751,7 +1191,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"icon":"unity","title":"3.4 Prácticas","level":"1.4.5","depth":2,"next":{"title":"3.5 Evaluaciones","level":"1.4.6","depth":2,"path":"chapters/capitulo3/3.5-evaluaciones.md","ref":"chapters/capitulo3/3.5-evaluaciones.md","articles":[]},"previous":{"title":"3.3 Hidráulicos","level":"1.4.4","depth":2,"path":"chapters/capitulo3/3.3-hidraulicos.md","ref":"chapters/capitulo3/3.3-hidraulicos.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.4-practicas.md","mtime":"2026-12-03T05:45:06.581Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-03T05:46:15.259Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"icon":"unity","title":"3.4 Prácticas","level":"1.4.5","depth":2,"next":{"title":"3.5 Evaluaciones","level":"1.4.6","depth":2,"path":"chapters/capitulo3/3.5-evaluaciones.md","ref":"chapters/capitulo3/3.5-evaluaciones.md","articles":[]},"previous":{"title":"3.3 Hidráulicos","level":"1.4.4","depth":2,"path":"chapters/capitulo3/3.3-hidraulicos.md","ref":"chapters/capitulo3/3.3-hidraulicos.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.4-practicas.md","mtime":"2026-12-03T07:24:16.260Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-03T07:25:22.214Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

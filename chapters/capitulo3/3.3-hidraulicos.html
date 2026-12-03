@@ -711,9 +711,105 @@
                                 
                                 <h1 id="33-hidráulicos">3.3 Hidráulicos</h1>
 <h3 id="331-tipos">3.3.1 Tipos</h3>
+<p>Los actuadores hidráulicos usan un líquido, normalmente aceite, para transmitir fuerza. Los neumáticos usan aire comprimido. Ambos se dividen en:</p>
+<ul>
+<li><strong>Lineales:</strong> cilindros de simple efecto (avanzan con presión y retroceden por resorte) y de doble efecto (presión en ambos sentidos).</li>
+<li><strong>Rotatorios:</strong> motores hidráulicos o neumáticos y actuadores de giro limitado.</li>
+<li><strong>Elementos de mando:</strong> bombas o compresores (generan el caudal), válvulas direccionales (dirigen el fluido), válvulas de alivio (limitan la presión) y reguladoras de caudal (fijan la velocidad).</li>
+</ul>
+<p>Para los sistemas programables, el componente clave es la <strong>electroválvula</strong>: una válvula direccional accionada por un solenoide. Es la frontera entre la señal eléctrica del microcontrolador y la potencia del fluido.</p>
 <h3 id="332-funcionamiento">3.3.2 Funcionamiento</h3>
+<h4 id="principio-de-funcionamiento-pascal-presión-y-caudal-">Principio de funcionamiento: Pascal, presión y caudal <a href="#id-82-principio-de-funcionamiento-pascal-presin-y-cau" id="id-82-principio-de-funcionamiento-pascal-presin-y-cau"></a></h4>
+<p>El <strong>principio de Pascal</strong> establece que la presión aplicada a un fluido confinado se transmite íntegramente a todos sus puntos. Por eso una fuerza pequeña sobre un émbolo pequeño produce una fuerza grande sobre un émbolo grande (<a href="https://openstax.org/books/university-physics-volume-1/pages/14-3-pascals-principle-and-hydraulics" target="_blank">OpenStax, University Physics Vol. 1, 14.3</a>):</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo>=</mo><mi>p</mi><mo>⋅</mo><mi>A</mi><mspace width="2em"></mspace><msub><mi>F</mi><mn>2</mn></msub><mo>=</mo><msub><mi>F</mi><mn>1</mn></msub><mo>⋅</mo><msub><mi>A</mi><mn>2</mn></msub><mi mathvariant="normal">/</mi><msub><mi>A</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">F = p \cdot A \qquad F_2 = F_1 \cdot A_2 / A_1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:2em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
+<p>El material didáctico de Festo sobre hidráulica relaciona la presión con la fuerza de un cilindro mediante F = P × A. Explica también que la bomba no crea presión, sino <strong>caudal</strong>: la presión aparece por la resistencia al flujo. Además, la <strong>velocidad del vástago aumenta con el caudal</strong> y es inversamente proporcional al área del pistón (<a href="https://labvolt.festo.com/downloads/30794_F2.pdf" target="_blank">Festo Didactic / Lab-Volt, Fundamentos de hidráulica, muestra 30794-F2</a>):</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi><mo>=</mo><mi>Q</mi><mi mathvariant="normal">/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">v = Q / A</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">Q</span><span class="mord">/</span><span class="mord mathnormal">A</span></span></span></span></span></p>
+<p><strong>Ejemplo.</strong> Un cilindro con pistón de 40 mm de diámetro tiene un área de <em>A=π⋅(0.020)</em><sup><em>2</em></sup> ≈ 1.257 × 10<sup>−3</sup> m². A 100 bar (10 MPa), la fuerza teórica de avance es F = 10<sup>7</sup>⋅1.257×10<sup>−3</sup> ≈ 12.6 kN, el peso aproximado de 1.28 toneladas. Con un caudal de 6 L/min (10⁻⁴ m³/s), la velocidad es <em>v</em>=10<sup>−4</sup>/1.257×10<sup>−3</sup>≈0.08 m/s. Un actuador eléctrico de tamaño similar difícilmente alcanza esa fuerza, y esa es la razón de ser de la hidráulica en prensas, excavadoras y frenos.</p>
+<figure><img src="../../.gitbook/assets/image (52).png" alt=""></img><figcaption><p><strong>Imagen 3.32.</strong> Cilindro hidráulico industrial de doble efecto con bridas atornilladas. Fotografía: Rstom03, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Mill_style_cylinder,hydraulic_cylinders.JPG" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/image (53).png" alt=""></img><figcaption><p><strong>Imagen 3.33.</strong> Cilindros neumáticos compactos con conexiones de aire en los extremos. Fotografía: Grummelbacke, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Pneumatic_cylinder.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<h4 id="circuito-electrohidráulico-básico-">Circuito electrohidráulico básico <a href="#id-83-circuito-electrohidrulico-bsico" id="id-83-circuito-electrohidrulico-bsico"></a></h4>
+<p>La Imagen 3.34 muestra el circuito mínimo para mover un cilindro desde un microcontrolador. La bomba aspira del depósito y la válvula de alivio limita la presión máxima. La electroválvula 4/2 (cuatro vías, dos posiciones) con retorno por resorte dirige el fluido. Con el solenoide Y1 desenergizado, la válvula permanece en la posición de reposo y el cilindro retrocede. Al energizar Y1 mediante el relevador, la válvula cambia de posición y el cilindro avanza. El material de Festo describe exactamente este comportamiento para una válvula direccional accionada por solenoide (<a href="https://labvolt.festo.com/downloads/30794_F2.pdf" target="_blank">Festo Didactic / Lab-Volt, 30794-F2</a>).</p>
+<figure><img src="../../.gitbook/assets/image (54).png" alt=""></img><figcaption><p><strong>Imagen 3.34.</strong> Circuito electrohidráulico simplificado con bomba, válvula de alivio, electroválvula 4/2 accionada por solenoide y cilindro de doble efecto. Diagrama propio con símbolos inspirados en ISO 1219 (no normativos).</p></figcaption></figure>
+
+<h4 id="electroválvulas-y-bombas-pequeñas-">Electroválvulas y bombas pequeñas <a href="#id-84-electrovlvulas-y-bombas-pequeas" id="id-84-electrovlvulas-y-bombas-pequeas"></a></h4>
+<p>Una <strong>electroválvula</strong> combina un solenoide con el cuerpo de la válvula. En las válvulas <strong>normalmente cerradas (NC)</strong>, el paso está cerrado sin energía, lo cual es más seguro ante un corte eléctrico en aplicaciones de llenado. En el laboratorio se usan electroválvulas de agua de 12 V. Por ejemplo, la válvula de Adafruit 997 es normalmente cerrada y consume 320 mA a 12 V (160 mA a 6 V) (<a href="https://www.adafruit.com/product/997" target="_blank">Adafruit, producto 997</a>). Las <strong>bombas sumergibles</strong> de corriente directa son la versión más sencilla de un generador de caudal. La bomba Adafruit 4547 trabaja a 3 V y unos 100 mA, y su ficha advierte que debe estar sumergida en agua para funcionar (<a href="https://www.adafruit.com/product/4547" target="_blank">Adafruit, producto 4547</a>).</p>
+<figure><img src="../../.gitbook/assets/image (55).png" alt=""></img><figcaption><p><strong>Imagen 3.35.</strong> Electroválvula de solenoide (bloque negro con conector) montada sobre un actuador neumático de giro que abre y cierra una válvula de proceso. Fotografía: ToT89, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Solenoid_valve_2019.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/image (56).png" alt=""></img><figcaption><p><strong>Imagen 3.36.</strong> Electroválvula y bomba de agua pequeñas montadas sobre el depósito de un aparato doméstico, ejemplo de actuador hidráulico de baja potencia. Fotografía: Raimond Spekking, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Didiesse_Frog_-_solenoid_valve_and_water_pump,_mounted_on_water_tank-9189.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
 <h3 id="333-características">3.3.3 Características</h3>
+<p><strong>Tabla 3.10.</strong> Comparación cualitativa de las tres tecnologías de actuación.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Hidráulica</th>
+<th>Neumática</th>
+<th>Eléctrica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fuerza por unidad de volumen</td>
+<td>Muy alta</td>
+<td>Media</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>Presiones típicas</td>
+<td>Decenas a cientos de bar</td>
+<td>Unos 6 a 10 bar</td>
+<td>No aplica</td>
+</tr>
+<tr>
+<td>Precisión de posición</td>
+<td>Alta con servoválvulas</td>
+<td>Baja (el aire es compresible)</td>
+<td>Alta (servos, pasos, encoders)</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>Media</td>
+<td>Alta</td>
+<td>Media a alta</td>
+</tr>
+<tr>
+<td>Limpieza</td>
+<td>Riesgo de fugas de aceite</td>
+<td>Limpia</td>
+<td>Limpia</td>
+</tr>
+<tr>
+<td>Infraestructura</td>
+<td>Bomba, depósito, mangueras</td>
+<td>Compresor, tratamiento de aire</td>
+<td>Fuente y drivers</td>
+</tr>
+<tr>
+<td>Control desde un MCU</td>
+<td>Electroválvulas, servoválvulas</td>
+<td>Electroválvulas</td>
+<td>Directo con drivers</td>
+</tr>
+<tr>
+<td>Aplicaciones</td>
+<td>Prensas, maquinaria móvil, frenos</td>
+<td>Pinzas, automatización de ensamble</td>
+<td>Robótica, CNC, domótica</td>
+</tr>
+</tbody>
+</table>
 <h3 id="334-modo-de-comunicación">3.3.4 Modo de comunicación</h3>
+<p>El microcontrolador nunca manda directamente sobre el fluido. Su señal llega a través de una cadena de interfaces:</p>
+<ol>
+<li><strong>Todo o nada:</strong> GPIO → transistor o relevador → solenoide de la electroválvula. Es el caso de la Práctica 4.</li>
+<li><strong>Proporcional:</strong> PWM o salida analógica → amplificador → válvula proporcional o servoválvula. La apertura de la válvula y el caudal varían con la corriente de la bobina.</li>
+<li><strong>Bomba de velocidad variable:</strong> PWM → puente H o MOSFET → motor DC de la bomba.</li>
+<li><strong>Buses industriales:</strong> en planta, las islas de válvulas se comunican con el PLC por buses de campo. Esto queda fuera del alcance de la Uno, pero conviene mencionarlo al estudiar el papel de los actuadores en la industria.</li>
+</ol>
+<p>La realimentación se obtiene con sensores: presión, nivel por ultrasonido o finales de carrera.</p>
 
                                 
                                 </section>
@@ -755,7 +851,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"icon":"water","title":"3.3 Hidráulicos","level":"1.4.4","depth":2,"next":{"title":"3.4 Prácticas","level":"1.4.5","depth":2,"path":"chapters/capitulo3/3.4-practicas.md","ref":"chapters/capitulo3/3.4-practicas.md","articles":[]},"previous":{"title":"3.2 Mecánicos","level":"1.4.3","depth":2,"path":"chapters/capitulo3/3.2-mecanicos.md","ref":"chapters/capitulo3/3.2-mecanicos.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.3-hidraulicos.md","mtime":"2026-12-03T05:45:06.581Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-03T05:46:15.259Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"icon":"water","title":"3.3 Hidráulicos","level":"1.4.4","depth":2,"next":{"title":"3.4 Prácticas","level":"1.4.5","depth":2,"path":"chapters/capitulo3/3.4-practicas.md","ref":"chapters/capitulo3/3.4-practicas.md","articles":[]},"previous":{"title":"3.2 Mecánicos","level":"1.4.3","depth":2,"path":"chapters/capitulo3/3.2-mecanicos.md","ref":"chapters/capitulo3/3.2-mecanicos.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.3-hidraulicos.md","mtime":"2026-12-03T07:24:16.260Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-03T07:25:22.214Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
