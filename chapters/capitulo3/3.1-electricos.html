@@ -805,6 +805,400 @@
 
 <figure><img src="../../.gitbook/assets/image (28).png" alt=""></img><figcaption><p><strong>Imagen 3.9.</strong> Rotor de un motor DC pequeño: devanados sobre el núcleo laminado y, a la derecha, el conmutador de delgas de cobre. Fotografía: Jjmontero9, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Small_DC_Motor_Rotor.JPG" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
 
+<p>El modelo eléctrico en régimen permanente es una resistencia de armadura <em>R</em> en serie con la fuerza contraelectromotriz <em>E = K</em><sub><em>e</em></sub><em> ⋅ ω</em>. El par es proporcional a la corriente, <em>τ = K</em><sub><em>t</em></sub><em> ⋅ I</em> (<a href="https://ww1.microchip.com/downloads/en/AppNotes/00905B.pdf" target="_blank">Microchip AN905</a>):</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>V</mi><mo>=</mo><mi>I</mi><mo>⋅</mo><mi>R</mi><mo>+</mo><msub><mi>K</mi><mi>e</mi></msub><mo>⋅</mo><mi>ω</mi><mspace width="2em"></mspace><mi>τ</mi><mo>=</mo><msub><mi>K</mi><mi>t</mi></msub><mo>⋅</mo><mi>I</mi></mrow><annotation encoding="application/x-tex">V = I \cdot R + K_e \cdot \omega \qquad \tau = K_t \cdot I</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">e</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">ω</span><span class="mspace" style="margin-right:2em;"></span><span class="mord mathnormal" style="margin-right:0.1132em;">τ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span></span></p>
+<p>Con el eje <strong>bloqueado</strong>, ω = 0 y la corriente sólo está limitada por <em>R: I</em><sub><em>bloqueo</em></sub><em>= V / R</em>. Es la corriente de arranque, mucho mayor que la de operación en vacío. Para el motorreductor TT de Adafruit, la corriente en vacío ronda los 150–160 mA, pero la de bloqueo es de <strong>1.1 A a 3 V, 1.2 A a 4.5 V y 1.5 A a 6 V</strong> (<a href="https://www.adafruit.com/product/3777" target="_blank">Adafruit 3777</a>). El driver y la fuente deben dimensionarse para la corriente de bloqueo, no para la de vacío.</p>
+<h4 id="características-del-motorreductor-tt-">Características del motorreductor TT <a href="#id-42-caractersticas-del-motorreductor-tt" id="id-42-caractersticas-del-motorreductor-tt"></a></h4>
+<p><strong>Tabla 3.4.</strong> Motorreductor TT “DC Gearbox Motor” de Adafruit (<a href="https://www.adafruit.com/product/3777" target="_blank">Adafruit 3777</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>3 V</th>
+<th>4.5 V</th>
+<th>6 V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Velocidad en vacío</td>
+<td>120 rpm</td>
+<td>185 rpm</td>
+<td>250 rpm</td>
+</tr>
+<tr>
+<td>Corriente de bloqueo</td>
+<td>1.1 A</td>
+<td>1.2 A</td>
+<td>1.5 A</td>
+</tr>
+<tr>
+<td>Par de bloqueo</td>
+<td>0.4 kg·cm</td>
+<td>—</td>
+<td>0.8 kg·cm</td>
+</tr>
+<tr>
+<td>Reducción</td>
+<td>1:48</td>
+<td>1:48</td>
+<td>1:48</td>
+</tr>
+</tbody>
+</table>
+<p>Los motorreductores TT de otros vendedores son similares, pero no idénticos. El estudiante debe registrar los datos de su propio motor y, de ser posible, medir la corriente de bloqueo durante un instante breve.</p>
+<h4 id="control-de-velocidad-por-pwm-">Control de velocidad por PWM <a href="#id-43-control-de-velocidad-por-pwm" id="id-43-control-de-velocidad-por-pwm"></a></h4>
+<p>La <strong>modulación por ancho de pulso (PWM)</strong> conmuta el voltaje de la fuente a frecuencia fija y varía la fracción de tiempo en alto, el ciclo de trabajo <em>D</em>. La inductancia del motor filtra la corriente, y el motor responde al <strong>voltaje medio</strong> <em>V</em><sub><em>medio</em></sub><em> = D ⋅ V</em> (Imagen 3.10).</p>
+<figure><img src="../../.gitbook/assets/image (29).png" alt=""></img><figcaption><p><strong>Imagen 3.10.</strong> Señales PWM con ciclo de trabajo de 25 %, 50 % y 75 %, y su voltaje medio. Diagrama propio.</p></figcaption></figure>
+
+<p>En Arduino, <code>analogWrite(pin, valor)</code> acepta valores de 0 a 255. En la Uno, los pines 5 y 6 generan unos <strong>980 Hz</strong> y los pines 3, 9, 10 y 11, unos <strong>490 Hz</strong>. La documentación advierte que los pines 5 y 6 pueden mostrar ciclos de trabajo mayores que lo esperado porque comparten temporizador con <code>millis()</code> y <code>delay()</code> (<a href="https://docs.arduino.cc/language-reference/en/functions/analog-io/analogWrite/" target="_blank">Arduino, analogWrite()</a>). El Interfaz con el microcontrolador: temporizadores y PWM, más adelante, se explica cómo cambiar esas frecuencias por registros.</p>
+<p>La <strong>frecuencia</strong> del PWM es un compromiso. A pocos cientos de hertz el motor zumba de forma audible y la corriente presenta un rizo grande. A frecuencias altas aumentan las pérdidas de conmutación, y cada driver tiene un límite propio: el L298 se especifica con una frecuencia de conmutación típica de 25 kHz y máxima de 40 kHz (<a href="https://www.st.com/resource/en/datasheet/l298.pdf" target="_blank">ST, L298 DS0218</a>), y el TB6612FNG admite hasta 100 kHz (<a href="https://cdn.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf" target="_blank">Toshiba, TB6612FNG</a>).</p>
+<h4 id="puente-h-e-inversión-de-giro-">Puente H e inversión de giro <a href="#id-44-puente-h-e-inversin-de-giro" id="id-44-puente-h-e-inversin-de-giro"></a></h4>
+<p>Para invertir el giro hay que invertir la polaridad aplicada al motor. Un <strong>puente H</strong> lo logra con cuatro interruptores (Imagen 3.11). Cerrar S1 y S4 hace circular la corriente en un sentido; cerrar S2 y S3, en el opuesto. Cerrar los dos interruptores de una misma rama pone la fuente en cortocircuito (<em>shoot-through</em>), y los drivers integrados lo impiden con su lógica interna.</p>
+<figure><img src="../../.gitbook/assets/image (30).png" alt=""></img><figcaption><p><strong>Imagen 3.11.</strong> Puente H: los dos estados de conducción y la combinación prohibida. Diagrama propio.</p></figcaption></figure>
+
+<p>Además de avance y reversa, un puente H tiene dos formas de detener el motor:</p>
+<ul>
+<li><strong>Freno rápido (</strong><em><strong>fast motor stop</strong></em><strong>):</strong> los dos terminales del motor quedan unidos al mismo potencial. La fuerza contraelectromotriz circula en cortocircuito y frena el motor rápidamente.</li>
+<li><strong>Paro libre (</strong><em><strong>free running stop</strong></em><strong>):</strong> todos los interruptores quedan abiertos y el motor se detiene por inercia y fricción.</li>
+</ul>
+<h4 id="drivers-comerciales-l298n-tb6612fng-y-l293d-">Drivers comerciales: L298N, TB6612FNG y L293D <a href="#id-45-drivers-comerciales-l298n-tb6612fng-y-l293d" id="id-45-drivers-comerciales-l298n-tb6612fng-y-l293d"></a></h4>
+<p><strong>L298 / módulo L298N.</strong> El L298 de ST es un doble puente H de transistores bipolares. Su hoja de datos específica VS hasta 46 V, lógica de 5 V (VSS máximo 7 V), 2 A en corriente continua por canal y un pico no repetitivo de 3 A. Su <strong>caída total</strong> (VCEsat del transistor superior más el inferior) va de <strong>1.80 a 3.2 V a 1 A</strong> y llega a 4.9 V a 2 A (<a href="https://www.st.com/resource/en/datasheet/l298.pdf" target="_blank">ST, L298 DS0218 Rev 5</a>). La entrada ENABLE en bajo inhibe el puente. Con ENABLE en alto, las entradas de sentido producen la tabla de verdad de la Tabla 3.5.</p>
+<p><strong>Tabla 3.5.</strong> Control bidireccional de un motor DC con el L298 (puente A: ENA, IN1, IN2) (<a href="https://www.st.com/resource/en/datasheet/l298.pdf" target="_blank">ST, L298, Tabla 5</a>).</p>
+<table>
+<thead>
+<tr>
+<th>ENA</th>
+<th>IN1</th>
+<th>IN2</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H</td>
+<td>H</td>
+<td>L</td>
+<td>Avance</td>
+</tr>
+<tr>
+<td>H</td>
+<td>L</td>
+<td>H</td>
+<td>Reversa</td>
+</tr>
+<tr>
+<td>H</td>
+<td>IN1 = IN2</td>
+<td>IN1 = IN2</td>
+<td>Freno rápido</td>
+</tr>
+<tr>
+<td>L</td>
+<td>X</td>
+<td>X</td>
+<td>Paro libre</td>
+</tr>
+</tbody>
+</table>
+<p>El L298 <strong>no</strong> integra diodos de rueda libre. ST exige un puente externo de cuatro diodos de recuperación rápida (trr ≤ 200 ns) por puente, de preferencia Schottky, cuando se conmutan cargas inductivas (<a href="https://www.st.com/resource/en/datasheet/l298.pdf" target="_blank">ST, L298, apartado 5.3</a>). El <strong>módulo rojo “L298N”</strong> que se vende para Arduino ya incluye ésos diodos. Un análisis del circuito de un módulo genérico identificó ocho diodos marcados M7, equivalentes al 1N4007, y un regulador <strong>78M05</strong> de 5 V a 500 mA (<a href="https://newscrewdriver.com/2021/01/28/circuit-schematic-of-generic-l298n-driver-board/" target="_blank">New Screwdriver, esquemático del módulo L298N genérico</a>; <a href="https://newscrewdriver.com/2021/01/27/components-of-generic-l298n-motor-driver-module/" target="_blank">New Screwdriver, componentes del módulo</a>). Los 1N4007 son más lentos que lo que pide ST, pero bastan para motores pequeños; en diseños propios conviene usar Schottky. El fabricante del módulo también indica que trae diodos de protección y un regulador de +5 V (<a href="https://www.handsontec.com/dataspecs/module/L298N%20Motor%20Driver.pdf" target="_blank">Handson Technology, L298N Dual H-Bridge Motor Driver</a>).</p>
+<p>El módulo tiene tres puentes removibles (<em>jumpers</em>):</p>
+<ul>
+<li><strong>Jumper de 5 V (habilitación del regulador).</strong> Colocado, conecta la alimentación del motor (borne “+12V”) a la entrada del 78M05, y el borne “+5V” se vuelve una <strong>salida</strong> que alimenta la lógica del L298. Retirado, el borne “+5V” se vuelve una <strong>entrada</strong> que requiere 5 V externos (<a href="https://newscrewdriver.com/2021/01/28/circuit-schematic-of-generic-l298n-driver-board/" target="_blank">New Screwdriver</a>). Por la disipación del regulador, la recomendación habitual es retirarlo si el motor se alimenta con más de 12 V.</li>
+<li><strong>Jumpers ENA y ENB.</strong> Unen las entradas de habilitación a 5 V, de modo que el motor gira siempre a velocidad máxima. <strong>Para controlar la velocidad por PWM hay que retirar el jumper ENA</strong> y conectar ese pin al Arduino.</li>
+</ul>
+<p><strong>Consecuencia práctica de la caída de voltaje.</strong> Con un motorreductor TT que consume unos cientos de miliamperes, el L298 resta entre 1.8 y 3 V aproximadamente. Si se alimenta con 4 pilas AA (6 V), al motor le llegan apenas 3–4 V. Por eso en la Práctica 2 se usa una fuente de <strong>7.5 a 9 V</strong> y se limita el ciclo de trabajo máximo por software, para que el voltaje medio no supere los 6 V nominales del motor.</p>
+<figure><img src="../../.gitbook/assets/image (31).png" alt="" width="493"></img><figcaption><p><strong>Imagen 3.12.</strong> Módulo controlador de motores con L298N: disipador, borneras de los motores (laterales), bornera de alimentación +12V / GND / +5V, regulador, jumpers y pines ENA, IN1–IN4, ENB. Fotografía: Luiz Augusto Souza de Mesquita, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank">CC0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:M%C3%B3dulo_Driver_de_Motor_Ponte_H_L298N_(Vista_Superior).png" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<p><strong>TB6612FNG (alternativa con MOSFET).</strong> El TB6612FNG de Toshiba usa transistores MOSFET, por lo que su caída es mucho menor que la del L298. Admite VM de hasta 15 V (operación de 4.5 a 13.5 V), lógica de 2.7 a 5.5 V, 1.2 A promedio y 3.2 A de pico por canal, y PWM de hasta 100 kHz. Su entrada STBY en bajo pone el circuito en espera. En su tabla de verdad, IN1 = H e IN2 = L con PWM = H producen giro horario. IN1 = L e IN2 = H producen giro antihorario. PWM = L o IN1 = IN2 = H producen freno corto, e IN1 = IN2 = L, paro con salidas en alta impedancia (<a href="https://cdn.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf" target="_blank">Toshiba, TB6612FNG</a>). Es la mejor opción si el motor se alimenta con 4 pilas AA.</p>
+<figure><img src="../../.gitbook/assets/image (33).png" alt=""></img><figcaption><p><strong>Imagen 3.13.</strong> Módulo con el TB6612FNG: pines PWMA, AIN1, AIN2, STBY, BIN1, BIN2, PWMB, VM, VCC y salidas A01, A02, B01, B02. Tomado de: <a href="https://es.aliexpress.com/item/1005008819984734.html?src=google&amp;src=google&amp;albch=apprmkt&amp;albagn=182499396&amp;albcp=24332963898&amp;albag=&amp;albad=&amp;aff_short_key=_oFgTQeV&amp;isdl=y&amp;aff_platform=true&amp;traffic_server_nav=true&amp;gad_source=1&amp;gad_campaignid=24344250631&amp;gbraid=0AAAAADC-j-WgSfHR4aJlC_sFffqwJqrVp&amp;gclid=EAIaIQobChMI4vi69YO2mAMVJCZECB1jJjyaEAkYAiABEgLdPvD_BwE" target="_blank">https://es.aliexpress.com/item/1005008819984734.html?src=google&amp;src=google&amp;albch=apprmkt&amp;albagn=182499396&amp;albcp=24332963898&amp;albag=&amp;albad=&amp;aff_short_key=_oFgTQeV&amp;isdl=y&amp;aff_platform=true&amp;traffic_server_nav=true&amp;gad_source=1&amp;gad_campaignid=24344250631&amp;gbraid=0AAAAADC-j-WgSfHR4aJlC_sFffqwJqrVp&amp;gclid=EAIaIQobChMI4vi69YO2mAMVJCZECB1jJjyaEAkYAiABEgLdPvD_BwE</a></p></figcaption></figure>
+
+<p><strong>L293D (mención).</strong> El L293D de Texas Instruments contiene cuatro medios puentes, para 4.5–36 V y <strong>600 mA por canal</strong> (1.2 A de pico). A diferencia del L293, que maneja 1 A, el L293D <strong>integra los diodos de rueda libre</strong> (<a href="https://www.ti.com/lit/ds/symlink/l293.pdf" target="_blank">TI, L293/L293D</a>). Es útil en protoboard para motores muy pequeños, pero su caída de voltaje también es la de transistores bipolares.</p>
+<figure><img src="../../.gitbook/assets/image (34).png" alt=""></img><figcaption><p><strong>Imagen 3.14.</strong> Distribución de pines del L293D en encapsulado DIP-16. Ilustración esquemática elaborada para este documento (no se localizó una fotografía con licencia libre), basada en la <a href="https://www.ti.com/lit/ds/symlink/l293.pdf" target="_blank">hoja de datos de TI</a>.</p></figcaption></figure>
+
+<p><strong>Tabla 3.6.</strong> Comparación de los tres drivers de motor DC.</p>
+<table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Tecnología</th>
+<th>Voltaje del motor</th>
+<th>Corriente por canal</th>
+<th>Diodos de rueda libre</th>
+<th>PWM máximo</th>
+<th>Uso recomendado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L298 (módulo L298N)</td>
+<td>Bipolar</td>
+<td>Hasta 46 V (módulo: ~35 V)</td>
+<td>2 A continuos</td>
+<td>Externos (el módulo los incluye)</td>
+<td>25 kHz típ., 40 kHz máx.</td>
+<td>Motores de 6–24 V; laboratorio</td>
+</tr>
+<tr>
+<td>TB6612FNG</td>
+<td>MOSFET</td>
+<td>4.5–13.5 V (15 V máx.)</td>
+<td>1.2 A prom., 3.2 A pico</td>
+<td>Integrados</td>
+<td>100 kHz</td>
+<td>Baterías de bajo voltaje, robots pequeños</td>
+</tr>
+<tr>
+<td>L293D</td>
+<td>Bipolar</td>
+<td>4.5–36 V</td>
+<td>0.6 A (1.2 A pico)</td>
+<td>Integrados</td>
+<td>No se especifica como límite</td>
+<td>Motores muy pequeños en protoboard</td>
+</tr>
+</tbody>
+</table>
+<p>Fuentes de la tabla: <a href="https://www.st.com/resource/en/datasheet/l298.pdf" target="_blank">ST, L298</a>; <a href="https://cdn.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf" target="_blank">Toshiba, TB6612FNG</a>; <a href="https://www.ti.com/lit/ds/symlink/l293.pdf" target="_blank">TI, L293/L293D</a>.</p>
+<h4 id="servomotores-">Servomotores <a href="#id-5-servomotores" id="id-5-servomotores"></a></h4>
+<h5 id="constitución-">Constitución <a href="#id-51-constitucin" id="id-51-constitucin"></a></h5>
+<p>Un <strong>servomotor de modelismo</strong> integra en una sola carcasa un motor DC, un tren de engranes reductor, un potenciómetro acoplado al eje de salida y una tarjeta de control (Imagen 3.15 y 3.16). La tarjeta compara la posición pedida con la posición que mide el potenciómetro y mueve el motor hasta anular la diferencia (Imagen 3.17). Es, por tanto, un sistema de <strong>posición en lazo cerrado</strong> listo para usar, y el microcontrolador sólo envía la consigna.</p>
+<figure><img src="../../.gitbook/assets/image (35).png" alt="" width="375"></img><figcaption><p><strong>Imagen 3.15.</strong> Microservo Tower Pro SG90 con su cable de tres hilos (café: GND; rojo: alimentación; naranja: señal). Fotografía: Suyash Dwivedi, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Tower_Pro_SG90_micro_servo_motor.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/image (36).png" alt="" width="563"></img><figcaption><p><strong>Imagen 3.16.</strong> Interior de un servomotor: motor DC (abajo), tren de engranes reductor y eje de salida acoplado al potenciómetro. Fotografía: Jstapko, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank">CC BY-SA 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Inside_a_servo_motor.JPG" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/image (37).png" alt=""></img><figcaption><p><strong>Imagen 3.17.</strong> Lazo de control interno de un servomotor de modelismo. Diagrama propio.</p></figcaption></figure>
+
+<h5 id="señal-de-mando-">Señal de mando <a href="#id-52-seal-de-mando" id="id-52-seal-de-mando"></a></h5>
+<p>La posición se ordena con un <strong>pulso positivo repetido cada 20 ms (50 Hz)</strong>. El ancho del pulso codifica el ángulo: 1.5 ms corresponde a la posición central y los extremos se alcanzan con anchos cercanos a 1 y 2 ms (Figura 5.4). La hoja de datos del SG90 indica un ciclo de pulso de unos 20 ms, un ancho de <strong>500 a 2400 µs</strong> y la posición central en 1.5 ms (<a href="https://www.friendlywire.com/projects/ne555-servo-safe/SG90-datasheet.pdf" target="_blank">SG90 datasheet</a>). El intervalo real de cada ejemplar varía, así que la Práctica 1 incluye un procedimiento de calibración.</p>
+<figure><img src="../../.gitbook/assets/image (38).png" alt=""></img><figcaption><p><strong>Imagen 3.18.</strong> Señal de mando de un servomotor: el periodo se mantiene en 20 ms y sólo cambia el ancho del pulso. Diagrama propio.</p></figcaption></figure>
+
+<p>La biblioteca <code>Servo</code> de Arduino genera esta señal con el Timer1 en las placas con ATmega328P. Puede controlar hasta 12 servos en la mayoría de las placas, pero <strong>deshabilita el PWM de los pines 9 y 10</strong> en las placas distintas de la Mega. Su documentación recomienda una fuente separada si se usan más de uno o dos servos, con tierra común con el Arduino (<a href="https://docs.arduino.cc/libraries/servo/" target="_blank">Arduino, biblioteca Servo</a>). En el código fuente, los valores por omisión son: pulso mínimo de 544 µs, máximo de 2400 µs, inicial de 1500 µs y periodo de refresco de 20 000 µs (<a href="https://github.com/arduino-libraries/Servo" target="_blank">arduino-libraries/Servo, Servo.h</a>).</p>
+<h5 id="características-sg90-frente-a-mg996r-">Características: SG90 frente a MG996R <a href="#id-53-caractersticas-sg90-frente-a-mg996r" id="id-53-caractersticas-sg90-frente-a-mg996r"></a></h5>
+<p><strong>Tabla 3.7.</strong> Características de dos servomotores comerciales.</p>
+<table>
+<thead>
+<tr>
+<th>Parámetro</th>
+<th>SG90 (micro)</th>
+<th>MG996R (estándar)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Masa</td>
+<td>9 g</td>
+<td>55 g</td>
+</tr>
+<tr>
+<td>Dimensiones</td>
+<td>—</td>
+<td>40.7 × 19.7 × 42.9 mm</td>
+</tr>
+<tr>
+<td>Voltaje de operación</td>
+<td>4.8 V (~5 V)</td>
+<td>4.8–7.2 V</td>
+</tr>
+<tr>
+<td>Par de bloqueo</td>
+<td>1.8 kgf·cm</td>
+<td>9.4 kgf·cm (4.8 V); 11 kgf·cm (6 V)</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>0.1 s/60°</td>
+<td>0.17 s/60° (4.8 V); 0.14 s/60° (6 V)</td>
+</tr>
+<tr>
+<td>Corriente</td>
+<td>—</td>
+<td>500–900 mA en operación; 2.5 A bloqueado (6 V)</td>
+</tr>
+<tr>
+<td>Banda muerta</td>
+<td>10 µs</td>
+<td>5 µs</td>
+</tr>
+<tr>
+<td>Recorrido</td>
+<td>~180°</td>
+<td>~120° según la hoja de datos</td>
+</tr>
+<tr>
+<td>Engranes</td>
+<td>Plástico</td>
+<td>Metálicos</td>
+</tr>
+</tbody>
+</table>
+<p>Fuentes: <a href="https://www.friendlywire.com/projects/ne555-servo-safe/SG90-datasheet.pdf" target="_blank">SG90 datasheet</a>; <a href="https://www.electronicoscaldas.com/datasheet/MG996R_Tower-Pro.pdf" target="_blank">Tower Pro MG996R</a>. La hoja del SG90 no especifica la corriente. En la Práctica 1 el estudiante la medirá en reposo, en movimiento y con el eje bloqueado.</p>
+<figure><img src="../../.gitbook/assets/image (39).png" alt=""></img><figcaption><p><strong>Imagen 3.19.</strong> Dos servomotores de tamaño estándar con sus brazos de salida, del mismo formato que el MG996R. Fotografía: Kborer, dominio público, vía <a href="https://commons.wikimedia.org/wiki/File:Two_hobby_servo_motors.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/image (40).png" alt=""></img><figcaption><p><strong>Imagen 3.20.</strong> Servomotor MG996R: dimensiones principales, cables y datos clave. Ilustración esquemática elaborada para este documento (no se localizó una fotografía con licencia libre), basada en la <a href="https://www.electronicoscaldas.com/datasheet/MG996R_Tower-Pro.pdf" target="_blank">hoja de datos de Tower Pro</a>.</p></figcaption></figure>
+
+<h5 id="alimentación-del-servomotor-">Alimentación del servomotor <a href="#id-54-alimentacin-del-servomotor" id="id-54-alimentacin-del-servomotor"></a></h5>
+<p>Un servo consume picos de corriente cada vez que arranca su motor interno. Un MG996R bloqueado llega a 2.5 A, y esa corriente no puede salir del regulador de la Uno ni del puerto USB de la computadora. Las reglas para este curso son:</p>
+<ol>
+<li>Un solo SG90 sin carga puede alimentarse del pin 5 V de la Uno sólo para pruebas breves. Si el Arduino se reinicia o el servo tiembla, la alimentación es insuficiente.</li>
+<li>El MG996R, o más de un servo, se alimenta con una <strong>fuente externa de 5–6 V</strong> capaz de entregar al menos la corriente de bloqueo de todos los servos.</li>
+<li><strong>GND de la fuente y GND del Arduino se unen.</strong> Sin tierra común, el pulso de señal no tiene referencia.</li>
+<li>Se coloca un capacitor electrolítico de 470–1000 µF entre +V y GND, cerca del servo, para absorber los picos.</li>
+</ol>
+<h5 id="servos-de-rotación-continua-">Servos de rotación continua <a href="#id-55-servos-de-rotacin-continua" id="id-55-servos-de-rotacin-continua"></a></h5>
+<p>Existen servos modificados de fábrica en los que el potenciómetro se sustituye por un divisor fijo. Con ellos, el ancho del pulso ya no ordena una posición, sino <strong>velocidad y sentido</strong>: 1.5 ms detiene el motor y los extremos lo hacen girar a velocidad máxima en uno u otro sentido. Son una alternativa sencilla al puente H en robots pequeños, aunque sin control de posición.</p>
+<h3 id="6-motores-a-paso-">6. Motores a paso <a href="#id-6-motores-a-paso" id="id-6-motores-a-paso"></a></h3>
+<h3 id="61-principio-de-funcionamiento-">6.1 Principio de funcionamiento <a href="#id-61-principio-de-funcionamiento" id="id-61-principio-de-funcionamiento"></a></h3>
+<p>Un <strong>motor a paso</strong> gira un ángulo fijo, el <strong>paso</strong>, cada vez que se cambia el patrón de corriente en sus bobinas. Si no se pierden pasos, la posición se conoce <strong>contando pulsos</strong>, sin sensor: es posicionamiento en <strong>lazo abierto</strong>. La nota de aplicación AN907 de Microchip describe los tipos (imán permanente, reluctancia variable e híbrido), los devanados unipolares y bipolares, y las secuencias de excitación por <strong>una fase (</strong><em><strong>wave</strong></em><strong>)</strong>, <strong>paso completo</strong> y <strong>medio paso</strong> (<a href="https://ww1.microchip.com/downloads/en/AppNotes/00907a.pdf" target="_blank">Microchip AN907, Stepping Motors Fundamentals</a>).</p>
+<ul>
+<li><strong>Excitación de una fase (</strong><em><strong>wave drive</strong></em><strong>):</strong> una bobina a la vez; menor par.</li>
+<li><strong>Paso completo con dos fases:</strong> dos bobinas a la vez; mayor par, mismo ángulo de paso.</li>
+<li><strong>Medio paso:</strong> alterna una y dos fases; duplica la resolución con un par algo irregular.</li>
+<li><strong>Micropasos:</strong> el driver regula la corriente de cada bobina en escalones senoidales; mayor suavidad y resolución.</li>
+</ul>
+<h4 id="motor-unipolar-28byj-48-con-uln2003-">Motor unipolar 28BYJ-48 con ULN2003 <a href="#id-62-motor-unipolar-28byj-48-con-uln2003" id="id-62-motor-unipolar-28byj-48-con-uln2003"></a></h4>
+<p>El 28BYJ-48 es un pequeño motor unipolar de 5 VDC y 4 fases con reductor. Su hoja de datos indica una relación de reducción de 1/64, un ángulo de paso de 5.625°/64, una frecuencia de 100 Hz, una resistencia por fase de 50 Ω ±7 %, una frecuencia de arranque en vacío mayor de 600 Hz y un par de arranque de 300 gf·cm (<a href="https://cdn.sparkfun.com/assets/8/e/0/8/e/step-motor-5v-28byj48-datasheet.pdf" target="_blank">Kiatronics, 28BYJ-48</a>). El ángulo de 5.625° corresponde al medio paso del motor interno: 64 medios pasos, o 32 pasos completos, por vuelta del rotor.</p>
+<p>La reducción “1/64” es <strong>nominal</strong>. Una hoja de datos de terceros indica que la relación real del tren de engranes es de <strong>1:63.684</strong>, con lo que el número de medios pasos por vuelta del eje de salida es de unos 4076, no exactamente 4096 (<a href="https://www.gentiam.com/wp-content/uploads/2022/09/GentiamElectronics-28BYJ-48-Stepper-Motor-Datasheet-Rev20220925-final.pdf" target="_blank">Gentiam Electronics, 28BYJ-48</a>). Además, existen variantes con otra reducción: Adafruit vende una versión de 1/16, con unos 516 pasos por vuelta y unos 42 Ω por devanado (<a href="https://www.adafruit.com/product/858" target="_blank">Adafruit, producto 858</a>). <strong>Antes de programar, el estudiante debe verificar experimentalmente cuántos pasos da una vuelta su motor</strong> (Práctica 3).</p>
+<figure><img src="../../.gitbook/assets/image (41).png" alt=""></img><figcaption><p><strong>Imagen 3.21.</strong> Motor a paso unipolar 28BYJ-48 conectado a su módulo controlador con ULN2003. Fotografía: Kushagra Keshari, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:28BYJ-48_unipolar_stepper_motor_with_ULN2003_driver.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/image (42).png" alt=""></img><figcaption><p><strong>Imagen 3.22.</strong> Motor unipolar del mismo tipo con la tapa retirada, que deja ver el tren de engranes reductor. Fotografía: Kushagra Keshari, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Unipolar_stepper_motor_with_reduction_gear_mechanism.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<p>En un motor <strong>unipolar</strong>, cada bobina tiene una derivación central conectada a +V (el hilo rojo del 28BYJ-48). El controlador sólo tiene que conectar a GND el extremo de bobina que corresponde a cada fase, sin invertir corrientes. El <strong>ULN2003A</strong> cumple esa función: contiene siete pares Darlington de 500 mA y 50 V por salida, con diodos de supresión integrados (<a href="https://www.ti.com/lit/ds/symlink/uln2003a.pdf" target="_blank">TI, ULN2003A</a>). Una entrada en alto (desde el Arduino) hace que la salida correspondiente conduzca a GND y energice la fase.</p>
+<figure><img src="../../.gitbook/assets/image (43).png" alt=""></img><figcaption><p><strong>Imagen 3.23.</strong> Bobinas del 28BYJ-48 y secuencias de paso completo (dos fases) y de medio paso. A = IN1, B = IN2, C = IN3 y D = IN4 del módulo ULN2003. Diagrama propio.</p></figcaption></figure>
+
+<p>La biblioteca <code>Stepper</code> de Arduino, para motores de cuatro hilos de control, aplica la secuencia de paso completo 1010, 0110, 0101, 1001 sobre los pines en el orden en que se declaran (<a href="https://github.com/arduino-libraries/Stepper" target="_blank">arduino-libraries/Stepper, Stepper.cpp</a>; <a href="https://docs.arduino.cc/libraries/stepper/" target="_blank">Arduino, biblioteca Stepper</a>). Con el ULN2003, ese patrón sólo produce la secuencia correcta de dos fases (AB, BC, CD, DA) si los pines se declaran en el orden <strong>IN1, IN3, IN2, IN4</strong>. Por eso la Práctica 3 usa <code>Stepper(2048, 8, 10, 9, 11)</code>.</p>
+<figure><img src="../../.gitbook/assets/image (44).png" alt=""></img><figcaption><p><strong>Imagen 3.24.</strong> Módulo controlador con ULN2003: entradas IN1–IN4, LED indicadores de fase y conector de cinco hilos para el motor. Fotografía: Kushagra Keshari, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:ULN2003_unioplar_stepper_motor_driver_module.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<h4 id="motor-bipolar-nema-17-con-a4988-">Motor bipolar NEMA 17 con A4988 <a href="#id-63-motor-bipolar-nema-17-con-a4988" id="id-63-motor-bipolar-nema-17-con-a4988"></a></h4>
+<p>Un motor <strong>bipolar</strong> tiene dos bobinas sin derivación central, y la corriente de cada una debe <strong>invertirse</strong>. Por eso necesita dos puentes H (Imagen 3.25). “NEMA 17” describe sólo el tamaño de la brida, de 1.7 pulgadas; las características eléctricas dependen del modelo. El 17HS4401S tiene 2 fases, 1.8° por paso (200 pasos por vuelta), 1.7 A por fase, 1.5 Ω ±10 % y 2.8 mH por fase, un par de retención de 43 N·cm y cuatro hilos. Su voltaje nominal es de 2.6 V (<a href="https://www.handsontec.com/dataspecs/17HS4401S.pdf" target="_blank">Handson Technology, 17HS4401S</a>).</p>
+<figure><img src="../../.gitbook/assets/image (45).png" alt=""></img><figcaption><p><strong>Imagen 3.25.</strong> Motor a paso bipolar de tamaño NEMA 17 con sus cuatro hilos. Fotografía: oomlout, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank">CC BY-SA 2.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Nema_17_Stepper_Motor.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<figure><img src="../../.gitbook/assets/image (46).png" alt=""></img><figcaption><p><strong>Imagen 3.26.</strong> Motor bipolar y secuencia de paso completo con dos fases: el sentido de la corriente de cada bobina se invierte en cada paso. Diagrama propio.</p></figcaption></figure>
+
+<p>¿Por qué un motor de 2.6 V se alimenta con 12 V o más? Porque el driver es un <strong>regulador de corriente por troceado (</strong><em><strong>chopper</strong></em><strong>)</strong>. Aplica el voltaje alto para que la corriente suba rápido, venciendo la constante de tiempo L/R, y lo corta cuando alcanza el límite programado. Así se obtiene más par a alta velocidad sin exceder la corriente nominal.</p>
+<p><strong>A4988 (driver principal de la Práctica 3).</strong> El A4988 de Allegro admite hasta 35 V y ±2 A, con lógica de 3 a 5.5 V. Se controla con dos señales: un pulso en <strong>STEP</strong> avanza un (micro)paso, y el nivel de <strong>DIR</strong> fija el sentido. Los pulsos STEP deben durar al menos <strong>1 µs en alto y 1 µs en bajo</strong>, y DIR debe estabilizarse 200 ns antes del flanco. La corriente máxima es <em>I</em><sub><em>TripMAX</em></sub><em> = V</em><sub><em>REF</em></sub><em> / (8⋅R</em><sub><em>S</em></sub><em>)</em>, y las entradas MS1, MS2 y MS3 seleccionan la resolución (Tabla 3.8) (<a href="https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf" target="_blank">Allegro, A4988</a>).</p>
+<p><strong>Tabla 3.8.</strong> Selección de micropasos del A4988 (<a href="https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf" target="_blank">Allegro, A4988</a>).</p>
+<table>
+<thead>
+<tr>
+<th>MS1</th>
+<th>MS2</th>
+<th>MS3</th>
+<th>Resolución</th>
+<th>Pasos por vuelta (motor de 1.8°)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L</td>
+<td>L</td>
+<td>L</td>
+<td>Paso completo</td>
+<td>200</td>
+</tr>
+<tr>
+<td>H</td>
+<td>L</td>
+<td>L</td>
+<td>Medio paso</td>
+<td>400</td>
+</tr>
+<tr>
+<td>L</td>
+<td>H</td>
+<td>L</td>
+<td>1/4 de paso</td>
+<td>800</td>
+</tr>
+<tr>
+<td>H</td>
+<td>H</td>
+<td>L</td>
+<td>1/8 de paso</td>
+<td>1600</td>
+</tr>
+<tr>
+<td>H</td>
+<td>H</td>
+<td>H</td>
+<td>1/16 de paso</td>
+<td>3200</td>
+</tr>
+</tbody>
+</table>
+<p>La tarjeta portadora de Pololu para el A4988 usa resistencias de detección de <strong>0.068 Ω</strong> desde 2017 (0.050 Ω en versiones anteriores). Funciona con 8 a 35 V en el motor y entrega aproximadamente <strong>1 A por fase sin disipador</strong> (hasta 2 A con enfriamiento adicional). Pololu exige un capacitor de <strong>al menos 47 µF</strong> entre VMOT y GND, y advierte que <strong>conectar o desconectar el motor con el driver energizado puede destruirlo</strong> (<a href="https://www.pololu.com/product/1182" target="_blank">Pololu, A4988 carrier</a>). Con RS = 0.068 Ω:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>R</mi><mi>E</mi><mi>F</mi></mrow></msub><mo>=</mo><mn>8</mn><mo>⋅</mo><msub><mi>R</mi><mi>S</mi></msub><mo>⋅</mo><msub><mi>I</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><mn>0.544</mn><mo>⋅</mo><msub><mi>I</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub></mrow><annotation encoding="application/x-tex">V_{REF} = 8 ⋅ R_S  ⋅ I_{max} = 0.544 ⋅ I_{max}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">F</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.544</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></p>
+<p>Para limitar la corriente a 1.0 A, <em>V</em><sub><em>REF</em></sub> ≈ 0.54 V. Si la tarjeta es anterior y tiene resistencias de 0.050 Ω, <em>V</em><sub><em>REF</em></sub><em> = 0.40 ⋅ I</em><sub><em>max</em></sub> y para 1.0 A se ajusta a 0.40 V. <strong>El valor de RS debe leerse en la tarjeta (R068 o R050) antes de ajustar el potenciómetro.</strong></p>
+<figure><img src="../../.gitbook/assets/image (47).png" alt=""></img><figcaption><p><strong>Imagen 3.27.</strong> Tarjeta portadora del driver A4988 con disipador adhesivo y potenciómetro de ajuste de VREF. Fotografía: Kushagra Keshari, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:A4988_stepper_motor_driver.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<p><strong>DRV8825 (alternativa).</strong> El DRV8825 de Texas Instruments trabaja de 8.2 a 45 V, con 2.5 A y micropasos de hasta 1/32. Sus pulsos STEP deben durar al menos 1.9 µs en alto y en bajo, y la corriente es <em>I</em><sub><em>CHOP</em></sub><em> = V</em><sub><em>REF</em></sub><em> / (5 ⋅ R</em><sub><em>ISENSE</em></sub><em>)</em> (<a href="https://www.ti.com/lit/ds/symlink/drv8825.pdf" target="_blank">TI, DRV8825</a>). En la portadora de Pololu, con 0.100 Ω, la relación queda <em>I = 2 ⋅ V</em><sub><em>REF</em></sub><em>​</em>. Entrega unos 1.5 A por fase sin disipador y requiere el mismo capacitor de 47 µF y las entradas RESET y SLEEP en alto (<a href="https://www.pololu.com/product/2133" target="_blank">Pololu, DRV8825 carrier</a>). Es compatible en pines con la portadora del A4988, pero <strong>la fórmula de VREF es distinta</strong>.</p>
+<figure><img src="../../.gitbook/assets/image (48).png" alt=""></img><figcaption><p><strong>Imagen 3.28.</strong> Drivers DRV8825 (portadoras moradas) montados en una tarjeta de expansión para control numérico. Fotografía: Ogoorcs, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank">CC BY-SA 4.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:DRV8825_stepper_motor_controller_carrier.jpg" target="_blank">Wikimedia Commons</a>.</p></figcaption></figure>
+
+<h4 id="características-y-limitaciones-de-los-motores-a-paso-">Características y limitaciones de los motores a paso <a href="#id-64-caractersticas-y-limitaciones-de-los-motores-a" id="id-64-caractersticas-y-limitaciones-de-los-motores-a"></a></h4>
+<ul>
+<li><strong>Par de retención:</strong> con las bobinas energizadas y el motor detenido, mantiene la posición. Por eso un motor a paso se calienta aunque no gire, y conviene desenergizar las bobinas (EN = alto en el A4988) si la carga no requiere retención.</li>
+<li><strong>Par contra velocidad:</strong> el par disminuye al aumentar la frecuencia de pasos, porque la corriente no alcanza a establecerse en cada paso (constante L/R).</li>
+<li><strong>Frecuencia de arranque (</strong><em><strong>pull-in</strong></em><strong>):</strong> la máxima frecuencia a la que el motor arranca sin rampa. Para alcanzar velocidades mayores hay que <strong>acelerar gradualmente</strong>.</li>
+<li><strong>Pérdida de pasos:</strong> si la carga supera el par disponible, el rotor se retrasa y la posición contada deja de ser válida. El lazo abierto no lo detecta; hace falta un interruptor de referencia (<em>home</em>) o un encoder.</li>
+<li><strong>Resonancia:</strong> a ciertas frecuencias el motor vibra y puede perder pasos. Los micropasos la reducen.</li>
+</ul>
+<h4 id="comparación-de-actuadores-rotatorios-">Comparación de actuadores rotatorios <a href="#id-65-comparacin-de-actuadores-rotatorios" id="id-65-comparacin-de-actuadores-rotatorios"></a></h4>
+<p><strong>Tabla 3.9.</strong> Comparación de los tres actuadores rotatorios del tema.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Motor DC con puente H</th>
+<th>Servomotor</th>
+<th>Motor a paso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control de posición</td>
+<td>No (requiere encoder)</td>
+<td>Sí, lazo cerrado interno</td>
+<td>Sí, lazo abierto (conteo de pasos)</td>
+</tr>
+<tr>
+<td>Recorrido</td>
+<td>Continuo</td>
+<td>Limitado (~120–180°)</td>
+<td>Continuo</td>
+</tr>
+<tr>
+<td>Velocidad</td>
+<td>Alta</td>
+<td>Media</td>
+<td>Baja a media</td>
+</tr>
+<tr>
+<td>Señal de mando</td>
+<td>PWM + sentido</td>
+<td>Pulso de 1–2 ms a 50 Hz</td>
+<td>Secuencia de fases o STEP/DIR</td>
+</tr>
+<tr>
+<td>Driver</td>
+<td>Puente H</td>
+<td>Integrado</td>
+<td>ULN2003 (unipolar), A4988 (bipolar)</td>
+</tr>
+<tr>
+<td>Consumo en reposo</td>
+<td>Nulo</td>
+<td>Bajo (mantiene posición)</td>
+<td>Alto (par de retención)</td>
+</tr>
+<tr>
+<td>Aplicaciones</td>
+<td>Ruedas, bombas, ventiladores</td>
+<td>Brazos, timones, compuertas</td>
+<td>Impresoras 3D, CNC, posicionadores</td>
+</tr>
+</tbody>
+</table>
+
                                 
                                 </section>
                             
@@ -845,7 +1239,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"icon":"square-bolt","title":"3.1 Eléctricos","level":"1.4.2","depth":2,"next":{"title":"3.2 Mecánicos","level":"1.4.3","depth":2,"path":"chapters/capitulo3/3.2-mecanicos.md","ref":"chapters/capitulo3/3.2-mecanicos.md","articles":[]},"previous":{"title":"3.0 Introducción","level":"1.4.1","depth":2,"path":"chapters/capitulo3/3.0-introduccion.md","ref":"chapters/capitulo3/3.0-introduccion.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.1-electricos.md","mtime":"2026-12-02T22:52:16.204Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-02T22:53:30.824Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"icon":"square-bolt","title":"3.1 Eléctricos","level":"1.4.2","depth":2,"next":{"title":"3.2 Mecánicos","level":"1.4.3","depth":2,"path":"chapters/capitulo3/3.2-mecanicos.md","ref":"chapters/capitulo3/3.2-mecanicos.md","articles":[]},"previous":{"title":"3.0 Introducción","level":"1.4.1","depth":2,"path":"chapters/capitulo3/3.0-introduccion.md","ref":"chapters/capitulo3/3.0-introduccion.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.1-electricos.md","mtime":"2026-12-03T05:45:06.581Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-03T05:46:15.259Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
