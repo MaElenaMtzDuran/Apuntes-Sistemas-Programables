@@ -1150,6 +1150,1531 @@
 </tbody>
 </table>
 <p>Varias hojas de datos de componentes de modelismo (SG90, MG996R, 28BYJ-48, relevador Songle) se obtuvieron de copias alojadas por distribuidores, porque el fabricante no las publica en un sitio propio estable. Para un producto comercial, esa falta de trazabilidad es un riesgo que debe documentarse.</p>
+<h3 id="345-prácticas-de-laboratorio-con-arduino-uno-"><mark style="color:$success;">3.4.5. Prácticas de laboratorio con Arduino Uno</mark> <a href="#id-12-criterios-de-seleccin-y-panorama-de-fabricantes" id="id-12-criterios-de-seleccin-y-panorama-de-fabricantes"></a></h3>
+<p>Las cuatro prácticas a desarrollar son:</p>
+<ol>
+<li><strong>Práctica 1:</strong> un actuador que ya trae su electrónica (servomotor) y el Timer1 como generador de pulsos.</li>
+<li><strong>Práctica 2:</strong> una etapa de potencia bidireccional (L298N) con el PWM del Timer2.</li>
+<li><strong>Práctica 3:</strong> secuencias de bobinas, interrupciones periódicas y un driver con regulación de corriente (A4988).</li>
+<li><strong>Práctica 4:</strong> un control en lazo cerrado que combina un sensor del Tema 2 con un actuador hidráulico de conmutación.</li>
+</ol>
+<p>Cada práctica se evalúa con el Instrumento 3 y se pondera según la tabla de ponderaciones presentada en la sección de evaluaciones.</p>
+<p><strong>Reglas comunes de seguridad y trabajo:</strong></p>
+<ul>
+<li><strong>Sólo voltajes bajos de corriente directa (≤ 12 V).</strong> Ninguna práctica conmuta la red eléctrica de 127 V CA, aunque el relevador lo permita en su hoja de datos. Esas aplicaciones requieren instalación, envolvente y supervisión que deben ser supervisadas.</li>
+<li>Desconectar el cable USB <strong>y la fuente de los motores</strong> antes de modificar el circuito.</li>
+<li><strong>Nunca conectar ni desconectar un motor a paso mientras su driver está energizado.</strong> Pololu advierte que hacerlo puede destruir el driver (<a href="https://www.pololu.com/product/1182" target="_blank">Pololu, A4988</a>).</li>
+<li>Ningún motor, servo, relevador ni bomba se alimenta desde un pin ni desde el 5 V de la Arduino (salvo el SG90 en vacío de la Práctica 1, con capacitor y supervisión). Todas las fuentes externas comparten <strong>GND común</strong> con la tarjeta.</li>
+<li>Verificar con el multímetro el voltaje de cada fuente antes de conectarla. Colocar el capacitor de reserva con la polaridad correcta.</li>
+<li>Limitar la duración de las pruebas con el eje bloqueado a uno o dos segundos y vigilar la temperatura de los drivers. El L298 y el A4988 pueden calentarse lo suficiente para causar quemaduras.</li>
+<li>En la Práctica 4, la electrónica se coloca fuera de la charola que contiene el agua, y los cables se fijan para que no caigan en ella.</li>
+<li>No mezclar en un mismo sketch la versión por registros de un temporizador con la biblioteca que lo usa (Tabla 10.4). Guardar cada versión con un nombre distinto (<code>p1_alto_nivel.ino</code>, <code>p1_registros.ino</code>, etc.).</li>
+</ul>
+<hr></hr>
+<h3 id="práctica-1-servomotor-sg90-con-timer1-en-modo-14-"><mark style="color:$success;">Práctica 1: servomotor SG90 con Timer1 en modo 14</mark> <a href="#id-16-prctica-1-servomotor-sg90-con-timer1-en-modo-14" id="id-16-prctica-1-servomotor-sg90-con-timer1-en-modo-14"></a></h3>
+<h4 id="objetivo-">Objetivo <a href="#objetivo" id="objetivo"></a></h4>
+<p>Controlar la posición de un servomotor SG90 con un potenciómetro y con comandos del Monitor Serie. Calibrar experimentalmente la relación entre ancho de pulso y ángulo. Repetir el control configurando directamente el Timer1 en modo 14 (<code>TCCR1A</code>, <code>TCCR1B</code>, <code>ICR1</code>, <code>OCR1A</code>) y el ADC del Tema 2.</p>
+<h4 id="material-y-equipo-">Material y equipo <a href="#material-y-equipo" id="material-y-equipo"></a></h4>
+<table><thead><tr><th width="100">Cantidad</th><th>Componente</th><th>Observación</th></tr></thead><tbody><tr><td>1</td><td>Arduino Uno Rev3 y cable USB</td><td>Plataforma del curso</td></tr><tr><td>1</td><td>Servomotor Tower Pro SG90 con brazos</td><td>4.8–6 V; recorrido aproximado de 180°</td></tr><tr><td>1</td><td>Potenciómetro de 10 kΩ lineal</td><td>Consigna de posición</td></tr><tr><td>1</td><td>Capacitor electrolítico de 470 a 1000 µF, 10 V o más</td><td>Reserva de energía para el servo</td></tr><tr><td>1</td><td>Transportador impreso (0–180°) y cinta adhesiva</td><td>Medición del ángulo</td></tr><tr><td>1</td><td>Multímetro digital con escala de corriente</td><td>Corriente del servo</td></tr><tr><td>1</td><td>Osciloscopio o analizador lógico (opcional)</td><td>Ancho y periodo del pulso</td></tr><tr><td>1</td><td>Opcional: MG996R y fuente de 5–6 V y 3 A</td><td>Extensión con servo de mayor par</td></tr></tbody></table>
+
+<h4 id="marco-teórico-breve-">Marco teórico breve <a href="#marco-terico-breve" id="marco-terico-breve"></a></h4>
+<p>Un servo de modelismo interpreta el <strong>ancho de un pulso</strong> repetido cada 20 ms como consigna de posición. La hoja de datos del SG90 indica un periodo de 20 ms, un rango de 1 a 2 ms y una banda muerta de 10 µs (<a href="https://www.friendlywire.com/projects/ne555-servo-safe/SG90-datasheet.pdf" target="_blank">Tower Pro, SG90</a>). En la práctica, el rango útil varía entre piezas y suele extenderse más allá de 1–2 ms, por lo que hay que calibrar cada servo con cuidado de no forzar sus topes mecánicos. La biblioteca <code>Servo</code> usa el Timer1 y deshabilita <code>analogWrite()</code> en D9 y D10 (<a href="https://docs.arduino.cc/libraries/servo/" target="_blank">Arduino, Servo</a>). La versión por registros genera la misma señal con el Timer1 en el modo 14, con resolución de 0.5 µs.</p>
+<h4 id="esquema-descrito-pin-por-pin-">Esquema descrito (pin por pin) <a href="#esquema-descrito-pin-por-pin" id="esquema-descrito-pin-por-pin"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Componente y terminal</th>
+<th>Conexión en la Arduino Uno</th>
+<th>Puerto / periférico del ATmega328P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SG90, hilo café (GND)</td>
+<td>GND</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SG90, hilo rojo (V+)</td>
+<td>5 V (en vacío) o fuente externa de 5–6 V (con carga)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>SG90, hilo naranja (señal)</td>
+<td>D9</td>
+<td>PB1 / OC1A</td>
+</tr>
+<tr>
+<td>Capacitor de 470–1000 µF</td>
+<td>Entre V+ y GND del servo, junto al conector (negativo a GND)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Potenciómetro, extremos</td>
+<td>5 V y GND</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Potenciómetro, cursor</td>
+<td>A0</td>
+<td>PC0 / ADC0</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="../../.gitbook/assets/image.png" alt=""></img><figcaption><p><strong>Imagen 3.40.</strong> Conexiones de la Práctica 1: señal del servo en D9 (OC1A), potenciómetro en A0 y capacitor de reserva entre V+ y GND del servo. Diagrama propio.</p></figcaption></figure>
+
+<h4 id="procedimiento-">Procedimiento <a href="#procedimiento" id="procedimiento"></a></h4>
+<ol>
+<li>Montar el circuito sin el brazo del servo. Pegar el transportador detrás del eje.</li>
+<li>Cargar el sketch de alto nivel. En el Monitor Serie, seleccionar 9600 baudios y “Nueva línea”.</li>
+<li>Enviar <code>1500</code> y colocar el brazo del servo apuntando a 90°.</li>
+<li><strong>Calibración.</strong> Enviar anchos de 100 en 100 µs desde 1000 hasta 2000 µs. Después explorar con cuidado hacia 500 y hacia 2500 µs. Si el servo zumba o empuja contra su tope mecánico, regresar de inmediato al último valor seguro. Anotar el ángulo en cada caso.</li>
+<li>Escribir en las constantes <code>PULSO_MIN</code> y <code>PULSO_MAX</code> los anchos que producen 0° y 180° sin llegar al tope, y volver a cargar el sketch.</li>
+<li>Enviar <code>0</code> para volver al potenciómetro y verificar que el recorrido completo del potenciómetro corresponde al recorrido calibrado.</li>
+<li><strong>Corriente.</strong> Con el multímetro en serie con el hilo rojo, medir la corriente en reposo, durante un movimiento rápido de 0 a 180° y con el brazo bloqueado suavemente con la mano durante no más de dos segundos.</li>
+<li>Repetir el movimiento rápido sin el capacitor y observar si la Arduino se reinicia o el servo tiembla.</li>
+<li>Si se dispone de osciloscopio, medir el periodo y el ancho del pulso en D9 para tres consignas.</li>
+<li>Cargar el sketch por registros y repetir los pasos 4 y 9 para comprobar que la señal es equivalente.</li>
+</ol>
+<h4 id="código-de-ejemplo-alto-nivel-">Código de ejemplo (alto nivel) <a href="#cdigo-de-ejemplo-alto-nivel" id="cdigo-de-ejemplo-alto-nivel"></a></h4>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 1 - Servomotor SG90: potenciómetro y calibración por Monitor Serie</span>
+<span class="hljs-comment">// Plataforma: Arduino Uno Rev3 (ATmega328P). Biblioteca Servo (usa el Timer1).</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;Servo.h&gt;</span></span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_SERVO = <span class="hljs-number">9</span>;      <span class="hljs-comment">// PB1 / OC1A</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_POT   = A0;     <span class="hljs-comment">// PC0 / ADC0</span>
+
+<span class="hljs-comment">// Límites de exploración: Servo.writeMicroseconds() recorta al rango de attach()</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> LIM_MIN = <span class="hljs-number">500</span>, LIM_MAX = <span class="hljs-number">2500</span>;
+<span class="hljs-comment">// Rango calibrado (sustituir por los valores medidos en el paso 5)</span>
+<span class="hljs-type">int</span> PULSO_MIN = <span class="hljs-number">1000</span>, PULSO_MAX = <span class="hljs-number">2000</span>;
+
+Servo servo;
+<span class="hljs-type">bool</span> modoSerie = <span class="hljs-literal">false</span>;
+<span class="hljs-type">int</span> pulsoSerie = <span class="hljs-number">1500</span>;
+<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> tImpresion = <span class="hljs-number">0</span>;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+  servo.<span class="hljs-built_in">attach</span>(PIN_SERVO, LIM_MIN, LIM_MAX);
+  servo.<span class="hljs-built_in">writeMicroseconds</span>(<span class="hljs-number">1500</span>);
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"Envie un ancho en us (500-2500); 0 = volver al potenciometro"</span>));
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-keyword">if</span> (Serial.<span class="hljs-built_in">available</span>()) {
+    <span class="hljs-type">long</span> v = Serial.<span class="hljs-built_in">readStringUntil</span>(<span class="hljs-string">'\n'</span>).<span class="hljs-built_in">toInt</span>();
+    <span class="hljs-keyword">if</span> (v == <span class="hljs-number">0</span>) {
+      modoSerie = <span class="hljs-literal">false</span>;
+    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (v &gt;= LIM_MIN &amp;&amp; v &lt;= LIM_MAX) {
+      modoSerie = <span class="hljs-literal">true</span>;
+      pulsoSerie = v;
+    }
+  }
+
+  <span class="hljs-type">int</span> pulso;
+  <span class="hljs-keyword">if</span> (modoSerie) {
+    pulso = pulsoSerie;
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-type">int</span> n = <span class="hljs-built_in">analogRead</span>(PIN_POT);                       <span class="hljs-comment">// 0..1023</span>
+    pulso = <span class="hljs-built_in">map</span>(n, <span class="hljs-number">0</span>, <span class="hljs-number">1023</span>, PULSO_MIN, PULSO_MAX);     <span class="hljs-comment">// consigna en microsegundos</span>
+  }
+  servo.<span class="hljs-built_in">writeMicroseconds</span>(pulso);
+
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">millis</span>() - tImpresion &gt;= <span class="hljs-number">250</span>) {                  <span class="hljs-comment">// imprimir 4 veces por segundo</span>
+    tImpresion = <span class="hljs-built_in">millis</span>();
+    Serial.<span class="hljs-built_in">print</span>(modoSerie ? <span class="hljs-built_in">F</span>(<span class="hljs-string">"serie, us="</span>) : <span class="hljs-built_in">F</span>(<span class="hljs-string">"pot, us="</span>));
+    Serial.<span class="hljs-built_in">println</span>(pulso);
+  }
+}
+</code></pre>
+<h4 id="código-de-ejemplo-acceso-directo-a-registros-">Código de ejemplo (acceso directo a registros) <a href="#cdigo-de-ejemplo-acceso-directo-a-registros" id="cdigo-de-ejemplo-acceso-directo-a-registros"></a></h4>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 1 - Versión por registros: Timer1 modo 14 (PWM rápido, TOP = ICR1) y ADC</span>
+<span class="hljs-comment">// No usar la biblioteca Servo en este sketch: ambos configuran el Timer1.</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;avr/io.h&gt;</span></span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">uint16_t</span> PULSO_MIN = <span class="hljs-number">1000</span>, PULSO_MAX = <span class="hljs-number">2000</span>;   <span class="hljs-comment">// microsegundos (calibrados)</span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">servoInit</span><span class="hljs-params">()</span> </span>{
+  DDRB  |= (<span class="hljs-number">1</span> &lt;&lt; DDB1);                       <span class="hljs-comment">// D9 / PB1 como salida (OC1A)</span>
+  TCCR1A = (<span class="hljs-number">1</span> &lt;&lt; COM1A1) | (<span class="hljs-number">1</span> &lt;&lt; WGM11);      <span class="hljs-comment">// OC1A no invertido; WGM11 = 1</span>
+  TCCR1B = <span class="hljs-number">0</span>;                                 <span class="hljs-comment">// temporizador detenido mientras se configura</span>
+  ICR1   = <span class="hljs-number">39999</span>;                             <span class="hljs-comment">// TOP: 16 MHz / (8 * 50 Hz) - 1 -&gt; 20 ms</span>
+  OCR1A  = <span class="hljs-number">2999</span>;                              <span class="hljs-comment">// 1.5 ms inicial</span>
+  TCNT1  = <span class="hljs-number">0</span>;
+  TCCR1B = (<span class="hljs-number">1</span> &lt;&lt; WGM13) | (<span class="hljs-number">1</span> &lt;&lt; WGM12) | (<span class="hljs-number">1</span> &lt;&lt; CS11);  <span class="hljs-comment">// modo 14; N = 8 (0.5 us por cuenta)</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">servoMicros</span><span class="hljs-params">(<span class="hljs-type">uint16_t</span> us)</span> </span>{
+  <span class="hljs-keyword">if</span> (us &lt; <span class="hljs-number">500</span>)  us = <span class="hljs-number">500</span>;
+  <span class="hljs-keyword">if</span> (us &gt; <span class="hljs-number">2500</span>) us = <span class="hljs-number">2500</span>;
+  OCR1A = <span class="hljs-number">2</span> * us - <span class="hljs-number">1</span>;                         <span class="hljs-comment">// ancho = (OCR1A + 1) * 0.5 us</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">adcInit</span><span class="hljs-params">()</span> </span>{
+  ADMUX  = (<span class="hljs-number">1</span> &lt;&lt; REFS0);                                  <span class="hljs-comment">// referencia AVCC, canal 0</span>
+  ADCSRA = (<span class="hljs-number">1</span> &lt;&lt; ADEN) | (<span class="hljs-number">1</span> &lt;&lt; ADPS2) | (<span class="hljs-number">1</span> &lt;&lt; ADPS1) | (<span class="hljs-number">1</span> &lt;&lt; ADPS0);  <span class="hljs-comment">// ADC on, /128 -&gt; 125 kHz</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">uint16_t</span> <span class="hljs-title">adcLeer</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> canal)</span> </span>{
+  ADMUX  = (ADMUX &amp; <span class="hljs-number">0xF0</span>) | (canal &amp; <span class="hljs-number">0x0F</span>);  <span class="hljs-comment">// seleccionar canal sin tocar la referencia</span>
+  ADCSRA |= (<span class="hljs-number">1</span> &lt;&lt; ADSC);                      <span class="hljs-comment">// iniciar conversión</span>
+  <span class="hljs-keyword">while</span> (ADCSRA &amp; (<span class="hljs-number">1</span> &lt;&lt; ADSC)) { }            <span class="hljs-comment">// esperar a que termine</span>
+  <span class="hljs-keyword">return</span> ADC;                                 <span class="hljs-comment">// ADCL y ADCH en orden correcto</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);                         <span class="hljs-comment">// la USART no usa temporizadores</span>
+  <span class="hljs-built_in">servoInit</span>();
+  <span class="hljs-built_in">adcInit</span>();
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-type">uint16_t</span> n  = <span class="hljs-built_in">adcLeer</span>(<span class="hljs-number">0</span>);
+  <span class="hljs-type">uint16_t</span> us = PULSO_MIN + (<span class="hljs-type">uint32_t</span>)n * (PULSO_MAX - PULSO_MIN) / <span class="hljs-number">1023</span>;
+  <span class="hljs-built_in">servoMicros</span>(us);
+  Serial.<span class="hljs-built_in">print</span>(n);  Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">print</span>(us); Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+  Serial.<span class="hljs-built_in">println</span>(OCR1A);
+  <span class="hljs-built_in">delay</span>(<span class="hljs-number">20</span>);                                  <span class="hljs-comment">// una actualización por periodo de 20 ms</span>
+}
+</code></pre>
+<h4 id="tabla-de-mediciones-">Tabla de mediciones <a href="#tabla-de-mediciones" id="tabla-de-mediciones"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Ancho comandado (µs)</th>
+<th>OCR1A calculado</th>
+<th>Ancho medido (µs)</th>
+<th>Ángulo esperado (°)</th>
+<th>Ángulo medido (°)</th>
+<th>Error (°)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500</td>
+<td>999</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1000</td>
+<td>1999</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>1500</td>
+<td>2999</td>
+<td></td>
+<td>90</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2000</td>
+<td>3999</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2500</td>
+<td>4999</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Condición</th>
+<th>Corriente con capacitor (mA)</th>
+<th>Corriente sin capacitor (mA)</th>
+<th>¿Se reinicia la Arduino?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reposo</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Movimiento 0 → 180°</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Brazo bloqueado (≤ 2 s)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Con la tabla de calibración, ajustar una recta <em>ángulo = m·t + b</em> por mínimos cuadrados y reportar la pendiente en grados por microsegundo.</p>
+<h4 id="cuestionario-">Cuestionario <a href="#cuestionario" id="cuestionario"></a></h4>
+<ol>
+<li>¿Por qué el periodo de 20 ms no es crítico para el servo, pero el ancho del pulso sí lo es? ¿Qué pasaría con un periodo de 10 ms?</li>
+<li>Calcule la resolución angular de la versión por registros (0.5 µs por cuenta) con su pendiente medida. ¿Es mayor o menor que la banda muerta del SG90?</li>
+<li>¿Qué bits de <code>TCCR1A</code> y <code>TCCR1B</code> seleccionan el modo 14? ¿Qué cambiaría si se usara el modo 15 (TOP = OCR1A)?</li>
+<li>Explique con sus mediciones de corriente por qué el capacitor evita reinicios. ¿Por qué no basta con un capacitor de 100 nF?</li>
+<li>¿Cuántos servos podría controlar por registros con el Timer1 sin multiplexar? ¿Cómo logra la biblioteca <code>Servo</code> manejar hasta 12 con un solo temporizador?</li>
+<li>Si usara el MG996R, ¿qué cambiaría en la alimentación? Use su corriente de bloqueo para dimensionar la fuente.</li>
+</ol>
+<h3 id="práctica-2-motor-dc-con-módulo-l298n-y-pwm-del-timer2-"><mark style="color:$success;">Práctica 2: motor DC con módulo L298N y PWM del Timer2</mark> <a href="#id-17-prctica-2-motor-dc-con-mdulo-l298n-y-pwm-del-ti" id="id-17-prctica-2-motor-dc-con-mdulo-l298n-y-pwm-del-ti"></a></h3>
+<h4 id="objetivo-">Objetivo <a href="#objetivo" id="objetivo"></a></h4>
+<p>Controlar la velocidad y el sentido de giro de un motorreductor TT con el módulo L298N. Aplicar la tabla de verdad del puente H, incluidos el freno rápido y el paro libre. Medir la caída de voltaje del L298 y limitar el ciclo de trabajo para proteger el motor. Repetir el control con el Timer2 en PWM rápido a 7.8 kHz por registros (<code>TCCR2A</code>, <code>TCCR2B</code>, <code>OCR2B</code>, <code>DDRx</code>, <code>PORTx</code>).</p>
+<h4 id="material-y-equipo-">Material y equipo <a href="#material-y-equipo" id="material-y-equipo"></a></h4>
+<table><thead><tr><th width="100">Cantidad</th><th>Componente</th><th>Observación</th></tr></thead><tbody><tr><td>1</td><td>Arduino Uno Rev3 y cable USB</td><td>Plataforma del curso</td></tr><tr><td>1</td><td>Módulo L298N (rojo, con regulador 78M05 y diodos)</td><td>Driver principal; jumper ENA <strong>retirado</strong></td></tr><tr><td>1</td><td>Motorreductor TT de 3–6 V, 1:48 (Adafruit 3777 o equivalente)</td><td>Con rueda o disco marcado</td></tr><tr><td>1</td><td>Fuente de 7.5–9 V y 2 A, o paquete de 6 pilas AA</td><td>Alimentación del motor (borne +12V del módulo)</td></tr><tr><td>1</td><td>Potenciómetro de 10 kΩ lineal</td><td>Consigna de velocidad y sentido</td></tr><tr><td>1</td><td>Capacitor cerámico de 100 nF</td><td>Soldado entre las terminales del motor</td></tr><tr><td>1</td><td>Multímetro digital</td><td>Voltajes y corriente</td></tr><tr><td>1</td><td>Tacómetro óptico o aplicación de cámara lenta (opcional)</td><td>Velocidad del eje</td></tr><tr><td>1</td><td>Opcional: módulo TB6612FNG y 4 pilas AA</td><td>Alternativa con MOSFET</td></tr><tr><td>1</td><td>Opcional: sensor ranurado (de herradura) y disco de 20 ranuras</td><td>Extensión de medición de velocidad</td></tr></tbody></table>
+
+<h4 id="marco-teórico-breve-">Marco teórico breve <a href="#marco-terico-breve" id="marco-terico-breve"></a></h4>
+<p>El puente H invierte la polaridad del motor, y el PWM regula el voltaje medio. En el L298, ENA en alto habilita el puente, IN1 e IN2 fijan el sentido, IN1 = IN2 con ENA en alto produce freno rápido, y ENA en bajo, paro libre (<a href="https://www.st.com/resource/en/datasheet/l298.pdf" target="_blank">ST, L298, Tabla 5</a>). Por eso el PWM se aplica a ENA y el sentido a IN1 e IN2. La caída total del L298 llega a 3.2 V a 1 A, así que la fuente debe ser mayor que el voltaje del motor. Para no exceder los 6 V nominales del motor, el ciclo de trabajo máximo se limita a:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>m</mi><mi>o</mi><mi>t</mi><mi>o</mi><mi>r</mi></mrow></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msub><mi>V</mi><mrow><mi>f</mi><mi>u</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>e</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>c</mi><mi>a</mi><mover accent="true"><mi mathvariant="normal">ı</mi><mo>ˊ</mo></mover><mi>d</mi><mi>a</mi></mrow></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D_{max} = V_{motor} / (V_{fuente} - V_{caída})</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">m</span><span class="mord mathnormal mtight">o</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight" style="margin-right:0.0278em;">or</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.1076em;">f</span><span class="mord mathnormal mtight">u</span><span class="mord mathnormal mtight">e</span><span class="mord mathnormal mtight">n</span><span class="mord mathnormal mtight">t</span><span class="mord mathnormal mtight">e</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">c</span><span class="mord mathnormal mtight">a</span><span class="mord accent mtight"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-2.7em;"><span class="pstrut" style="height:2.7em;"></span><span class="mord latin_fallback mtight">ı</span></span><span style="top:-2.7em;"><span class="pstrut" style="height:2.7em;"></span><span class="accent-body" style="left:-0.25em;"><span class="mord mtight">ˊ</span></span></span></span></span></span></span><span class="mord mathnormal mtight">d</span><span class="mord mathnormal mtight">a</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
+<p>Por ejemplo, con 9 V de fuente y 2.5 V de caída medida, D<sub>max</sub> = 6 / 6.5 ≈ 0.92, es decir, un valor PWM de 235. La frecuencia de 7.8 kHz por registros se justifica en el punto de Modos PWM y fórmulas de frecuencia.</p>
+<h4 id="esquema-descrito-pin-por-pin-">Esquema descrito (pin por pin) <a href="#esquema-descrito-pin-por-pin" id="esquema-descrito-pin-por-pin"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Componente y terminal</th>
+<th>Conexión</th>
+<th>Puerto / periférico del ATmega328P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L298N, ENA (jumper retirado)</td>
+<td>D3</td>
+<td>PD3 / OC2B (Timer2)</td>
+</tr>
+<tr>
+<td>L298N, IN1</td>
+<td>D7</td>
+<td>PD7</td>
+</tr>
+<tr>
+<td>L298N, IN2</td>
+<td>D8</td>
+<td>PB0</td>
+</tr>
+<tr>
+<td>L298N, OUT1 y OUT2</td>
+<td>Terminales del motor TT (con 100 nF en paralelo)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L298N, borne +12V</td>
+<td>Positivo de la fuente de 7.5–9 V</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L298N, borne GND</td>
+<td>Negativo de la fuente <strong>y</strong> GND de la Arduino</td>
+<td>—</td>
+</tr>
+<tr>
+<td>L298N, borne +5V</td>
+<td><strong>Sin conectar</strong> (con el jumper de 5 V puesto es una salida del regulador)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Jumper de 5 V</td>
+<td>Puesto (la fuente es menor de 12 V)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Potenciómetro</td>
+<td>Extremos a 5 V y GND; cursor a A0</td>
+<td>PC0 / ADC0</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="../../.gitbook/assets/image (1).png" alt=""></img><figcaption><p><strong>Imagen 3.41.</strong> Conexiones de la Práctica 2: PWM en ENA desde D3 (OC2B), sentido en IN1/IN2 desde D7 y D8, fuente de 7.5–9 V en el borne +12V y GND común. Diagrama propio; la rotulación del módulo puede variar entre fabricantes.</p></figcaption></figure>
+
+<h4 id="procedimiento-">Procedimiento <a href="#procedimiento" id="procedimiento"></a></h4>
+<ol>
+<li>Verificar que el jumper ENA esté retirado y el jumper de 5 V puesto. Montar el circuito con la fuente desconectada.</li>
+<li>Cargar el sketch de alto nivel con <code>V_FUENTE = 9.0</code> y <code>V_CAIDA = 2.5</code> (valores provisionales). Conectar la fuente.</li>
+<li>Con el potenciómetro en el centro, el motor debe quedar detenido (zona muerta). Girarlo hacia cada extremo y comprobar el cambio de sentido y de velocidad.</li>
+<li><strong>Caída del L298.</strong> Con el potenciómetro en un extremo, enviar <code>m</code> para forzar el ciclo de trabajo de 100 % durante la medición. Medir el voltaje de la fuente en el borne +12V y el voltaje entre OUT1 y OUT2. Medir también la corriente del motor. Calcular la caída y escribirla en <code>V_CAIDA</code>. Volver a cargar el sketch.</li>
+<li><strong>Freno rápido contra paro libre.</strong> Con el motor a máxima velocidad, enviar <code>f</code> (freno rápido) y medir el tiempo de paro con cámara lenta. Enviar <code>p</code> para regresar al potenciómetro, repetir con <code>l</code> (paro libre) y comparar.</li>
+<li>Medir la velocidad sin carga para cinco valores de PWM. Anotar el valor mínimo con el que el motor arranca desde el reposo.</li>
+<li>Cargar el sketch por registros. Escuchar la diferencia de ruido entre 490 Hz (alto nivel) y 7.8 kHz (registros), y repetir el paso 6.</li>
+<li>Opcional: sustituir el L298N por el TB6612FNG con 4 pilas AA y repetir el paso 4 para comparar las caídas.</li>
+<li>Opcional: montar la extensión de medición de velocidad (medición de velocidad con INTO, que se encuentra al final de está práctica).</li>
+</ol>
+<h3 id="código-de-ejemplo-alto-nivel-">Código de ejemplo (alto nivel) <a href="#cdigo-de-ejemplo-alto-nivel" id="cdigo-de-ejemplo-alto-nivel"></a></h3>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 2 - Motor DC con módulo L298N: velocidad por PWM y sentido por IN1/IN2</span>
+<span class="hljs-comment">// Plataforma: Arduino Uno Rev3 (ATmega328P)</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_ENA = <span class="hljs-number">3</span>;    <span class="hljs-comment">// PD3 / OC2B: PWM de velocidad (jumper ENA retirado)</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_IN1 = <span class="hljs-number">7</span>;    <span class="hljs-comment">// PD7: sentido</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_IN2 = <span class="hljs-number">8</span>;    <span class="hljs-comment">// PB0: sentido</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_POT = A0;   <span class="hljs-comment">// PC0 / ADC0: consigna con cero central</span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> V_FUENTE = <span class="hljs-number">9.0</span>;   <span class="hljs-comment">// medir en el borne +12V</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> V_CAIDA  = <span class="hljs-number">2.5</span>;   <span class="hljs-comment">// medir en el paso 4 (L298: 1.8 a 3.2 V a 1 A)</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> V_MOTOR  = <span class="hljs-number">6.0</span>;   <span class="hljs-comment">// voltaje nominal del motor TT</span>
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> ZONA_MUERTA = <span class="hljs-number">40</span>;   <span class="hljs-comment">// cuentas del ADC alrededor del centro</span>
+
+<span class="hljs-type">int</span> pwmMax;                   <span class="hljs-comment">// ciclo de trabajo máximo permitido (0..255)</span>
+<span class="hljs-type">char</span> modo = <span class="hljs-string">'p'</span>;              <span class="hljs-comment">// p: potenciómetro; f: freno rápido; l: paro libre; m: 100 %</span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">avance</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> d)</span> </span>{               <span class="hljs-comment">// IN1 = H, IN2 = L</span>
+  <span class="hljs-built_in">digitalWrite</span>(PIN_IN1, HIGH); <span class="hljs-built_in">digitalWrite</span>(PIN_IN2, LOW);  <span class="hljs-built_in">analogWrite</span>(PIN_ENA, d);
+}
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">reversa</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> d)</span> </span>{              <span class="hljs-comment">// IN1 = L, IN2 = H</span>
+  <span class="hljs-built_in">digitalWrite</span>(PIN_IN1, LOW);  <span class="hljs-built_in">digitalWrite</span>(PIN_IN2, HIGH); <span class="hljs-built_in">analogWrite</span>(PIN_ENA, d);
+}
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">frenoRapido</span><span class="hljs-params">()</span> </span>{                   <span class="hljs-comment">// IN1 = IN2, ENA = H</span>
+  <span class="hljs-built_in">digitalWrite</span>(PIN_IN1, LOW);  <span class="hljs-built_in">digitalWrite</span>(PIN_IN2, LOW);  <span class="hljs-built_in">digitalWrite</span>(PIN_ENA, HIGH);
+}
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">paroLibre</span><span class="hljs-params">()</span> </span>{                     <span class="hljs-comment">// ENA = L</span>
+  <span class="hljs-built_in">digitalWrite</span>(PIN_ENA, LOW);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-built_in">digitalWrite</span>(PIN_ENA, LOW);                 <span class="hljs-comment">// puente deshabilitado desde el arranque</span>
+  <span class="hljs-built_in">pinMode</span>(PIN_ENA, OUTPUT);
+  <span class="hljs-built_in">pinMode</span>(PIN_IN1, OUTPUT);
+  <span class="hljs-built_in">pinMode</span>(PIN_IN2, OUTPUT);
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+  <span class="hljs-type">float</span> d = V_MOTOR / (V_FUENTE - V_CAIDA);
+  pwmMax = (d &gt;= <span class="hljs-number">1.0</span>) ? <span class="hljs-number">255</span> : (<span class="hljs-type">int</span>)(<span class="hljs-number">255.0</span> * d);
+  Serial.<span class="hljs-built_in">print</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"PWM maximo = "</span>)); Serial.<span class="hljs-built_in">println</span>(pwmMax);
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"p = potenciometro, f = freno rapido, l = paro libre, m = 100 %"</span>));
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-keyword">if</span> (Serial.<span class="hljs-built_in">available</span>()) {
+    <span class="hljs-type">char</span> c = Serial.<span class="hljs-built_in">read</span>();
+    <span class="hljs-keyword">if</span> (c == <span class="hljs-string">'p'</span> || c == <span class="hljs-string">'f'</span> || c == <span class="hljs-string">'l'</span> || c == <span class="hljs-string">'m'</span>) modo = c;
+  }
+
+  <span class="hljs-type">int</span> e = <span class="hljs-built_in">analogRead</span>(PIN_POT) - <span class="hljs-number">512</span>;          <span class="hljs-comment">// -512..511, cero en el centro</span>
+  <span class="hljs-type">int</span> pwm = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">if</span> (modo == <span class="hljs-string">'f'</span>) {
+    <span class="hljs-built_in">frenoRapido</span>();
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (modo == <span class="hljs-string">'l'</span>) {
+    <span class="hljs-built_in">paroLibre</span>();
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (<span class="hljs-built_in">abs</span>(e) &lt; ZONA_MUERTA) {
+    <span class="hljs-built_in">paroLibre</span>();                              <span class="hljs-comment">// zona muerta: motor detenido</span>
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-type">int</span> limite = (modo == <span class="hljs-string">'m'</span>) ? <span class="hljs-number">255</span> : pwmMax;
+    pwm = <span class="hljs-built_in">map</span>(<span class="hljs-built_in">abs</span>(e), ZONA_MUERTA, <span class="hljs-number">512</span>, <span class="hljs-number">0</span>, limite);
+    pwm = <span class="hljs-built_in">constrain</span>(pwm, <span class="hljs-number">0</span>, limite);
+    <span class="hljs-keyword">if</span> (e &gt; <span class="hljs-number">0</span>) <span class="hljs-built_in">avance</span>(pwm); <span class="hljs-keyword">else</span> <span class="hljs-built_in">reversa</span>(pwm);
+  }
+
+  <span class="hljs-type">static</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> t = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">millis</span>() - t &gt;= <span class="hljs-number">250</span>) {
+    t = <span class="hljs-built_in">millis</span>();
+    Serial.<span class="hljs-built_in">print</span>(modo); Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+    Serial.<span class="hljs-built_in">print</span>(e);    Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>);
+    Serial.<span class="hljs-built_in">println</span>(pwm);
+  }
+}
+</code></pre>
+<h4 id="código-de-ejemplo-acceso-directo-a-registros-">Código de ejemplo (acceso directo a registros) <a href="#cdigo-de-ejemplo-acceso-directo-a-registros" id="cdigo-de-ejemplo-acceso-directo-a-registros"></a></h4>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 2 - Versión por registros: Timer2 en PWM rápido, N = 8 (7812.5 Hz), OC2B (D3)</span>
+<span class="hljs-comment">// Reconfigura el Timer2: tone() deja de funcionar; millis() (Timer0) sigue disponible.</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;avr/io.h&gt;</span></span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> V_FUENTE = <span class="hljs-number">9.0</span>, V_CAIDA = <span class="hljs-number">2.5</span>, V_MOTOR = <span class="hljs-number">6.0</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> ZONA_MUERTA = <span class="hljs-number">40</span>;
+<span class="hljs-type">uint8_t</span> pwmMax;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">pwmInit</span><span class="hljs-params">()</span> </span>{
+  PORTD &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PD3);                           <span class="hljs-comment">// ENA en bajo: puente deshabilitado</span>
+  DDRD  |= (<span class="hljs-number">1</span> &lt;&lt; DDD3) | (<span class="hljs-number">1</span> &lt;&lt; DDD7);             <span class="hljs-comment">// D3 (ENA) y D7 (IN1) como salidas</span>
+  DDRB  |= (<span class="hljs-number">1</span> &lt;&lt; DDB0);                           <span class="hljs-comment">// D8 (IN2) como salida</span>
+  TCCR2A = (<span class="hljs-number">1</span> &lt;&lt; WGM21) | (<span class="hljs-number">1</span> &lt;&lt; WGM20);           <span class="hljs-comment">// modo 3: PWM rápido, TOP = 0xFF</span>
+                                                  <span class="hljs-comment">// (OC2B aún desconectado)</span>
+  TCCR2B = (<span class="hljs-number">1</span> &lt;&lt; CS21);                           <span class="hljs-comment">// N = 8 -&gt; 16 MHz / (8 * 256) = 7812.5 Hz</span>
+  OCR2B  = <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">pwmEscribir</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> d)</span> </span>{
+  <span class="hljs-keyword">if</span> (d == <span class="hljs-number">0</span>) {                                   <span class="hljs-comment">// OCR2B = 0 dejaría un pulso estrecho</span>
+    TCCR2A &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; COM2B1);                     <span class="hljs-comment">// desconectar OC2B</span>
+    PORTD  &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PD3);                        <span class="hljs-comment">// ENA en bajo</span>
+  } <span class="hljs-keyword">else</span> {
+    OCR2B   = d;                                  <span class="hljs-comment">// ciclo = (OCR2B + 1) / 256</span>
+    TCCR2A |= (<span class="hljs-number">1</span> &lt;&lt; COM2B1);                      <span class="hljs-comment">// OC2B no invertido</span>
+  }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">sentidoAvance</span><span class="hljs-params">()</span>  </span>{ PORTD |=  (<span class="hljs-number">1</span> &lt;&lt; PD7); PORTB &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PB0); }  <span class="hljs-comment">// IN1 = H, IN2 = L</span>
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">sentidoReversa</span><span class="hljs-params">()</span> </span>{ PORTD &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PD7); PORTB |=  (<span class="hljs-number">1</span> &lt;&lt; PB0); }  <span class="hljs-comment">// IN1 = L, IN2 = H</span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">frenoRapido</span><span class="hljs-params">()</span> </span>{                              <span class="hljs-comment">// IN1 = IN2 = L y ENA = H</span>
+  PORTD &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PD7);
+  PORTB &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PB0);
+  TCCR2A &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; COM2B1);
+  PORTD |= (<span class="hljs-number">1</span> &lt;&lt; PD3);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">adcInit</span><span class="hljs-params">()</span> </span>{
+  ADMUX  = (<span class="hljs-number">1</span> &lt;&lt; REFS0);
+  ADCSRA = (<span class="hljs-number">1</span> &lt;&lt; ADEN) | (<span class="hljs-number">1</span> &lt;&lt; ADPS2) | (<span class="hljs-number">1</span> &lt;&lt; ADPS1) | (<span class="hljs-number">1</span> &lt;&lt; ADPS0);
+}
+
+<span class="hljs-function"><span class="hljs-type">uint16_t</span> <span class="hljs-title">adcLeer</span><span class="hljs-params">(<span class="hljs-type">uint8_t</span> canal)</span> </span>{
+  ADMUX = (ADMUX &amp; <span class="hljs-number">0xF0</span>) | (canal &amp; <span class="hljs-number">0x0F</span>);
+  ADCSRA |= (<span class="hljs-number">1</span> &lt;&lt; ADSC);
+  <span class="hljs-keyword">while</span> (ADCSRA &amp; (<span class="hljs-number">1</span> &lt;&lt; ADSC)) { }
+  <span class="hljs-keyword">return</span> ADC;
+}
+
+<span class="hljs-type">char</span> modo = <span class="hljs-string">'p'</span>;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-built_in">pwmInit</span>();
+  <span class="hljs-built_in">adcInit</span>();
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+  <span class="hljs-type">float</span> d = V_MOTOR / (V_FUENTE - V_CAIDA);
+  pwmMax = (d &gt;= <span class="hljs-number">1.0</span>) ? <span class="hljs-number">255</span> : (<span class="hljs-type">uint8_t</span>)(<span class="hljs-number">255.0</span> * d);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-keyword">if</span> (Serial.<span class="hljs-built_in">available</span>()) {
+    <span class="hljs-type">char</span> c = Serial.<span class="hljs-built_in">read</span>();
+    <span class="hljs-keyword">if</span> (c == <span class="hljs-string">'p'</span> || c == <span class="hljs-string">'f'</span> || c == <span class="hljs-string">'l'</span>) modo = c;
+  }
+  <span class="hljs-type">int</span> e = (<span class="hljs-type">int</span>)<span class="hljs-built_in">adcLeer</span>(<span class="hljs-number">0</span>) - <span class="hljs-number">512</span>;
+  <span class="hljs-keyword">if</span> (modo == <span class="hljs-string">'f'</span>) {
+    <span class="hljs-built_in">frenoRapido</span>();
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (modo == <span class="hljs-string">'l'</span> || <span class="hljs-built_in">abs</span>(e) &lt; ZONA_MUERTA) {
+    <span class="hljs-built_in">pwmEscribir</span>(<span class="hljs-number">0</span>);                               <span class="hljs-comment">// paro libre: ENA = L</span>
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-type">long</span> pwm = (<span class="hljs-type">long</span>)(<span class="hljs-built_in">abs</span>(e) - ZONA_MUERTA) * pwmMax / (<span class="hljs-number">512</span> - ZONA_MUERTA);
+    <span class="hljs-keyword">if</span> (e &gt; <span class="hljs-number">0</span>) <span class="hljs-built_in">sentidoAvance</span>(); <span class="hljs-keyword">else</span> <span class="hljs-built_in">sentidoReversa</span>();
+    <span class="hljs-built_in">pwmEscribir</span>((<span class="hljs-type">uint8_t</span>)pwm);
+  }
+  <span class="hljs-built_in">delay</span>(<span class="hljs-number">10</span>);
+}
+</code></pre>
+<p><strong>Alternativa con TB6612FNG.</strong> Conectar PWMA a D3, AIN1 a D7, AIN2 a D8 y STBY a D4 en alto; VCC a 5 V de la Arduino (lógica) y VM a 4 pilas AA; GND común. En <code>pwmInit()</code>, usar PWM de fase correcta con N = 1: <code>TCCR2A = (1 &lt;&lt; COM2B1) | (1 &lt;&lt; WGM20)</code> y <code>TCCR2B = (1 &lt;&lt; CS20)</code>. La frecuencia es de 16 MHz / (2 · 1 · 255) ≈ 31.4 kHz, dentro de los 100 kHz del TB6612FNG (<a href="https://cdn.sparkfun.com/datasheets/Robotics/TB6612FNG.pdf" target="_blank">Toshiba, TB6612FNG</a>) e inaudible. Hay una diferencia importante con el L298: en el TB6612FNG, <strong>PWM en bajo produce freno corto</strong>, no paro libre, y el paro libre se obtiene con AIN1 = AIN2 = L. Además, en el modo de fase correcta, <code>OCR2B = 0</code> sí produce una salida nula.</p>
+<h4 id="extensión-opcional-medición-de-velocidad-con-int0-">Extensión opcional: medición de velocidad con INT0 <a href="#id-171-extensin-opcional-medicin-de-velocidad-con-int" id="id-171-extensin-opcional-medicin-de-velocidad-con-int"></a></h4>
+<p>Esta extensión no se pondera en la tabla del Instrumento 3 para evaluación. Se monta un disco de 20 ranuras en el eje de salida del motor TT, que pasa por un sensor ranurado de herradura. El módulo típico tiene salida digital con comparador y debe alimentarse con 5 V; su salida se conecta a <strong>D2 (PD2 / INT0)</strong>. Se usa INT0 porque INT1 está en D3, que en esta práctica es la salida PWM. La velocidad del eje de salida se calcula con la fórmula del punto Interrupción externa INTO para medir velocidad.</p>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Extensión de la Práctica 2 - Velocidad con interrupción externa INT0 (D2)</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> RANURAS = <span class="hljs-number">20</span>;
+<span class="hljs-keyword">volatile</span> <span class="hljs-type">uint16_t</span> pulsos = <span class="hljs-number">0</span>;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">contar</span><span class="hljs-params">()</span> </span>{ pulsos++; }                       <span class="hljs-comment">// ISR: lo más corta posible</span>
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+  <span class="hljs-built_in">pinMode</span>(<span class="hljs-number">2</span>, INPUT);
+  <span class="hljs-built_in">attachInterrupt</span>(<span class="hljs-built_in">digitalPinToInterrupt</span>(<span class="hljs-number">2</span>), contar, RISING);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-type">static</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> t0 = <span class="hljs-built_in">millis</span>();
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">millis</span>() - t0 &gt;= <span class="hljs-number">500</span>) {                     <span class="hljs-comment">// ventana de 0.5 s</span>
+    <span class="hljs-built_in">noInterrupts</span>(); <span class="hljs-type">uint16_t</span> n = pulsos; pulsos = <span class="hljs-number">0</span>; <span class="hljs-built_in">interrupts</span>();
+    t0 += <span class="hljs-number">500</span>;
+    <span class="hljs-type">float</span> rpm = n * <span class="hljs-number">60.0</span> / (RANURAS * <span class="hljs-number">0.5</span>);
+    Serial.<span class="hljs-built_in">println</span>(rpm);
+  }
+}
+</code></pre>
+<p>Por registros, <code>attachInterrupt()</code> se sustituye por <code>EICRA = (1 &lt;&lt; ISC01) | (1 &lt;&lt; ISC00);</code> (flanco de subida), <code>EIMSK = (1 &lt;&lt; INT0);</code> y una rutina <code>ISR(INT0_vect) { pulsos++; }</code>. No debe usarse <code>attachInterrupt()</code> en el mismo sketch. Si el contador registra pulsos de más, el borde de la ranura está produciendo rebotes; se corrige con un capacitor pequeño en la salida o ignorando los pulsos más cercanos que el mínimo físico posible. Con esta medición, el estudiante puede graficar la velocidad contra el ciclo de trabajo y cerrar el lazo con un control proporcional.</p>
+<h4 id="tabla-de-mediciones-">Tabla de mediciones <a href="#tabla-de-mediciones" id="tabla-de-mediciones"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Medición</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voltaje de la fuente en el borne +12V (V)</td>
+<td></td>
+</tr>
+<tr>
+<td>Voltaje entre OUT1 y OUT2 con PWM al 100 % (V)</td>
+<td></td>
+</tr>
+<tr>
+<td>Corriente del motor sin carga (mA)</td>
+<td></td>
+</tr>
+<tr>
+<td>Caída del L298 = V_fuente − V_motor (V)</td>
+<td></td>
+</tr>
+<tr>
+<td>PWM máximo calculado (<code>pwmMax</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>PWM mínimo de arranque, a 490 Hz y a 7.8 kHz</td>
+<td></td>
+</tr>
+<tr>
+<td>Tiempo de paro con freno rápido / con paro libre (s)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Valor PWM</th>
+<th>Ciclo (%)</th>
+<th>Voltaje medio calculado (V)</th>
+<th>Voltaje medido en el motor (V)</th>
+<th>Velocidad medida (rpm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>64</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>128</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>160</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>200</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>pwmMax</code></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="cuestionario-">Cuestionario <a href="#cuestionario" id="cuestionario"></a></h4>
+<ol>
+<li>Compare la caída del L298 que midió con el rango de la hoja de datos (1.8 a 3.2 V a 1 A). ¿Por qué depende de la corriente?</li>
+<li>¿Qué ventaja tiene aplicar el PWM a ENA y el sentido a IN1/IN2? ¿Qué pasaría si se aplicara el PWM a IN1 con ENA en alto?</li>
+<li>Explique, con la tabla de verdad, por qué el freno rápido detiene el motor antes que el paro libre. ¿A dónde va la energía cinética del rotor?</li>
+<li>¿Por qué la versión por registros desconecta <code>COM2B1</code> en lugar de escribir <code>OCR2B = 0</code>? ¿Qué ocurre en el modo de fase correcta?</li>
+<li>Justifique la elección de N = 8 para el L298 y de N = 1 en fase correcta para el TB6612FNG, usando los datos de sus hojas de datos.</li>
+<li>¿Qué riesgo habría si conectara el borne +5V del módulo al 5 V de la Arduino mientras ésta también está conectada por USB?</li>
+</ol>
+<hr></hr>
+<h4 id="práctica-3-motores-a-paso-con-uln2003-y-a4988-"><mark style="color:$success;">Práctica 3: motores a paso con ULN2003 y A4988</mark> <a href="#id-18-prctica-3-motores-a-paso-con-uln2003-y-a4988" id="id-18-prctica-3-motores-a-paso-con-uln2003-y-a4988"></a></h4>
+<p>La práctica tiene dos montajes que se entregan en un solo reporte: (a) el motor unipolar 28BYJ-48 con su módulo ULN2003, controlado por secuencias de bobinas, y (b) el motor bipolar NEMA 17 con el driver A4988, controlado por pulsos STEP y DIR. El DRV8825 es una alternativa compatible en pines para el montaje (b), con su propia fórmula de VREF (<a href="https://www.pololu.com/product/2133" target="_blank">Pololu, DRV8825</a>); no se desarrolla en esta práctica.</p>
+<h4 id="objetivo-">Objetivo <a href="#objetivo" id="objetivo"></a></h4>
+<p>Mover un motor a paso unipolar con secuencias de paso completo y de medio paso escritas en <code>PORTB</code> desde una interrupción del Timer1 en modo CTC. Medir los pasos reales por vuelta. Controlar un motor bipolar con el A4988: ajustar su límite de corriente con VREF, seleccionar micropasos con MS1–MS3 y generar la señal STEP por hardware con la conmutación de OC1A. Determinar la velocidad máxima sin pérdida de pasos.</p>
+<h4 id="material-y-equipo-">Material y equipo <a href="#material-y-equipo" id="material-y-equipo"></a></h4>
+<table><thead><tr><th width="100">Cantidad</th><th>Componente</th><th>Observación</th></tr></thead><tbody><tr><td>1</td><td>Arduino Uno Rev3 y cable USB</td><td>Plataforma del curso</td></tr><tr><td>1</td><td>Motor 28BYJ-48 de 5 V con módulo ULN2003</td><td>Montaje (a)</td></tr><tr><td>1</td><td>Fuente de 5 V y al menos 0.5 A (o 4 pilas AA)</td><td>Alimentación del ULN2003</td></tr><tr><td>1</td><td>Motor NEMA 17 17HS4401 (1.8°, 1.7 A por fase)</td><td>Montaje (b)</td></tr><tr><td>1</td><td>Tarjeta portadora A4988 (Pololu 1182 o equivalente) con disipador</td><td>Montaje (b)</td></tr><tr><td>1</td><td>Capacitor electrolítico de 100 µF, 25 V o más</td><td>Entre VMOT y GND, junto a la portadora</td></tr><tr><td>1</td><td>Fuente de 12 V y al menos 1.5 A</td><td>VMOT del A4988</td></tr><tr><td>1</td><td>Desarmador pequeño de cerámica o plástico</td><td>Ajuste del potenciómetro de VREF</td></tr><tr><td>1</td><td>Multímetro digital</td><td>VREF y corrientes</td></tr><tr><td>1</td><td>Indicador de papel o cinta en cada eje, y transportador</td><td>Medición de posición</td></tr></tbody></table>
+
+<h4 id="marco-teórico-breve-">Marco teórico breve <a href="#marco-terico-breve" id="marco-terico-breve"></a></h4>
+<p><strong>28BYJ-48.</strong> El 28BYJ-48 tiene 32 pasos por vuelta en el rotor (paso completo de 11.25°) y una reducción nominal de 1:64. Con medio paso da 64 × 64 = 4096 medios pasos por vuelta del eje de salida (<a href="https://cdn.sparkfun.com/assets/8/e/0/8/e/step-motor-5v-28byj48-datasheet.pdf" target="_blank">Kiatronics, 28BYJ-48</a>). Varios fabricantes indican que la reducción real es de aproximadamente 1:63.684, lo que da unos 4076 medios pasos por vuelta (<a href="https://www.gentiam.com/wp-content/uploads/2022/09/GentiamElectronics-28BYJ-48-Stepper-Motor-Datasheet-Rev20220925-final.pdf" target="_blank">Gentiam, 28BYJ-48</a>). El ULN2003A es un arreglo de Darlington con diodos de supresión integrados (<a href="https://www.ti.com/lit/ds/symlink/uln2003a.pdf" target="_blank">TI, ULN2003A</a>). La secuencia de bobinas se escribe en los cuatro bits bajos de <code>PORTB</code> (Imagen 3.23).</p>
+<p><strong>A4988.</strong> El A4988 recibe un pulso en STEP por cada (micro)paso y el sentido en DIR. EN es activo en bajo, y RESET y SLEEP deben estar en alto. En la portadora de Pololu, RESET queda flotante y se une al pin SLEEP adyacente para habilitar la tarjeta (<a href="https://www.pololu.com/product/1182" target="_blank">Pololu, A4988</a>). MS1–MS3 seleccionan desde paso completo hasta 1/16 (Tabla 3.8) (<a href="https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf" target="_blank">Allegro, A4988</a>). Su regulación por <em>chopper</em> limita la corriente de fase a:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mrow><mi>m</mi><mi>a</mi><mi>x</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>R</mi><mi>E</mi><mi>F</mi></mrow></msub><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>8</mn><mo>⋅</mo><msub><mi>R</mi><mi>S</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">I_{max} = V_{REF} / (8 \cdot R_S)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">ma</span><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0077em;">R</span><span class="mord mathnormal mtight" style="margin-right:0.0576em;">E</span><span class="mord mathnormal mtight" style="margin-right:0.1389em;">F</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">/</span><span class="mopen">(</span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0077em;">R</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0077em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0576em;">S</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></p>
+<p>Con las resistencias de sensado de 0.068 Ω de la portadora de Pololu, V<sub>REF</sub>=0.544⋅I<sub>max</sub>​; con 0.050 Ω, V<sub>REF</sub>=0.40⋅I<sub>max</sub>​ (<a href="https://www.pololu.com/product/1182" target="_blank">Pololu, A4988</a>). En esta práctica se limita la corriente a <strong>1 A</strong>, menor que los 1.7 A nominales del 17HS4401 (<a href="https://www.handsontec.com/dataspecs/17HS4401S.pdf" target="_blank">Handson Technology, 17HS4401S</a>), para que la portadora trabaje sin ventilación forzada. Con R068, VREF = 0.54 V; con R050, 0.40 V.</p>
+<h4 id="esquema-descrito-pin-por-pin-">Esquema descrito (pin por pin) <a href="#esquema-descrito-pin-por-pin" id="esquema-descrito-pin-por-pin"></a></h4>
+<p><strong>Montaje (a): 28BYJ-48 + ULN2003</strong></p>
+<table>
+<thead>
+<tr>
+<th>Componente y terminal</th>
+<th>Conexión</th>
+<th>Puerto del ATmega328P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ULN2003, IN1</td>
+<td>D8</td>
+<td>PB0</td>
+</tr>
+<tr>
+<td>ULN2003, IN2</td>
+<td>D9</td>
+<td>PB1</td>
+</tr>
+<tr>
+<td>ULN2003, IN3</td>
+<td>D10</td>
+<td>PB2</td>
+</tr>
+<tr>
+<td>ULN2003, IN4</td>
+<td>D11</td>
+<td>PB3</td>
+</tr>
+<tr>
+<td>ULN2003, +</td>
+<td>Positivo de la fuente de 5 V</td>
+<td>—</td>
+</tr>
+<tr>
+<td>ULN2003, −</td>
+<td>Negativo de la fuente y GND de la Arduino</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Conector de 5 hilos</td>
+<td>Motor 28BYJ-48 (conector con guía)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="../../.gitbook/assets/image (2).png" alt=""></img><figcaption><p><strong>Imagen 3.42.</strong> Conexiones del montaje (a): entradas IN1–IN4 del ULN2003 en D8–D11 (PB0–PB3), fuente de 5 V propia y GND común. Diagrama propio.</p></figcaption></figure>
+
+<p><strong>Montaje (b): NEMA 17 + A4988</strong></p>
+<table>
+<thead>
+<tr>
+<th>Terminal de la portadora A4988</th>
+<th>Conexión</th>
+<th>Puerto / periférico del ATmega328P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STEP</td>
+<td>D9</td>
+<td>PB1 / OC1A (Timer1)</td>
+</tr>
+<tr>
+<td>DIR</td>
+<td>D4</td>
+<td>PD4</td>
+</tr>
+<tr>
+<td>EN (activo en bajo)</td>
+<td>D7</td>
+<td>PD7</td>
+</tr>
+<tr>
+<td>MS1, MS2, MS3</td>
+<td>D10, D11, D12</td>
+<td>PB2, PB3, PB4</td>
+</tr>
+<tr>
+<td>RESET y SLEEP</td>
+<td>Unidos entre sí con un puente</td>
+<td>—</td>
+</tr>
+<tr>
+<td>VDD y GND (lógica)</td>
+<td>5 V y GND de la Arduino</td>
+<td>—</td>
+</tr>
+<tr>
+<td>VMOT y GND (potencia)</td>
+<td>Fuente de 12 V, con 100 µF junto a la portadora</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1A, 1B</td>
+<td>Bobina A del motor</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2A, 2B</td>
+<td>Bobina B del motor</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Para identificar las bobinas del motor, medir la resistencia entre pares de hilos: los dos hilos de una misma bobina tienen unos pocos ohms entre sí (1.5 Ω en el 17HS4401), y los de bobinas distintas, circuito abierto. El color de los hilos varía entre fabricantes.</p>
+<figure><img src="../../.gitbook/assets/image (3).png" alt=""></img><figcaption><p><strong>Imagen 3.43.</strong> Conexiones del montaje (b): STEP en D9 (OC1A), DIR, EN y MS1–MS3 en pines digitales, RESET unido a SLEEP, VMOT de 12 V con capacitor de 100 µF y bobinas del NEMA 17 en 1A/1B y 2A/2B. Diagrama propio.</p></figcaption></figure>
+
+<h4 id="procedimiento-">Procedimiento <a href="#procedimiento" id="procedimiento"></a></h4>
+<p><strong>Montaje (a)</strong></p>
+<ol>
+<li>Montar el circuito con la fuente de 5 V desconectada. Marcar una referencia en el eje del motor.</li>
+<li>Cargar el sketch de alto nivel (<code>Stepper</code>). Enviar <code>2048</code> y comprobar que el eje da aproximadamente una vuelta. Enviar <code>-2048</code> para regresar.</li>
+<li>Cargar el sketch por registros en medio paso. Enviar <code>4096</code> diez veces seguidas y medir con el transportador el ángulo acumulado respecto a la referencia. Calcular los medios pasos reales por vuelta.</li>
+<li>Cambiar la tabla a paso completo (<code>PASO_COMPLETO = true</code>), duplicar el periodo de la interrupción (OCR1A = 999) y comparar el par percibido y la suavidad del giro.</li>
+<li>Medir la corriente que entrega la fuente de 5 V con el motor detenido energizado, en paso completo y en medio paso. Comprobar que al terminar el movimiento las bobinas se desenergizan y los LED del módulo se apagan.</li>
+</ol>
+<p><strong>Montaje (b)</strong></p>
+<ol>
+<li><strong>Ajuste de VREF, sin motor conectado.</strong> Conectar VDD (5 V) y VMOT (12 V) con el capacitor, pero <strong>sin el motor</strong>. Medir el voltaje entre el potenciómetro de la portadora y GND. Girarlo hasta obtener el VREF calculado. Desconectar ambas fuentes.</li>
+<li>Conectar el motor con todo desenergizado. Volver a energizar primero la lógica y después VMOT.</li>
+<li>Cargar el sketch de alto nivel. Comprobar que <code>3200</code> produce una vuelta en 1/16 de paso y que <code>-3200</code> la invierte.</li>
+<li>Cargar el sketch por registros. Probar con OCR1A = 999 (1 kHz de STEP, 18.75 rpm en 1/16) y reducir OCR1A gradualmente: 499, 249, 124 y así sucesivamente. En cada valor, ejecutar diez ciclos de +3200 y −3200 micropasos y comprobar si la marca regresa a la referencia. La primera frecuencia en la que no regresa indica pérdida de pasos.</li>
+<li>Repetir el paso 4 en paso completo (MS1–MS3 en L, 200 pasos por vuelta) y comparar la velocidad máxima y el ruido.</li>
+<li>Medir la corriente que entrega la fuente de 12 V con el motor detenido energizado y en movimiento. Comparar con la corriente de fase ajustada.</li>
+<li>Al terminar, poner EN en alto (<code>e</code> en el Monitor Serie) antes de desconectar la fuente.</li>
+</ol>
+<h4 id="código-de-ejemplo-alto-nivel-">Código de ejemplo (alto nivel) <a href="#cdigo-de-ejemplo-alto-nivel" id="cdigo-de-ejemplo-alto-nivel"></a></h4>
+<p><strong>Montaje (a): 28BYJ-48 con la biblioteca <code>Stepper</code></strong></p>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 3a - 28BYJ-48 + ULN2003 con la biblioteca Stepper (paso completo, dos fases)</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;Stepper.h&gt;</span></span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">int</span> PASOS_VUELTA = <span class="hljs-number">2048</span>;                    <span class="hljs-comment">// 32 pasos x 64 (nominal) en paso completo</span>
+<span class="hljs-comment">// Orden IN1, IN3, IN2, IN4: así la secuencia de la biblioteca energiza bobinas adyacentes</span>
+<span class="hljs-function">Stepper <span class="hljs-title">motor</span><span class="hljs-params">(PASOS_VUELTA, <span class="hljs-number">8</span>, <span class="hljs-number">10</span>, <span class="hljs-number">9</span>, <span class="hljs-number">11</span>)</span></span>;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">desenergizar</span><span class="hljs-params">()</span> </span>{ <span class="hljs-keyword">for</span> (<span class="hljs-type">uint8_t</span> p = <span class="hljs-number">8</span>; p &lt;= <span class="hljs-number">11</span>; p++) <span class="hljs-built_in">digitalWrite</span>(p, LOW); }
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+  motor.<span class="hljs-built_in">setSpeed</span>(<span class="hljs-number">10</span>);                             <span class="hljs-comment">// rpm; pierde par por encima de ~15 rpm</span>
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"Envie el numero de pasos (+ o -); 2048 = una vuelta nominal"</span>));
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-keyword">if</span> (Serial.<span class="hljs-built_in">available</span>()) {
+    <span class="hljs-type">long</span> n = Serial.<span class="hljs-built_in">readStringUntil</span>(<span class="hljs-string">'\n'</span>).<span class="hljs-built_in">toInt</span>();
+    <span class="hljs-keyword">if</span> (n != <span class="hljs-number">0</span>) {
+      motor.<span class="hljs-built_in">step</span>(n);                              <span class="hljs-comment">// bloqueante hasta terminar</span>
+      <span class="hljs-built_in">desenergizar</span>();                             <span class="hljs-comment">// ahorra corriente; el reductor sostiene</span>
+      Serial.<span class="hljs-built_in">print</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"Listo: "</span>)); Serial.<span class="hljs-built_in">println</span>(n);
+    }
+  }
+}
+</code></pre>
+<p><strong>Montaje (b): NEMA 17 con A4988 por pulsos de software</strong></p>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 3b - NEMA 17 + A4988: pulsos STEP con digitalWrite() y delayMicroseconds()</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_STEP = <span class="hljs-number">9</span>, PIN_DIR = <span class="hljs-number">4</span>, PIN_EN = <span class="hljs-number">7</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_MS1 = <span class="hljs-number">10</span>, PIN_MS2 = <span class="hljs-number">11</span>, PIN_MS3 = <span class="hljs-number">12</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">int</span> PERIODO_US = <span class="hljs-number">1000</span>;             <span class="hljs-comment">// 1 kHz de STEP -&gt; 18.75 rpm en 1/16</span>
+<span class="hljs-type">bool</span> habilitado = <span class="hljs-literal">true</span>;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">mover</span><span class="hljs-params">(<span class="hljs-type">long</span> micropasos)</span> </span>{
+  <span class="hljs-built_in">digitalWrite</span>(PIN_DIR, micropasos &gt;= <span class="hljs-number">0</span> ? HIGH : LOW);
+  <span class="hljs-built_in">delayMicroseconds</span>(<span class="hljs-number">5</span>);                           <span class="hljs-comment">// tiempo de preparación de DIR</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-type">long</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-built_in">labs</span>(micropasos); i++) {
+    <span class="hljs-built_in">digitalWrite</span>(PIN_STEP, HIGH);
+    <span class="hljs-built_in">delayMicroseconds</span>(<span class="hljs-number">5</span>);                         <span class="hljs-comment">// el A4988 pide al menos 1 us en alto</span>
+    <span class="hljs-built_in">digitalWrite</span>(PIN_STEP, LOW);
+    <span class="hljs-built_in">delayMicroseconds</span>(PERIODO_US - <span class="hljs-number">5</span>);
+  }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-built_in">pinMode</span>(PIN_EN, OUTPUT);   <span class="hljs-built_in">digitalWrite</span>(PIN_EN, HIGH);     <span class="hljs-comment">// deshabilitado al arrancar</span>
+  <span class="hljs-built_in">pinMode</span>(PIN_STEP, OUTPUT); <span class="hljs-built_in">pinMode</span>(PIN_DIR, OUTPUT);
+  <span class="hljs-built_in">pinMode</span>(PIN_MS1, OUTPUT);  <span class="hljs-built_in">pinMode</span>(PIN_MS2, OUTPUT); <span class="hljs-built_in">pinMode</span>(PIN_MS3, OUTPUT);
+  <span class="hljs-built_in">digitalWrite</span>(PIN_MS1, HIGH);                                <span class="hljs-comment">// MS1 = MS2 = MS3 = H -&gt; 1/16</span>
+  <span class="hljs-built_in">digitalWrite</span>(PIN_MS2, HIGH);
+  <span class="hljs-built_in">digitalWrite</span>(PIN_MS3, HIGH);
+  <span class="hljs-built_in">digitalWrite</span>(PIN_EN, LOW);                                  <span class="hljs-comment">// habilitar</span>
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"Micropasos (+ o -); 3200 = 1 vuelta en 1/16; e = habilitar/deshabilitar"</span>));
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-keyword">if</span> (Serial.<span class="hljs-built_in">available</span>()) {
+    String s = Serial.<span class="hljs-built_in">readStringUntil</span>(<span class="hljs-string">'\n'</span>);
+    <span class="hljs-keyword">if</span> (s.<span class="hljs-built_in">startsWith</span>(<span class="hljs-string">"e"</span>)) {
+      habilitado = !habilitado;
+      <span class="hljs-built_in">digitalWrite</span>(PIN_EN, habilitado ? LOW : HIGH);
+      Serial.<span class="hljs-built_in">println</span>(habilitado ? <span class="hljs-built_in">F</span>(<span class="hljs-string">"Habilitado"</span>) : <span class="hljs-built_in">F</span>(<span class="hljs-string">"Deshabilitado"</span>));
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-type">long</span> n = s.<span class="hljs-built_in">toInt</span>();
+      <span class="hljs-keyword">if</span> (n != <span class="hljs-number">0</span> &amp;&amp; habilitado) <span class="hljs-built_in">mover</span>(n);
+    }
+  }
+}
+</code></pre>
+<h4 id="código-de-ejemplo-acceso-directo-a-registros-">Código de ejemplo (acceso directo a registros) <a href="#cdigo-de-ejemplo-acceso-directo-a-registros" id="cdigo-de-ejemplo-acceso-directo-a-registros"></a></h4>
+<p><strong>Montaje (a): secuencias en <code>PORTB</code> desde la interrupción del Timer1 en CTC</strong></p>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 3a - Versión por registros: Timer1 en CTC (modo 4) con interrupción cada 2 ms</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;avr/io.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;avr/interrupt.h&gt;</span></span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">bool</span> PASO_COMPLETO = <span class="hljs-literal">false</span>;                 <span class="hljs-comment">// false = medio paso (4096 por vuelta)</span>
+<span class="hljs-comment">// Paso completo, dos fases: AB, BC, CD, DA</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> COMPLETO[<span class="hljs-number">4</span>] = {<span class="hljs-number">0b0011</span>, <span class="hljs-number">0b0110</span>, <span class="hljs-number">0b1100</span>, <span class="hljs-number">0b1001</span>};
+<span class="hljs-comment">// Medio paso: A, AB, B, BC, C, CD, D, DA</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> MEDIO[<span class="hljs-number">8</span>]    = {<span class="hljs-number">0b0001</span>, <span class="hljs-number">0b0011</span>, <span class="hljs-number">0b0010</span>, <span class="hljs-number">0b0110</span>,
+                             <span class="hljs-number">0b0100</span>, <span class="hljs-number">0b1100</span>, <span class="hljs-number">0b1000</span>, <span class="hljs-number">0b1001</span>};
+
+<span class="hljs-keyword">volatile</span> <span class="hljs-type">int32_t</span> pendientes = <span class="hljs-number">0</span>;                  <span class="hljs-comment">// pasos por ejecutar (+ o -)</span>
+<span class="hljs-keyword">volatile</span> <span class="hljs-type">uint8_t</span> indice = <span class="hljs-number">0</span>;
+
+<span class="hljs-built_in">ISR</span>(TIMER1_COMPA_vect) {
+  <span class="hljs-keyword">if</span> (pendientes == <span class="hljs-number">0</span>) { PORTB &amp;= <span class="hljs-number">0xF0</span>; <span class="hljs-keyword">return</span>; } <span class="hljs-comment">// reposo: bobinas desenergizadas</span>
+  <span class="hljs-type">uint8_t</span> n = PASO_COMPLETO ? <span class="hljs-number">4</span> : <span class="hljs-number">8</span>;
+  <span class="hljs-keyword">if</span> (pendientes &gt; <span class="hljs-number">0</span>) { indice = (indice + <span class="hljs-number">1</span>) % n;     pendientes--; }
+  <span class="hljs-keyword">else</span>                { indice = (indice + n - <span class="hljs-number">1</span>) % n; pendientes++; }
+  <span class="hljs-type">uint8_t</span> patron = PASO_COMPLETO ? COMPLETO[indice] : MEDIO[indice];
+  PORTB = (PORTB &amp; <span class="hljs-number">0xF0</span>) | patron;                <span class="hljs-comment">// IN1..IN4 = PB0..PB3; PB4..PB7 intactos</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  DDRB  |= <span class="hljs-number">0x0F</span>;                                  <span class="hljs-comment">// PB0..PB3 como salidas</span>
+  PORTB &amp;= <span class="hljs-number">0xF0</span>;
+  <span class="hljs-built_in">cli</span>();
+  TCCR1A = <span class="hljs-number">0</span>;                                     <span class="hljs-comment">// sin salidas OC1x; WGM11:10 = 0</span>
+  TCCR1B = (<span class="hljs-number">1</span> &lt;&lt; WGM12) | (<span class="hljs-number">1</span> &lt;&lt; CS11) | (<span class="hljs-number">1</span> &lt;&lt; CS10);  <span class="hljs-comment">// modo 4 (CTC); N = 64 -&gt; 4 us</span>
+  OCR1A  = <span class="hljs-number">499</span>;                                   <span class="hljs-comment">// (499 + 1) * 4 us = 2 ms por paso</span>
+  TCNT1  = <span class="hljs-number">0</span>;
+  TIMSK1 = (<span class="hljs-number">1</span> &lt;&lt; OCIE1A);                         <span class="hljs-comment">// habilitar interrupción por comparación A</span>
+  <span class="hljs-built_in">sei</span>();
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-keyword">if</span> (Serial.<span class="hljs-built_in">available</span>()) {
+    <span class="hljs-type">long</span> n = Serial.<span class="hljs-built_in">readStringUntil</span>(<span class="hljs-string">'\n'</span>).<span class="hljs-built_in">toInt</span>();
+    <span class="hljs-keyword">if</span> (n != <span class="hljs-number">0</span>) {
+      <span class="hljs-built_in">cli</span>(); pendientes = n; <span class="hljs-built_in">sei</span>();               <span class="hljs-comment">// escritura atómica (variable de 32 bits)</span>
+    }
+  }
+}
+</code></pre>
+<p><strong>Montaje (b): señal STEP por hardware con el Timer1 en CTC y conmutación de OC1A</strong></p>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 3b - Versión por registros: STEP en OC1A (D9) con COM1A0 (toggle) en modo CTC</span>
+<span class="hljs-comment">// f_STEP = 16 MHz / (2 * N * (1 + OCR1A)); con N = 8 y OCR1A = 999 -&gt; 1 kHz</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;avr/io.h&gt;</span></span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;avr/interrupt.h&gt;</span></span>
+
+<span class="hljs-keyword">volatile</span> <span class="hljs-type">uint32_t</span> conmutaciones = <span class="hljs-number">0</span>;              <span class="hljs-comment">// dos conmutaciones por cada micropaso</span>
+
+<span class="hljs-built_in">ISR</span>(TIMER1_COMPA_vect) {
+  <span class="hljs-keyword">if</span> (--conmutaciones == <span class="hljs-number">0</span>) {                     <span class="hljs-comment">// la última conmutación dejó OC1A en bajo</span>
+    TCCR1B = <span class="hljs-number">0</span>;                                   <span class="hljs-comment">// detener el temporizador</span>
+    TCCR1A = <span class="hljs-number">0</span>;                                   <span class="hljs-comment">// desconectar OC1A: PB1 vuelve a PORTB</span>
+    TIMSK1 = <span class="hljs-number">0</span>;                                   <span class="hljs-comment">// deshabilitar la ISR (indica "terminado")</span>
+    PORTB &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PB1);
+  }
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">moverReg</span><span class="hljs-params">(<span class="hljs-type">int32_t</span> micropasos, <span class="hljs-type">uint16_t</span> ocr)</span> </span>{
+  <span class="hljs-keyword">if</span> (micropasos == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span>;
+  <span class="hljs-keyword">if</span> (micropasos &gt; <span class="hljs-number">0</span>) PORTD |= (<span class="hljs-number">1</span> &lt;&lt; PD4); <span class="hljs-keyword">else</span> PORTD &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PD4);   <span class="hljs-comment">// DIR</span>
+  <span class="hljs-built_in">delayMicroseconds</span>(<span class="hljs-number">5</span>);
+  <span class="hljs-type">uint32_t</span> n = (micropasos &gt; <span class="hljs-number">0</span>) ? micropasos : -micropasos;
+  <span class="hljs-built_in">cli</span>();
+  conmutaciones = <span class="hljs-number">2</span> * n;
+  PORTB &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PB1);                           <span class="hljs-comment">// STEP inicia en bajo</span>
+  TCNT1  = <span class="hljs-number">0</span>;
+  OCR1A  = ocr;
+  TCCR1A = (<span class="hljs-number">1</span> &lt;&lt; COM1A0);                         <span class="hljs-comment">// conmutar OC1A en cada coincidencia</span>
+  TIMSK1 = (<span class="hljs-number">1</span> &lt;&lt; OCIE1A);
+  TCCR1B = (<span class="hljs-number">1</span> &lt;&lt; WGM12) | (<span class="hljs-number">1</span> &lt;&lt; CS11);            <span class="hljs-comment">// modo 4 (CTC); N = 8; arranca el conteo</span>
+  <span class="hljs-built_in">sei</span>();
+  <span class="hljs-keyword">while</span> (TIMSK1) { }                              <span class="hljs-comment">// esperar a que la ISR termine el movimiento</span>
+}
+
+<span class="hljs-type">uint16_t</span> ocrActual = <span class="hljs-number">999</span>;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  PORTD |= (<span class="hljs-number">1</span> &lt;&lt; PD7);                            <span class="hljs-comment">// EN = H (deshabilitado) antes de ser salida</span>
+  DDRD  |= (<span class="hljs-number">1</span> &lt;&lt; DDD7) | (<span class="hljs-number">1</span> &lt;&lt; DDD4);             <span class="hljs-comment">// EN y DIR</span>
+  DDRB  |= (<span class="hljs-number">1</span> &lt;&lt; DDB1) | (<span class="hljs-number">1</span> &lt;&lt; DDB2) | (<span class="hljs-number">1</span> &lt;&lt; DDB3) | (<span class="hljs-number">1</span> &lt;&lt; DDB4);  <span class="hljs-comment">// STEP, MS1, MS2, MS3</span>
+  PORTB |= (<span class="hljs-number">1</span> &lt;&lt; PB2) | (<span class="hljs-number">1</span> &lt;&lt; PB3) | (<span class="hljs-number">1</span> &lt;&lt; PB4);  <span class="hljs-comment">// MS1 = MS2 = MS3 = H -&gt; 1/16 de paso</span>
+  PORTD &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PD7);                           <span class="hljs-comment">// EN = L: habilitado</span>
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"Envie micropasos (+ o -); o = nuevo OCR1A, por ejemplo o499"</span>));
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-keyword">if</span> (Serial.<span class="hljs-built_in">available</span>()) {
+    String s = Serial.<span class="hljs-built_in">readStringUntil</span>(<span class="hljs-string">'\n'</span>);
+    <span class="hljs-keyword">if</span> (s.<span class="hljs-built_in">startsWith</span>(<span class="hljs-string">"o"</span>)) {
+      ocrActual = s.<span class="hljs-built_in">substring</span>(<span class="hljs-number">1</span>).<span class="hljs-built_in">toInt</span>();
+      Serial.<span class="hljs-built_in">print</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"f_STEP (Hz) = "</span>));
+      Serial.<span class="hljs-built_in">println</span>(<span class="hljs-number">16000000.0</span> / (<span class="hljs-number">2.0</span> * <span class="hljs-number">8.0</span> * (<span class="hljs-number">1</span> + ocrActual)));
+    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (s.<span class="hljs-built_in">startsWith</span>(<span class="hljs-string">"e"</span>)) {
+      PIND = (<span class="hljs-number">1</span> &lt;&lt; PIND7);                        <span class="hljs-comment">// escribir 1 en PINx conmuta el bit de PORTx</span>
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-built_in">moverReg</span>(s.<span class="hljs-built_in">toInt</span>(), ocrActual);
+    }
+  }
+}
+</code></pre>
+<h4 id="tabla-de-mediciones-">Tabla de mediciones <a href="#tabla-de-mediciones" id="tabla-de-mediciones"></a></h4>
+<p><strong>Montaje (a)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Medición</th>
+<th>Paso completo</th>
+<th>Medio paso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pasos comandados para 10 vueltas nominales</td>
+<td>20 480</td>
+<td>40 960</td>
+</tr>
+<tr>
+<td>Ángulo final respecto a la referencia (°)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Pasos reales por vuelta (calculados)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Corriente de la fuente de 5 V, detenido y energizado (mA)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Corriente de la fuente de 5 V, en movimiento (mA)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Montaje (b)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Medición</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RS de la portadora (leer en las resistencias)</td>
+<td></td>
+</tr>
+<tr>
+<td>VREF calculado / medido (V)</td>
+<td></td>
+</tr>
+<tr>
+<td>Corriente de la fuente de 12 V, detenido / en movimiento (mA)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>OCR1A</th>
+<th>f_STEP (Hz)</th>
+<th>rpm en 1/16</th>
+<th>¿Regresa a la referencia tras 10 ciclos?</th>
+<th>rpm en paso completo con la misma f_STEP</th>
+<th>¿Regresa?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>999</td>
+<td>1000</td>
+<td>18.75</td>
+<td></td>
+<td>300</td>
+<td></td>
+</tr>
+<tr>
+<td>499</td>
+<td>2000</td>
+<td>37.5</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>249</td>
+<td>4000</td>
+<td>75</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>124</td>
+<td>8000</td>
+<td>150</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="cuestionario-">Cuestionario <a href="#cuestionario" id="cuestionario"></a></h4>
+<ol>
+<li>¿Cuántos medios pasos reales por vuelta midió? Compare con 4096 y con 4076 y explique la diferencia.</li>
+<li>¿Por qué la versión por registros escribe <code>PORTB = (PORTB &amp; 0xF0) | patron</code> en lugar de <code>PORTB = patron</code>?</li>
+<li>¿Por qué se desenergizan las bobinas del 28BYJ-48 al terminar? ¿En qué aplicación no sería aceptable hacerlo?</li>
+<li>Calcule VREF para 1.2 A con su portadora. ¿Qué riesgo hay si VREF se ajusta para más de 1.7 A?</li>
+<li>Explique por qué la conmutación de OC1A requiere 2·n coincidencias para generar n pulsos. ¿Qué limita la frecuencia máxima alcanzable con este método?</li>
+<li>¿Por qué el motor pierde pasos al arrancar directamente a alta velocidad? Proponga cómo implementar una rampa de aceleración modificando <code>OCR1A</code> desde la ISR.</li>
+<li>¿Por qué nunca debe desconectarse el motor con VMOT energizado? Relacione su respuesta con la ley de Lenz y con la corriente regulada por el <em>chopper</em>.</li>
+</ol>
+<h3 id="práctica-4-control-de-nivel-con-relevador-y-bomba-"><mark style="color:$success;">Práctica 4: control de nivel con relevador y bomba</mark> <a href="#id-19-prctica-4-control-de-nivel-con-relevador-y-bomb" id="id-19-prctica-4-control-de-nivel-con-relevador-y-bomb"></a></h3>
+<h4 id="objetivo-">Objetivo <a href="#objetivo" id="objetivo"></a></h4>
+<p>Construir un control de nivel de agua en lazo cerrado con el sensor ultrasónico HC-SR04, un módulo de relevador que conmuta una bomba sumergible de 3 V y una alarma con zumbador y LED. Implementar el control todo o nada con histéresis y una máquina de estados con detección de fallas. Repetir la medición de distancia con el Timer1 en modo normal y el zumbador con el Timer2 en CTC por registros.</p>
+<h4 id="material-y-equipo-">Material y equipo <a href="#material-y-equipo" id="material-y-equipo"></a></h4>
+<table><thead><tr><th width="100">Cantidad</th><th>Componente</th><th>Observación</th></tr></thead><tbody><tr><td>1</td><td>Arduino Uno Rev3 y cable USB</td><td>Plataforma del curso</td></tr><tr><td>1</td><td>Sensor ultrasónico HC-SR04</td><td>Del Tema 2 (Práctica 2)</td></tr><tr><td>1</td><td>Módulo de relevador de un canal de 5 V (SRD-05VDC-SL-C con optoacoplador o transistor)</td><td>Verificar si la entrada es activa en bajo</td></tr><tr><td>1</td><td>Bomba sumergible de 3 V, ≈ 100 mA (Adafruit 4547 o equivalente) y manguera</td><td>Actuador hidráulico</td></tr><tr><td>1</td><td>Portapilas de 2 pilas AA</td><td>Alimentación exclusiva de la bomba</td></tr><tr><td>2</td><td>Recipientes transparentes (depósito de 15–20 cm de altura y reserva) y charola</td><td>El depósito recibe agua de la reserva</td></tr><tr><td>1</td><td>Zumbador pasivo</td><td>Alarma</td></tr><tr><td>1</td><td>LED y resistencia de 220 Ω</td><td>Indicador (o el LED integrado en D13)</td></tr><tr><td>1</td><td>Regla</td><td>Nivel real</td></tr><tr><td>1</td><td>Opcional: electroválvula de 12 V (Adafruit 997), TIP120, 1N4007, resistencia de 1 kΩ y fuente de 12 V</td><td>Variante con válvula (apartado 9.2)</td></tr><tr><td>1</td><td>Opcional: relevador discreto SRD-05VDC, P2N2222A, 470 Ω y 1N4007</td><td>Variante sin módulo (apartado 9.2)</td></tr></tbody></table>
+
+<h4 id="marco-teórico-breve-">Marco teórico breve <a href="#marco-terico-breve" id="marco-terico-breve"></a></h4>
+<p>El HC-SR04 mide la distancia <em>d</em> entre el sensor y la superficie del agua con el tiempo de vuelo del eco, <em>d [cm] = t  [μs] / 58</em>. Si <em>H</em> es la distancia del sensor al fondo del depósito vacío, el nivel es h = H − d. La bomba se controla todo o nada con histéresis: se enciende cuando h &lt; h<sub>bajo</sub>​ y se apaga cuando h &gt; h<sub>alto</sub>. Los contactos del relevador aíslan galvánicamente el circuito de la bomba. La bobina del SRD-05VDC-SL-C consume de 71.4 a 89.3 mA según su sensibilidad (<a href="https://www.circuitbasics.com/wp-content/uploads/2015/11/SRD-05VDC-SL-C-Datasheet.pdf" target="_blank">Songle, SRD</a>), demasiado para un pin, y por eso el módulo incluye un transistor y el diodo de rueda libre. Muchos módulos se activan con un nivel <strong>bajo</strong> en IN; el sketch lo define en una constante. La bomba se usa a 3 V, como indica Adafruit (<a href="https://www.adafruit.com/product/4547" target="_blank">Adafruit 4547</a>).</p>
+<p>El programa es una máquina de estados con tres estados: <strong>ESPERA</strong> (bomba apagada), <strong>LLENANDO</strong> (bomba encendida) y <strong>ALARMA</strong> (bomba apagada, zumbador y LED intermitente). Se pasa a ALARMA si:</p>
+<ul>
+<li>el nivel supera h<sub>max</sub>​ (desbordamiento);</li>
+<li>la bomba lleva encendida más de T<sub>max</sub> sin alcanzar h<sub>alto</sub>​ (reserva vacía o manguera desconectada);</li>
+<li>el sensor deja de responder.</li>
+</ul>
+<p>La alarma se reconoce enviando <code>r</code> por el Monitor Serie.</p>
+<h4 id="esquema-descrito-pin-por-pin-">Esquema descrito (pin por pin) <a href="#esquema-descrito-pin-por-pin" id="esquema-descrito-pin-por-pin"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Componente y terminal</th>
+<th>Conexión</th>
+<th>Puerto / periférico del ATmega328P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HC-SR04, VCC y GND</td>
+<td>5 V y GND</td>
+<td>—</td>
+</tr>
+<tr>
+<td>HC-SR04, TRIG</td>
+<td>D7</td>
+<td>PD7</td>
+</tr>
+<tr>
+<td>HC-SR04, ECHO</td>
+<td>D8</td>
+<td>PB0 / ICP1</td>
+</tr>
+<tr>
+<td>Módulo de relevador, VCC y GND</td>
+<td>5 V y GND</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Módulo de relevador, IN</td>
+<td>D4</td>
+<td>PD4</td>
+</tr>
+<tr>
+<td>Relevador, COM</td>
+<td>Positivo del portapilas de 3 V</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Relevador, NA</td>
+<td>Positivo de la bomba</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Bomba, negativo</td>
+<td>Negativo del portapilas</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Zumbador pasivo</td>
+<td>D11 y GND</td>
+<td>PB3 / OC2A (Timer2)</td>
+</tr>
+<tr>
+<td>LED con 220 Ω</td>
+<td>D13 y GND (o el LED integrado)</td>
+<td>PB5</td>
+</tr>
+</tbody>
+</table>
+<p><img src="https://d2z0o16i8xm8ak.cloudfront.net/artifacts/160620656/ce172a94-3c96-4e77-b199-3748893a080d/ce172a94-3c96-4e77-b199-3748893a080d/41989d57-50e7-4b73-a60f-a87f0bec2611/p4_conexion_nivel.svg?response-content-disposition=attachment%3B+filename%3D%22p4_conexion_nivel.svg%22%3B+filename%2A%3DUTF-8%27%27p4_conexion_nivel.svg\&amp;Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9kMnowbzE2aTh4bThhay5jbG91ZGZyb250Lm5ldC9hcnRpZmFjdHMvMTYwNjIwNjU2L2NlMTcyYTk0LTNjOTYtNGU3Ny1iMTk5LTM3NDg4OTNhMDgwZC9jZTE3MmE5NC0zYzk2LTRlNzctYjE5OS0zNzQ4ODkzYTA4MGQvNDE5ODlkNTctNTBlNy00YjczLWE2MGYtYTg3ZjBiZWMyNjExL3A0X2NvbmV4aW9uX25pdmVsLnN2Zz9yZXNwb25zZS1jb250ZW50LWRpc3Bvc2l0aW9uPWF0dGFjaG1lbnQlM0IrZmlsZW5hbWUlM0QlMjJwNF9jb25leGlvbl9uaXZlbC5zdmclMjIlM0IrZmlsZW5hbWUlMkElM0RVVEYtOCUyNyUyN3A0X2NvbmV4aW9uX25pdmVsLnN2ZyoiLCJDb25kaXRpb24iOnsiRGF0ZUxlc3NUaGFuIjp7IkFXUzpFcG9jaFRpbWUiOjE3OTY4NDg2Mzd9fX1dfQ__\&amp;Signature=UJkSxYaM4zG2~x~8WIbkkZlAdbSHWRrVVwmmwRyIjsFvXZa37AWzbO3yT2gVNA9wXxRP4KQaGoVkhX~EINrbDdSiwbHF0Xd42Bgusm5zy3TB1c4flljT~rxL5Pz4KJ5Uif9vh-QeXplZk7anLbO1Yy-dAPCEOizgoeeCnF12wn24vvaq2kjAz0vZWGnILbrReKr6LP-u~GCuT~fOdzcAZmYjZn1AKxMdjc3C4ns3GYCtnfZZ3CfJx9QiJKKqsVJnAekSYt-GuB-lWox8fcF1FE9tbmoOjpp2CuRjj38A-Vl2Q~-1J25vhwcn~GNGJoKMEyB71ReBPR8pbuvzfLXBiQ__\&amp;Key-Pair-Id=K1BF7XGXAIMYNX" alt="Imagen 3.44. Conexiones de la Práctica 4: HC-SR04 en D7/D8, relevador en D4 que conmuta la bomba alimentada por pilas, zumbador en D11 (OC2A) y LED en D13. Diagrama propio. de la Práctica 4"></img></p>
+<p>El circuito de la bomba (pilas, contactos del relevador y bomba) no tiene conexión eléctrica con la Arduino. La variante con electroválvula de 12 V sustituye el módulo por la etapa de la Figura 9.1, con TIP120, 1 kΩ y 1N4007 en antiparalelo con la bobina. Antes de usarla, debe consultarse la presión mínima de operación de la válvula en la página del producto (<a href="https://www.adafruit.com/product/997" target="_blank">Adafruit 997</a>).</p>
+<h4 id="procedimiento-">Procedimiento <a href="#procedimiento" id="procedimiento"></a></h4>
+<ol>
+<li>Fijar el HC-SR04 sobre el depósito, apuntando perpendicularmente hacia el agua, a no menos de 3 cm del nivel máximo.</li>
+<li>Cargar el sketch de alto nivel con el relevador desconectado de la bomba. Con el depósito vacío, leer <em>d</em> en el Monitor Serie y escribir <em>H</em> en la constante <code>ALTURA_SENSOR_CM</code>.</li>
+<li><strong>Ruido del sensor.</strong> Con un nivel fijo de agua, registrar 50 lecturas de <em>h</em> y calcular su desviación estándar σ. Elegir halto−hbajo≥4σh_{alto} - h_{bajo} \geq 4\sigmahalto​−hbajo​≥4σ, y al menos 1 cm.</li>
+<li>Verificar la polaridad del módulo: si el relevador se activa con <code>RELE_ACTIVO = HIGH</code>, cambiar la constante a <code>HIGH</code>.</li>
+<li>Conectar la bomba y ejecutar tres ciclos de llenado. Vaciar el depósito manualmente con un vaso hacia la reserva. Medir con la regla el nivel real al encender y al apagar la bomba.</li>
+<li><strong>Sin histéresis.</strong> Asignar halto=hbajoh_{alto} = h_{bajo}halto​=hbajo​ y repetir un llenado. Contar las conmutaciones del relevador cerca del umbral.</li>
+<li><strong>Fallas.</strong> Sacar la bomba del agua para provocar la alarma por tiempo. Tapar el sensor con la mano para simular desbordamiento. Reconocer la alarma con <code>r</code>.</li>
+<li>Cargar el sketch por registros y repetir los pasos 3 y 5.</li>
+</ol>
+<h4 id="código-de-ejemplo-alto-nivel-">Código de ejemplo (alto nivel) <a href="#cdigo-de-ejemplo-alto-nivel" id="cdigo-de-ejemplo-alto-nivel"></a></h4>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 4 - Control de nivel con histéresis: HC-SR04, relevador, bomba y alarma</span>
+<span class="hljs-comment">// tone() usa el Timer2; pulseIn() es bloqueante (hasta 30 ms por lectura).</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_TRIG = <span class="hljs-number">7</span>, PIN_ECHO = <span class="hljs-number">8</span>;        <span class="hljs-comment">// PD7, PB0</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_RELE = <span class="hljs-number">4</span>;                      <span class="hljs-comment">// PD4</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_ZUMB = <span class="hljs-number">11</span>;                     <span class="hljs-comment">// PB3 / OC2A</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> PIN_LED  = <span class="hljs-number">13</span>;                     <span class="hljs-comment">// PB5</span>
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> RELE_ACTIVO = LOW;                 <span class="hljs-comment">// muchos módulos son activos en bajo</span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> ALTURA_SENSOR_CM = <span class="hljs-number">20.0</span>;             <span class="hljs-comment">// H: sensor al fondo, con el depósito vacío</span>
+<span class="hljs-type">float</span> H_BAJO = <span class="hljs-number">6.0</span>, H_ALTO = <span class="hljs-number">9.0</span>;                <span class="hljs-comment">// umbrales de histéresis (cm)</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> H_MAX = <span class="hljs-number">12.0</span>;                        <span class="hljs-comment">// desbordamiento</span>
+<span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> T_MAX_MS = <span class="hljs-number">60000</span>;            <span class="hljs-comment">// tiempo máximo de llenado</span>
+
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Estado</span> { ESPERA, LLENANDO, ALARMA };
+Estado estado = ESPERA;
+<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> tInicioLlenado = <span class="hljs-number">0</span>;
+<span class="hljs-type">uint8_t</span> fallosSensor = <span class="hljs-number">0</span>;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">bomba</span><span class="hljs-params">(<span class="hljs-type">bool</span> encendida)</span> </span>{ <span class="hljs-built_in">digitalWrite</span>(PIN_RELE, encendida ? RELE_ACTIVO : !RELE_ACTIVO); }
+
+<span class="hljs-function"><span class="hljs-type">float</span> <span class="hljs-title">leerNivel</span><span class="hljs-params">()</span> </span>{                              <span class="hljs-comment">// devuelve -1 si no hay eco</span>
+  <span class="hljs-built_in">digitalWrite</span>(PIN_TRIG, LOW);  <span class="hljs-built_in">delayMicroseconds</span>(<span class="hljs-number">2</span>);
+  <span class="hljs-built_in">digitalWrite</span>(PIN_TRIG, HIGH); <span class="hljs-built_in">delayMicroseconds</span>(<span class="hljs-number">10</span>);
+  <span class="hljs-built_in">digitalWrite</span>(PIN_TRIG, LOW);
+  <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> t = <span class="hljs-built_in">pulseIn</span>(PIN_ECHO, HIGH, <span class="hljs-number">30000UL</span>);
+  <span class="hljs-keyword">if</span> (t == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+  <span class="hljs-keyword">return</span> ALTURA_SENSOR_CM - t / <span class="hljs-number">58.0</span>;
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-built_in">digitalWrite</span>(PIN_RELE, !RELE_ACTIVO);          <span class="hljs-comment">// nivel de reposo antes de ser salida</span>
+  <span class="hljs-built_in">pinMode</span>(PIN_RELE, OUTPUT);
+  <span class="hljs-built_in">pinMode</span>(PIN_TRIG, OUTPUT);
+  <span class="hljs-built_in">pinMode</span>(PIN_ECHO, INPUT);
+  <span class="hljs-built_in">pinMode</span>(PIN_LED, OUTPUT);
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+  Serial.<span class="hljs-built_in">println</span>(<span class="hljs-built_in">F</span>(<span class="hljs-string">"estado,h_cm"</span>));
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-type">float</span> h = <span class="hljs-built_in">leerNivel</span>();
+  <span class="hljs-keyword">if</span> (h &lt; <span class="hljs-number">0</span>) { <span class="hljs-keyword">if</span> (++fallosSensor &gt;= <span class="hljs-number">5</span>) estado = ALARMA; }
+  <span class="hljs-keyword">else</span> fallosSensor = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">switch</span> (estado) {
+    <span class="hljs-keyword">case</span> ESPERA:
+      <span class="hljs-built_in">bomba</span>(<span class="hljs-literal">false</span>);
+      <span class="hljs-keyword">if</span> (h &gt;= <span class="hljs-number">0</span> &amp;&amp; h &lt; H_BAJO) { estado = LLENANDO; tInicioLlenado = <span class="hljs-built_in">millis</span>(); }
+      <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> LLENANDO:
+      <span class="hljs-built_in">bomba</span>(<span class="hljs-literal">true</span>);
+      <span class="hljs-keyword">if</span> (h &gt; H_ALTO) estado = ESPERA;
+      <span class="hljs-keyword">if</span> (<span class="hljs-built_in">millis</span>() - tInicioLlenado &gt; T_MAX_MS) estado = ALARMA;
+      <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> ALARMA:
+      <span class="hljs-built_in">bomba</span>(<span class="hljs-literal">false</span>);
+      <span class="hljs-keyword">break</span>;
+  }
+  <span class="hljs-keyword">if</span> (h &gt; H_MAX) estado = ALARMA;
+
+  <span class="hljs-keyword">if</span> (estado == ALARMA) {
+    <span class="hljs-built_in">tone</span>(PIN_ZUMB, <span class="hljs-number">2000</span>);
+    <span class="hljs-built_in">digitalWrite</span>(PIN_LED, (<span class="hljs-built_in">millis</span>() / <span class="hljs-number">250</span>) % <span class="hljs-number">2</span>);   <span class="hljs-comment">// LED intermitente</span>
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-built_in">noTone</span>(PIN_ZUMB);
+    <span class="hljs-built_in">digitalWrite</span>(PIN_LED, estado == LLENANDO);
+  }
+
+  <span class="hljs-keyword">if</span> (Serial.<span class="hljs-built_in">available</span>() &amp;&amp; Serial.<span class="hljs-built_in">read</span>() == <span class="hljs-string">'r'</span> &amp;&amp; estado == ALARMA) {
+    estado = ESPERA; fallosSensor = <span class="hljs-number">0</span>;           <span class="hljs-comment">// reconocimiento de la alarma</span>
+  }
+
+  Serial.<span class="hljs-built_in">print</span>(estado); Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>); Serial.<span class="hljs-built_in">println</span>(h);
+  <span class="hljs-built_in">delay</span>(<span class="hljs-number">100</span>);                                    <span class="hljs-comment">// HC-SR04: al menos 60 ms entre mediciones</span>
+}
+</code></pre>
+<h4 id="código-de-ejemplo-acceso-directo-a-registros-">Código de ejemplo (acceso directo a registros) <a href="#cdigo-de-ejemplo-acceso-directo-a-registros" id="cdigo-de-ejemplo-acceso-directo-a-registros"></a></h4>
+<pre><code class="lang-cpp"><span class="hljs-comment">// Práctica 4 - Versión por registros: eco con Timer1 en modo normal (N = 8, 0.5 us/cuenta)</span>
+<span class="hljs-comment">// y zumbador con Timer2 en CTC conmutando OC2A (D11):</span>
+<span class="hljs-comment">// f = 16 MHz / (2 * 64 * (1 + 62)) ≈ 1984 Hz</span>
+<span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;avr/io.h&gt;</span></span>
+
+<span class="hljs-type">const</span> <span class="hljs-type">uint8_t</span> RELE_ACTIVO = <span class="hljs-number">0</span>;                   <span class="hljs-comment">// 0 = activo en bajo, 1 = activo en alto</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> ALTURA_SENSOR_CM = <span class="hljs-number">20.0</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> H_BAJO = <span class="hljs-number">6.0</span>, H_ALTO = <span class="hljs-number">9.0</span>, H_MAX = <span class="hljs-number">12.0</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> T_MAX_MS = <span class="hljs-number">60000</span>;
+<span class="hljs-type">const</span> <span class="hljs-type">uint16_t</span> TIMEOUT = <span class="hljs-number">60000</span>;                  <span class="hljs-comment">// 60000 * 0.5 us = 30 ms</span>
+
+<span class="hljs-keyword">enum</span> <span class="hljs-title class_">Estado</span> { ESPERA, LLENANDO, ALARMA };
+Estado estado = ESPERA;
+<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> tInicio = <span class="hljs-number">0</span>;
+<span class="hljs-type">uint8_t</span> fallos = <span class="hljs-number">0</span>;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">bomba</span><span class="hljs-params">(<span class="hljs-type">bool</span> on)</span> </span>{
+  <span class="hljs-type">bool</span> nivelAlto = on ? RELE_ACTIVO : !RELE_ACTIVO;
+  <span class="hljs-keyword">if</span> (nivelAlto) PORTD |= (<span class="hljs-number">1</span> &lt;&lt; PD4); <span class="hljs-keyword">else</span> PORTD &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PD4);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">zumbador</span><span class="hljs-params">(<span class="hljs-type">bool</span> on)</span> </span>{
+  <span class="hljs-keyword">if</span> (on) {
+    OCR2A  = <span class="hljs-number">62</span>;
+    TCCR2A = (<span class="hljs-number">1</span> &lt;&lt; COM2A0) | (<span class="hljs-number">1</span> &lt;&lt; WGM21);       <span class="hljs-comment">// conmutar OC2A; modo 2 (CTC)</span>
+    TCCR2B = (<span class="hljs-number">1</span> &lt;&lt; CS22);                        <span class="hljs-comment">// Timer2: CS22 = 1 -&gt; N = 64</span>
+  } <span class="hljs-keyword">else</span> {
+    TCCR2B = <span class="hljs-number">0</span>;
+    TCCR2A = <span class="hljs-number">0</span>;                                  <span class="hljs-comment">// desconectar OC2A</span>
+    PORTB &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PB3);
+  }
+}
+
+<span class="hljs-function"><span class="hljs-type">float</span> <span class="hljs-title">leerNivel</span><span class="hljs-params">()</span> </span>{
+  PORTD &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PD7); <span class="hljs-built_in">delayMicroseconds</span>(<span class="hljs-number">2</span>);
+  PORTD |=  (<span class="hljs-number">1</span> &lt;&lt; PD7); <span class="hljs-built_in">delayMicroseconds</span>(<span class="hljs-number">10</span>);   <span class="hljs-comment">// pulso TRIG de 10 us</span>
+  PORTD &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PD7);
+  TCNT1 = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">while</span> (!(PINB &amp; (<span class="hljs-number">1</span> &lt;&lt; PINB0))) {               <span class="hljs-comment">// esperar el flanco de subida</span>
+    <span class="hljs-keyword">if</span> (TCNT1 &gt; TIMEOUT) <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+  }
+  TCNT1 = <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">while</span> (PINB &amp; (<span class="hljs-number">1</span> &lt;&lt; PINB0)) {                  <span class="hljs-comment">// medir el ancho del eco</span>
+    <span class="hljs-keyword">if</span> (TCNT1 &gt; TIMEOUT) <span class="hljs-keyword">return</span> <span class="hljs-number">-1</span>;
+  }
+  <span class="hljs-type">uint16_t</span> cuentas = TCNT1;
+  <span class="hljs-keyword">return</span> ALTURA_SENSOR_CM - cuentas / <span class="hljs-number">116.0</span>;     <span class="hljs-comment">// 58 us/cm = 116 cuentas/cm</span>
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">setup</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-built_in">bomba</span>(<span class="hljs-literal">false</span>);                                  <span class="hljs-comment">// fija PORTD4 antes de hacerlo salida</span>
+  DDRD |= (<span class="hljs-number">1</span> &lt;&lt; DDD4) | (<span class="hljs-number">1</span> &lt;&lt; DDD7);             <span class="hljs-comment">// relevador y TRIG</span>
+  DDRB |= (<span class="hljs-number">1</span> &lt;&lt; DDB3) | (<span class="hljs-number">1</span> &lt;&lt; DDB5);             <span class="hljs-comment">// zumbador (OC2A) y LED</span>
+  DDRB &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; DDB0);                          <span class="hljs-comment">// ECHO como entrada</span>
+  TCCR1A = <span class="hljs-number">0</span>;                                    <span class="hljs-comment">// anular el PWM que configura Arduino</span>
+  TCCR1B = (<span class="hljs-number">1</span> &lt;&lt; CS11);                          <span class="hljs-comment">// modo normal, N = 8</span>
+  Serial.<span class="hljs-built_in">begin</span>(<span class="hljs-number">9600</span>);
+}
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-type">float</span> h = <span class="hljs-built_in">leerNivel</span>();
+  <span class="hljs-keyword">if</span> (h &lt; <span class="hljs-number">0</span>) { <span class="hljs-keyword">if</span> (++fallos &gt;= <span class="hljs-number">5</span>) estado = ALARMA; } <span class="hljs-keyword">else</span> fallos = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">if</span> (estado == ESPERA &amp;&amp; h &gt;= <span class="hljs-number">0</span> &amp;&amp; h &lt; H_BAJO) { estado = LLENANDO; tInicio = <span class="hljs-built_in">millis</span>(); }
+  <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (estado == LLENANDO &amp;&amp; h &gt; H_ALTO)    estado = ESPERA;
+  <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (estado == LLENANDO &amp;&amp; <span class="hljs-built_in">millis</span>() - tInicio &gt; T_MAX_MS) estado = ALARMA;
+  <span class="hljs-keyword">if</span> (h &gt; H_MAX) estado = ALARMA;
+
+  <span class="hljs-built_in">bomba</span>(estado == LLENANDO);
+  <span class="hljs-type">static</span> <span class="hljs-type">bool</span> zOn = <span class="hljs-literal">false</span>;
+  <span class="hljs-type">bool</span> z = (estado == ALARMA);
+  <span class="hljs-keyword">if</span> (z != zOn) { <span class="hljs-built_in">zumbador</span>(z); zOn = z; }
+  <span class="hljs-type">bool</span> led = (estado == ALARMA) ? ((<span class="hljs-built_in">millis</span>() / <span class="hljs-number">250</span>) % <span class="hljs-number">2</span>) : (estado == LLENANDO);
+  <span class="hljs-keyword">if</span> (led) PORTB |= (<span class="hljs-number">1</span> &lt;&lt; PB5); <span class="hljs-keyword">else</span> PORTB &amp;= ~(<span class="hljs-number">1</span> &lt;&lt; PB5);
+
+  <span class="hljs-keyword">if</span> (Serial.<span class="hljs-built_in">available</span>() &amp;&amp; Serial.<span class="hljs-built_in">read</span>() == <span class="hljs-string">'r'</span> &amp;&amp; estado == ALARMA) {
+    estado = ESPERA; fallos = <span class="hljs-number">0</span>;
+  }
+  Serial.<span class="hljs-built_in">print</span>(estado); Serial.<span class="hljs-built_in">print</span>(<span class="hljs-string">','</span>); Serial.<span class="hljs-built_in">println</span>(h);
+  <span class="hljs-built_in">delay</span>(<span class="hljs-number">100</span>);
+}
+</code></pre>
+<h4 id="tabla-de-mediciones-">Tabla de mediciones <a href="#tabla-de-mediciones" id="tabla-de-mediciones"></a></h4>
+<table>
+<thead>
+<tr>
+<th>Medición</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H, distancia del sensor al fondo (cm)</td>
+<td></td>
+</tr>
+<tr>
+<td>Desviación estándar σ de 50 lecturas a nivel fijo (cm)</td>
+<td></td>
+</tr>
+<tr>
+<td>h_bajo y h_alto elegidos (cm)</td>
+<td></td>
+</tr>
+<tr>
+<td>Polaridad del módulo de relevador (activo en alto / bajo)</td>
+<td></td>
+</tr>
+<tr>
+<td>Tiempo de llenado de h_bajo a h_alto (s)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Ciclo</th>
+<th>Nivel real al encender (cm)</th>
+<th>Nivel medido al encender (cm)</th>
+<th>Nivel real al apagar (cm)</th>
+<th>Nivel medido al apagar (cm)</th>
+<th>Conmutaciones del relevador</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sin histéresis</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Prueba de falla</th>
+<th>¿Se activó la alarma?</th>
+<th>Tiempo de respuesta (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bomba fuera del agua (tiempo máximo)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sensor tapado (desbordamiento)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sensor desconectado (sin eco)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h4 id="cuestionario-">Cuestionario <a href="#cuestionario" id="cuestionario"></a></h4>
+<ol>
+<li>¿Cuántas conmutaciones contó sin histéresis? Explíquelas con el ruido σ que midió.</li>
+<li>¿Por qué el nivel real al apagar la bomba es mayor que h_alto? Relacione su respuesta con el caudal de la bomba y con el periodo de muestreo.</li>
+<li>¿Por qué el sketch escribe el nivel de reposo del relevador <strong>antes</strong> de configurar el pin como salida?</li>
+<li>Si el depósito fuera un tanque industrial de 3 m de altura, ¿qué cambiaría en el sensor, el actuador y la etapa de potencia? Proponga un actuador hidráulico o neumático adecuado.</li>
+<li>¿Qué ventaja tiene la versión por registros al medir el eco con <code>TCNT1</code> en lugar de <code>pulseIn()</code>? ¿Por qué es necesario <code>TCCR1A = 0</code>?</li>
+<li>Proponga una mejora de seguridad de hardware que no dependa del programa, por ejemplo, un interruptor de flotador en serie con la bomba.</li>
+</ol>
+<h3 id="miniproyecto-integrador-opcional-"><mark style="color:$success;">Miniproyecto integrador opcional</mark> <a href="#id-20-miniproyecto-integrador-opcional" id="id-20-miniproyecto-integrador-opcional"></a></h3>
+<p>Este miniproyecto no forma parte de la ponderación base de la rúbrica de evaluación de las prácticas con Arduino. Se propone como proyecto de cierre de los Temas 1 a 3 o como base del proyecto de la asignatura.</p>
+<p><strong>Planteamiento.</strong> Construir una pequeña estación automatizada que combine al menos:</p>
+<ul>
+<li>un sensor del Tema 2 (LDR, LM35, HC-SR04 o sensor de presión);</li>
+<li>un servomotor;</li>
+<li>un motor DC con el L298N;</li>
+<li>un motor a paso (28BYJ-48 o NEMA 17).</li>
+</ul>
+<p>Un ejemplo es un clasificador de objetos por altura: una banda movida por el motor DC, un HC-SR04 que mide la altura, el motor a paso que gira un carrusel de destino y el servo que empuja el objeto.</p>
+<p><strong>Tabla 3.17.</strong> Reparto de recursos sugerido para el miniproyecto.</p>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Asignación</th>
+<th>Consecuencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Timer0</td>
+<td><code>millis()</code> y <code>delay()</code></td>
+<td>No reconfigurar</td>
+</tr>
+<tr>
+<td>Timer1</td>
+<td>Biblioteca <code>Servo</code> en D9 (o modo 14 por registros)</td>
+<td>D10 sin <code>analogWrite()</code>; el HC-SR04 se mide con <code>pulseIn()</code></td>
+</tr>
+<tr>
+<td>Timer2</td>
+<td>PWM del motor DC en D3 (OC2B)</td>
+<td><code>tone()</code> deja de estar disponible; usar un zumbador activo o un LED</td>
+</tr>
+<tr>
+<td>Motor a paso</td>
+<td>28BYJ-48 por software no bloqueante: un paso cada 2–3 ms con <code>millis()</code> o <code>micros()</code></td>
+<td>No usar <code>Stepper.step()</code>, que es bloqueante</td>
+</tr>
+<tr>
+<td>INT0 (D2)</td>
+<td>Opcional: sensor ranurado de la banda</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Requisitos mínimos.</strong></p>
+<ol>
+<li>Una máquina de estados documentada con un diagrama de estados y una tabla de transiciones.</li>
+<li>Un presupuesto de corriente y un esquema de alimentación separada con GND común.</li>
+<li>Ningún <code>delay()</code> mayor de 10 ms en el lazo principal.</li>
+<li>Un estado de paro seguro activado por un botón, que desenergice todos los actuadores.</li>
+<li>Un video de un minuto y un reporte con el formato común.</li>
+</ol>
+<p><strong>Esqueleto de la máquina de estados no bloqueante:</strong></p>
+<pre><code class="lang-cpp"><span class="hljs-keyword">enum</span> <span class="hljs-title class_">Estado</span> { REPOSO, TRANSPORTE, MEDICION, CLASIFICACION, EXPULSION, PARO };
+Estado estado = REPOSO;
+<span class="hljs-type">unsigned</span> <span class="hljs-type">long</span> tEstado = <span class="hljs-number">0</span>, tPaso = <span class="hljs-number">0</span>;
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">cambiar</span><span class="hljs-params">(Estado e)</span> </span>{ estado = e; tEstado = <span class="hljs-built_in">millis</span>(); }
+
+<span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">loop</span><span class="hljs-params">()</span> </span>{
+  <span class="hljs-keyword">if</span> (<span class="hljs-built_in">botonParoPresionado</span>()) <span class="hljs-built_in">cambiar</span>(PARO);
+  <span class="hljs-keyword">if</span> (pasosPendientes != <span class="hljs-number">0</span> &amp;&amp; <span class="hljs-built_in">micros</span>() - tPaso &gt;= <span class="hljs-number">2500</span>) {  <span class="hljs-comment">// motor a paso no bloqueante</span>
+    tPaso = <span class="hljs-built_in">micros</span>(); <span class="hljs-built_in">unPaso</span>();
+  }
+  <span class="hljs-keyword">switch</span> (estado) {
+    <span class="hljs-keyword">case</span> REPOSO:        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">objetoDetectado</span>()) <span class="hljs-built_in">cambiar</span>(TRANSPORTE);                 <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> TRANSPORTE:    <span class="hljs-built_in">motorDC</span>(<span class="hljs-number">150</span>); <span class="hljs-keyword">if</span> (<span class="hljs-built_in">millis</span>() - tEstado &gt; <span class="hljs-number">800</span>) <span class="hljs-built_in">cambiar</span>(MEDICION); <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> MEDICION:      <span class="hljs-built_in">motorDC</span>(<span class="hljs-number">0</span>); destino = <span class="hljs-built_in">clasificar</span>(<span class="hljs-built_in">medirAltura</span>()); <span class="hljs-built_in">moverCarrusel</span>(destino);
+                        <span class="hljs-built_in">cambiar</span>(CLASIFICACION);                                     <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> CLASIFICACION: <span class="hljs-keyword">if</span> (pasosPendientes == <span class="hljs-number">0</span>) <span class="hljs-built_in">cambiar</span>(EXPULSION);               <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> EXPULSION:     <span class="hljs-built_in">servoEmpujar</span>(<span class="hljs-built_in">millis</span>() - tEstado);
+                        <span class="hljs-keyword">if</span> (<span class="hljs-built_in">millis</span>() - tEstado &gt; <span class="hljs-number">1000</span>) <span class="hljs-built_in">cambiar</span>(REPOSO);             <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> PARO:          <span class="hljs-built_in">desenergizarTodo</span>();                                         <span class="hljs-keyword">break</span>;
+  }
+}
+</code></pre>
+<p>Las funciones <code>botonParoPresionado()</code>, <code>objetoDetectado()</code>, <code>motorDC()</code>, <code>medirAltura()</code>, <code>clasificar()</code>, <code>moverCarrusel()</code>, <code>unPaso()</code>, <code>servoEmpujar()</code> y <code>desenergizarTodo()</code> las desarrolla el equipo con lo aprendido en las cuatro prácticas.</p>
+<hr></hr>
+<h4 id="formato-común-del-reporte-de-laboratorio-">Formato común del reporte de laboratorio <a href="#formato-comn-del-reporte-de-laboratorio" id="formato-comn-del-reporte-de-laboratorio"></a></h4>
+<p>Cada práctica se entrega con la misma estructura, que corresponde al criterio “Reporte de laboratorio” del Instrumento 3:</p>
+<ol>
+<li><strong>Portada:</strong> institución, asignatura y clave (Sistemas Programables, SCC-1023), número y nombre de la práctica, integrantes, grupo y fecha.</li>
+<li><strong>Objetivo:</strong> el de la práctica, reformulado por el equipo en sus propias palabras.</li>
+<li><strong>Marco teórico:</strong> máximo una cuartilla, con al menos dos referencias a hojas de datos (fabricante, documento, página o sección y URL).</li>
+<li><strong>Material y equipo:</strong> lista real utilizada, incluidos los números de parte, los voltajes de las fuentes y los valores medidos de los componentes.</li>
+<li><strong>Esquema:</strong> tabla pin por pin, esquema de alimentación con la tierra común señalada y fotografía del montaje con los cables identificables.</li>
+<li><strong>Código:</strong> versión de alto nivel y versión por registros, comentadas, con una tabla que indique qué registro y qué bits modifica cada instrucción de la versión por registros, y el cálculo de cada valor cargado en <code>ICR1</code>, <code>OCRnx</code> o los bits de preescalador.</li>
+<li><strong>Resultados:</strong> tablas de mediciones completas, capturas del Monitor Serie o del osciloscopio y, cuando aplique, un video corto del actuador en funcionamiento.</li>
+<li><strong>Análisis:</strong> comparación de cada valor medido con el calculado o el de la hoja de datos, con error absoluto y relativo, y explicación de las causas de las diferencias.</li>
+<li><strong>Seguridad:</strong> descripción de las protecciones usadas (diodos, capacitores, límite de corriente, fuentes separadas) y de cualquier incidente o falla observada.</li>
+<li><strong>Cuestionario:</strong> respuestas numeradas con justificación técnica.</li>
+<li><strong>Conclusiones:</strong> individuales, de 5 a 10 líneas cada una, que relacionen lo observado con el objetivo y con al menos un concepto del apartado A.</li>
+<li><strong>Referencias:</strong> en formato numerado y con URL verificable.</li>
+</ol>
 
                                 
                                 </section>
@@ -1191,7 +2716,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"icon":"unity","title":"3.4 Prácticas","level":"1.4.5","depth":2,"next":{"title":"3.5 Evaluaciones","level":"1.4.6","depth":2,"path":"chapters/capitulo3/3.5-evaluaciones.md","ref":"chapters/capitulo3/3.5-evaluaciones.md","articles":[]},"previous":{"title":"3.3 Hidráulicos","level":"1.4.4","depth":2,"path":"chapters/capitulo3/3.3-hidraulicos.md","ref":"chapters/capitulo3/3.3-hidraulicos.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.4-practicas.md","mtime":"2026-12-03T07:24:16.260Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-03T07:25:22.214Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"icon":"unity","title":"3.4 Prácticas","level":"1.4.5","depth":2,"next":{"title":"3.5 Evaluaciones","level":"1.4.6","depth":2,"path":"chapters/capitulo3/3.5-evaluaciones.md","ref":"chapters/capitulo3/3.5-evaluaciones.md","articles":[]},"previous":{"title":"3.3 Hidráulicos","level":"1.4.4","depth":2,"path":"chapters/capitulo3/3.3-hidraulicos.md","ref":"chapters/capitulo3/3.3-hidraulicos.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.4-practicas.md","mtime":"2026-12-04T19:42:56.232Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-04T19:44:56.285Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         

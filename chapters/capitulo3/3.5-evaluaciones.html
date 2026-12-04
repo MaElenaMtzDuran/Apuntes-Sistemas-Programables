@@ -766,7 +766,7 @@
 <li><strong>Producto esperado:</strong> tabla pin ↔ puerto ↔ periférico ↔ registro ↔ práctica, y una propuesta escrita de reparto de temporizadores para el miniproyecto integrador.</li>
 </ul>
 <hr></hr>
-<h3 id="c-preguntas-para-desarrollar-el-pensamiento-crítico-">C) Preguntas para desarrollar el pensamiento crítico <a href="#c-preguntas-para-desarrollar-el-pensamiento-crtico" id="c-preguntas-para-desarrollar-el-pensamiento-crtico"></a></h3>
+<h3 id="352-preguntas-para-desarrollar-el-pensamiento-crítico-">3.5.2 Preguntas para desarrollar el pensamiento crítico <a href="#c-preguntas-para-desarrollar-el-pensamiento-crtico" id="c-preguntas-para-desarrollar-el-pensamiento-crtico"></a></h3>
 <ol>
 <li>Un estudiante conecta un motor TT directamente a un pin de la Uno “sólo un momento” y el motor gira. ¿Demuestra eso que la conexión es segura? Use los máximos absolutos del ATmega328P y la corriente de bloqueo del motor para responder.</li>
 <li>¿Por qué el diodo de rueda libre protege al transistor, pero retrasa la liberación de un relevador? ¿Qué cambiaría si se agregara un Zener en serie?</li>
@@ -780,6 +780,268 @@
 <li>Usar <code>Servo.h</code> es más fácil que configurar el Timer1, pero la biblioteca deshabilita el PWM de D9 y D10. ¿Cuándo es preferible la versión por registros? Relacione su respuesta con la decisión del curso de exigir ambas versiones en cada práctica.</li>
 <li>Un actuador automatizado puede lastimar a una persona: un brazo que se mueve de forma inesperada o una válvula que no cierra. ¿Qué medidas de seguridad de hardware y de software incluiría en un sistema real? ¿Basta con un “botón de paro” programado en el microcontrolador?</li>
 </ol>
+<h3 id="353-actividades-para-la-evaluación-de-contenidos-">3.5.3 Actividades para la evaluación de contenidos <a href="#d-actividades-para-la-evaluacin-de-contenidos" id="d-actividades-para-la-evaluacin-de-contenidos"></a></h3>
+<h4 id="instrumento-1-examen-escrito-">Instrumento 1: examen escrito <a href="#id-13-instrumento-1-examen-escrito" id="id-13-instrumento-1-examen-escrito"></a></h4>
+<ul>
+<li><strong>Valor:</strong> 40 puntos.</li>
+<li><strong>Tiempo:</strong> 70 minutos.</li>
+<li><strong>Criterio:</strong> 24 puntos de opción múltiple y 16 de desarrollo. Se permite calculadora; no se permite consultar hojas de datos, salvo los extractos que el docente entregue con el examen.</li>
+</ul>
+<h4 id="parte-i-opción-múltiple-12-reactivos-×-2-puntos-">Parte I. Opción múltiple (12 reactivos × 2 puntos) <a href="#parte-i-opcin-mltiple-12-reactivos--2-puntos" id="parte-i-opcin-mltiple-12-reactivos--2-puntos"></a></h4>
+<ol>
+<li>El pico de voltaje que aparece al interrumpir la corriente de una bobina se explica principalmente por:\
+A) la ley de Ohm; B) la ley de Lenz; C) el principio de Pascal; D) el efecto Hall.</li>
+<li>La corriente máxima absoluta por un pin de E/S del ATmega328P es:\
+A) 20 mA; B) 40 mA; C) 200 mA; D) 500 mA.</li>
+<li>En un motor DC, la corriente es máxima cuando:\
+A) gira en vacío a velocidad máxima; B) arranca o está bloqueado; C) se aplica freno rápido sin alimentación; D) el PWM es de 50 %.</li>
+<li>En un puente H, la combinación que nunca debe activarse es:\
+A) S1 y S4; B) S2 y S3; C) los dos interruptores de una misma rama; D) todos abiertos.</li>
+<li>En el L298, con ENA = H e IN1 = IN2, el motor:\
+A) avanza; B) retrocede; C) frena rápidamente; D) queda en paro libre.</li>
+<li>La señal típica de mando de un servomotor de modelismo es:\
+A) PWM de 490 Hz con ciclo variable; B) pulso de 1–2 ms repetido cada 20 ms; C) secuencia de cuatro fases; D) nivel lógico fijo.</li>
+<li>Con el Timer1 en modo 14, N = 8 y ICR1 = 39 999 a 16 MHz, la frecuencia de salida es:\
+A) 25 Hz; B) 50 Hz; C) 400 Hz; D) 490 Hz.</li>
+<li>En la misma configuración, el valor de OCR1A para un pulso de 1.25 ms es:\
+A) 1250; B) 2499; C) 2500; D) 39 999.</li>
+<li>El ULN2003A es:\
+A) un puente H con MOSFET; B) un arreglo de siete Darlington con diodos de supresión; C) un regulador de 5 V; D) un driver de micropasos.</li>
+<li>Para que el A4988 trabaje a 1/16 de paso, MS1, MS2 y MS3 deben estar en:\
+A) L, L, L; B) H, L, L; C) H, H, L; D) H, H, H.</li>
+<li>Un cilindro con área de pistón de 10 cm² trabaja a 50 bar (5 MPa). Su fuerza teórica de avance es:\
+A) 50 N; B) 500 N; C) 5 kN; D) 50 kN.</li>
+<li>El mecanismo que puede ser autobloqueante, de modo que la carga no puede mover al motor, es:\
+A) el piñón y cremallera; B) el tornillo sin fin y corona; C) la banda dentada; D) el par de engranes rectos.</li>
+</ol>
+<h4 id="parte-ii-desarrollo-4-reactivos-×-4-puntos-">Parte II. Desarrollo (4 reactivos × 4 puntos) <a href="#parte-ii-desarrollo-4-reactivos--4-puntos" id="parte-ii-desarrollo-4-reactivos--4-puntos"></a></h4>
+<ol>
+<li>Diseñe la etapa de potencia con un P2N2222A para la bobina del relevador SRD-05VDC-SL-C estándar (89.3 mA a 5 V). Calcule RB con una ganancia forzada de 10 y VBE(sat) = 0.9 V, elija un valor comercial, verifique la corriente del pin y explique la función y la orientación del diodo.</li>
+<li>Para controlar un motor con el módulo L298N desde D3, configure el Timer2 en PWM rápido con N = 8. Escriba los valores de <code>TCCR2A</code> y <code>TCCR2B</code>, calcule la frecuencia y el valor de <code>OCR2B</code> para un ciclo de trabajo del 60 %, y justifique por qué no se eligió la configuración de 31.4 kHz que se usa con el TB6612FNG.</li>
+<li>Un 28BYJ-48 se mueve en medio paso con una interrupción del Timer1 en modo CTC cada 2 ms (N = 64). Calcule OCR1A, el número nominal de medios pasos por vuelta, el tiempo de una vuelta y la diferencia de pasos por vuelta si la reducción real es de 1:63.684.</li>
+<li>Un NEMA 17 de 1.8° se controla con un A4988 en 1/16 de paso. (a) Calcule VREF para limitar la corriente a 0.8 A con RS = 0.068 Ω y con RS = 0.050 Ω. (b) Calcule la frecuencia de STEP para 60 rpm. (c) Calcule OCR1A en modo CTC con conmutación de OC1A y N = 8.</li>
+</ol>
+<h4 id="clave-y-guía-de-calificación-">Clave y guía de calificación <a href="#clave-y-gua-de-calificacin" id="clave-y-gua-de-calificacin"></a></h4>
+<p><strong>Opción múltiple:</strong> 1-B, 2-B, 3-B, 4-C, 5-C, 6-B, 7-B, 8-B, 9-B, 10-D, 11-C, 12-B.</p>
+<ul>
+<li><strong>13 (4 puntos):</strong> <em>I</em><sub><em>B</em></sub><em> = 89.3 / 10 ≈ 8.9 mA</em> (1); <em>R</em><sub><em>B</em></sub><em> = (5 − 0.9) / 0.0089 ≈ 460 Ω</em>, se elige 470 Ω con <em>I</em><sub><em>B</em></sub><em> ≈ 8.7 mA</em> (1); 8.7 mA está muy por debajo de 40 mA y deja holgura (0.5); diodo en antiparalelo con la bobina, cátodo a +5 V, que conduce al apagar el transistor y limita el pico inductivo (1.5).</li>
+<li><strong>14 (4 puntos):</strong> <code>TCCR2A = (1&lt;&lt;COM2B1)|(1&lt;&lt;WGM21)|(1&lt;&lt;WGM20)</code>, <code>TCCR2B = (1&lt;&lt;CS21)</code> (1.5); <em>f = 16 MHz / (8⋅256) = 7812.5</em> Hz (1);  <em>OCR2B = 0.6⋅ 256 − 1 ≈ 153</em> (se acepta 153 o 154) (0.5); justificación: frecuencia de conmutación típica del L298 de 25 kHz, retardos de algunos microsegundos que pesan más en un periodo de 31.9 µs y mayores pérdidas en transistores bipolares (1). </li>
+<li><strong>15 (4 puntos):</strong> <em>OCR1A = 16 000 000⋅ 0.002/64 − 1 =499</em> (1); 64 medios pasos × 64 = 4096 medios pasos nominales (1); <em>4096 × 2 ms = 8.19</em> s por vuelta (1); <em>64 × 63.684 ≈ 4075.8</em>, unos 20 medios pasos menos por vuelta (1). </li>
+<li><strong>16 (4 puntos):</strong> (a) <em>V</em><sub><em>REF</em></sub><em> = 8 ⋅ 0.068 ⋅ 0.8 ≈ 0.435 V</em> y <em>8 ⋅ 0.050 ⋅ 0.8 = 0.32 V</em> (1.5); (b) <em>200 × 16 = 3200</em> micropasos por vuelta; 60 rpm = 1 vuelta/s, así que <em>f= 3200 Hz</em> (1); (c) OCR1A = 16 000 000 / (2⋅8⋅3200) − 1 = 311.5, se acepta 311 o 312 (1.5).</li>
+</ul>
+<h4 id="instrumento-2-rúbrica-de-investigación-y-exposición-">Instrumento 2: rúbrica de investigación y exposición <a href="#id-14-instrumento-2-rbrica-de-investigacin-y-exposici" id="id-14-instrumento-2-rbrica-de-investigacin-y-exposici"></a></h4>
+<p><strong>Producto:</strong> reporte de investigación, cuadro comparativo o presentación (Actividades 1, 2, 3 u 8) y su exposición. <strong>Valor total:</strong> 100 puntos.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Peso</th>
+<th>Excelente</th>
+<th>Competente</th>
+<th>Básico</th>
+<th>Insuficiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exactitud técnica</td>
+<td>25%</td>
+<td>Datos correctos, con unidades y condiciones de operación</td>
+<td>1–2 imprecisiones menores</td>
+<td>Omite condiciones importantes (voltaje, carga)</td>
+<td>Errores que invalidan la conclusión</td>
+</tr>
+<tr>
+<td>Uso de fuentes</td>
+<td>15%</td>
+<td>Hojas de datos o catálogos primarios, con página o sección y URL</td>
+<td>Fuentes primarias sin localización completa</td>
+<td>Predominan fuentes secundarias</td>
+<td>Sin trazabilidad</td>
+</tr>
+<tr>
+<td>Principio físico y funcionamiento</td>
+<td>15%</td>
+<td>Explica la ley física, el modelo y sus límites</td>
+<td>Explicación correcta con omisiones menores</td>
+<td>Descripción superficial</td>
+<td>Confunde principios</td>
+</tr>
+<tr>
+<td>Características y modo de comunicación</td>
+<td>20%</td>
+<td>Relaciona la característica con la señal de mando y el driver</td>
+<td>Mayormente correcto</td>
+<td>Lista datos sin interpretarlos</td>
+<td>No identifica la interfaz</td>
+</tr>
+<tr>
+<td>Aplicación industrial o cotidiana</td>
+<td>10%</td>
+<td>Vincula el actuador con la variable controlada y justifica la elección</td>
+<td>Vinculación correcta</td>
+<td>Ejemplo genérico</td>
+<td>No aplica</td>
+</tr>
+<tr>
+<td>Comunicación visual y oral</td>
+<td>10%</td>
+<td>Clara, dentro del tiempo, diagramas legibles</td>
+<td>Comprensible</td>
+<td>Desorden o exceso de texto</td>
+<td>Incomprensible</td>
+</tr>
+<tr>
+<td>Respuesta crítica</td>
+<td>5%</td>
+<td>Responde con evidencia y reconoce límites</td>
+<td>Responde adecuadamente</td>
+<td>Respuestas vagas</td>
+<td>No sustenta</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conversión por criterio:</strong> </p>
+<ul>
+<li>Excelente = 100% del peso; </li>
+<li>Competente = 80%; </li>
+<li>Básico = 70%; </li>
+<li>Insuficiente = 69% o menos.</li>
+</ul>
+<p><strong>Condición de autenticidad:</strong> una cifra sin fuente verificable no puede obtener nivel Excelente.\
+<strong>Retroalimentación:</strong> registrar dos fortalezas, dos mejoras y una pregunta adicional que el equipo debería investigar.</p>
+<hr></hr>
+<h4 id="instrumento-3-rúbrica-de-evaluación-de-las-prácticas-con-arduino-">Instrumento 3: rúbrica de evaluación de las prácticas con Arduino <a href="#id-15-instrumento-3-rbrica-de-evaluacin-de-las-prctic" id="id-15-instrumento-3-rbrica-de-evaluacin-de-las-prctic"></a></h4>
+<p><strong>Producto:</strong> reporte de laboratorio de cada una de las cuatro prácticas, todas desarrolladas sobre Arduino Uno: </p>
+<ul>
+<li>Práctica 1 (servomotor con Timer1 en modo 14), </li>
+<li>Práctica 2 (motor DC con puente H L298N y PWM del Timer2), </li>
+<li>Práctica 3 (motores a paso 28BYJ-48 con ULN2003 y NEMA 17 con A4988) y</li>
+<li>Práctica 4 (relevador y actuador hidráulico en control de nivel con histéresis). </li>
+</ul>
+<p><strong>Valor total:</strong> 100 puntos por práctica. Se aplica de manera idéntica a las cuatro prácticas para comparar el progreso del estudiante.</p>
+<table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Peso</th>
+<th>Excelente</th>
+<th>Competente</th>
+<th>Básico</th>
+<th>Insuficiente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Montaje del circuito y etapa de potencia</td>
+<td>15%</td>
+<td>Conexiones correctas y rotuladas; alimentación separada, tierra común, capacitores y protección contra transitorios</td>
+<td>1–2 desviaciones menores sin riesgo</td>
+<td>Funcional pero desordenado o sin capacitores</td>
+<td>No coincide con el esquema o pone en riesgo un componente</td>
+</tr>
+<tr>
+<td>Funcionamiento del sketch (alto nivel)</td>
+<td>20%</td>
+<td>El programa con funciones Arduino (<code>Servo</code>, <code>analogWrite()</code>, <code>Stepper</code>, <code>digitalWrite()</code>, <code>tone()</code>, según la práctica) cumple el objetivo sin errores</td>
+<td>Funciona con 1–2 defectos menores</td>
+<td>Funciona parcialmente o con ayuda</td>
+<td>No compila o no cumple el objetivo</td>
+</tr>
+<tr>
+<td>Acceso directo a registros</td>
+<td>20%</td>
+<td>Implementa y explica la versión por registros (<code>TCCR1A</code> / <code>TCCR1B</code> / <code>ICR1</code> / <code>OCR1A</code>, <code>TCCR2A</code> / <code>TCCR2B</code> / <code>OCR2B</code>, <code>TIMSK1</code>, <code>DDRx</code> / <code>PORTx</code>, según la práctica), indica qué bit modifica cada instrucción y la compara con la de alto nivel</td>
+<td>Implementa con explicación incompleta</td>
+<td>Copia el código sin poder explicarlo</td>
+<td>No incluye ni intenta la versión por registros</td>
+</tr>
+<tr>
+<td>Mediciones y análisis</td>
+<td>20%</td>
+<td>Tabla completa (ancho de pulso, frecuencia, corriente, velocidad o pasos, según la práctica), comparación con el valor calculado o de hoja de datos, error relativo y discusión de causas</td>
+<td>Mediciones completas con análisis superficial</td>
+<td>Mediciones incompletas o sin referencia</td>
+<td>Sin mediciones o sin análisis numérico</td>
+</tr>
+<tr>
+<td>Reporte de laboratorio</td>
+<td>15%</td>
+<td>Sigue el formato común (apartado E), redacción clara, evidencias de circuito, código y mediciones</td>
+<td>Formato con 1–2 apartados incompletos</td>
+<td>Formato incompleto o pocas evidencias</td>
+<td>No entrega el formato</td>
+</tr>
+<tr>
+<td>Respuestas al cuestionario</td>
+<td>10%</td>
+<td>Todas respondidas con evidencia técnica y referencia a la hoja de datos</td>
+<td>Mayoría correctas</td>
+<td>Superficiales o incompletas</td>
+<td>No responde o son incorrectas</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Conversión por criterio:</strong> </p>
+<ul>
+<li>Excelente = 100% del peso; </li>
+<li>Competente = 80%; </li>
+<li>Básico = 70%; </li>
+<li>Insuficiente = 69% o menos.</li>
+</ul>
+<p><strong>Condición de autenticidad:</strong> una medición sin evidencia (foto, captura de osciloscopio o del Monitor Serie, o archivo CSV) no puede obtener nivel Excelente en “Mediciones y análisis”.\
+<strong>Condición de seguridad:</strong> un montaje que alimente un motor desde un pin o desde el 5 V de la tarjeta, o que omita la tierra común o el diodo de rueda libre donde se requiere, se califica como Insuficiente en “Montaje” aunque funcione.\
+<strong>Retroalimentación:</strong> registrar dos fortalezas, dos áreas de mejora y una prueba adicional (por ejemplo, el comportamiento con el eje bloqueado) que el estudiante debería ejecutar antes de la siguiente práctica.</p>
+<h4 id="tabla-de-ponderación-final-de-las-cuatro-prácticas-">Tabla de ponderación final de las cuatro prácticas <a href="#tabla-de-ponderacin-final-de-las-cuatro-prcticas" id="tabla-de-ponderacin-final-de-las-cuatro-prcticas"></a></h4>
+<p>La calificación del bloque de prácticas se integra con las cuatro prácticas del Instrumento 3, ponderadas según su complejidad. La Práctica 1 introduce el Timer1 como generador de pulsos con un actuador que ya incluye su electrónica. La Práctica 2 añade la etapa de potencia, el PWM del Timer2 y la inversión de giro. La Práctica 3 combina secuencias de fases, interrupciones periódicas, un driver con regulación de corriente y su ajuste físico. La Práctica 4 integra un sensor del Tema 2, una etapa de potencia aislada y un control en lazo cerrado.</p>
+<table>
+<thead>
+<tr>
+<th>Práctica</th>
+<th>Contenido evaluado</th>
+<th>Peso dentro del bloque de prácticas</th>
+<th>Calificación (rúbrica × peso)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Práctica 1: servomotor con Timer1</td>
+<td><code>Servo.h</code>, Timer1 en modo 14, <code>ICR1</code> / <code>OCR1A</code>, calibración del pulso, ADC del Tema 2, alimentación del servo</td>
+<td>20%</td>
+<td>Nota Práctica 1 × 0.20</td>
+</tr>
+<tr>
+<td>Práctica 2: motor DC con L298N y PWM</td>
+<td>Puente H, tabla de verdad, caída del L298, <code>analogWrite()</code>, Timer2 en PWM rápido, <code>TCCR2A</code> / <code>TCCR2B</code> / <code>OCR2B</code></td>
+<td>25%</td>
+<td>Nota Práctica 2 × 0.25</td>
+</tr>
+<tr>
+<td>Práctica 3: motores a paso</td>
+<td><code>Stepper.h</code>, secuencias de paso completo y medio paso en <code>PORTB</code>, Timer1 en CTC con ISR y con conmutación de OC1A, A4988, VREF y micropasos</td>
+<td>30%</td>
+<td>Nota Práctica 3 × 0.30</td>
+</tr>
+<tr>
+<td>Práctica 4: relevador y actuador hidráulico</td>
+<td>Transistor o módulo de relevador, diodo de rueda libre, HC-SR04, histéresis, Timer2 en CTC para el zumbador</td>
+<td>25%</td>
+<td>Nota Práctica 4 × 0.25</td>
+</tr>
+<tr>
+<td><strong>Total del bloque de prácticas</strong></td>
+<td>—</td>
+<td><strong>100%</strong></td>
+<td><strong>Suma de las cuatro filas anteriores</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fórmula de la calificación del bloque:</strong></p>
+<pre><code>Calificación prácticas = (0.20 × N1) + (0.25 × N2) + (0.30 × N3) + (0.25 × N4)
+</code></pre><p>donde <code>N1</code>, <code>N2</code>, <code>N3</code> y <code>N4</code> son las calificaciones (sobre 100) de las Prácticas 1 a 4 al aplicar el Instrumento 3.</p>
+<p><strong>Criterio de aprobación del bloque:</strong> calificación ponderada mínima de 70/100 <strong>y</strong> calificación mínima individual de 60/100 en cada práctica, igual que en los Temas 1 y 2. Así se evita que una práctica sobresaliente compense una práctica no realizada o reprobada. Ejemplo: N1 = 90, N2 = 80, N3 = 75 y N4 = 85 dan 0.20·90 + 0.25·80 + 0.30·75 + 0.25·85 = 18.00 + 20.00 + 22.50 + 21.25 = <strong>81.75</strong>, bloque aprobado.</p>
+<p><strong>Extensiones opcionales.</strong> La medición de velocidad con INT0 (extensión de la Práctica 2) y el miniproyecto integrador <strong>no forman parte de la ponderación base</strong>. El docente puede usarlos como puntos adicionales, como evidencia de desempeño sobresaliente o como base del proyecto de la asignatura.</p>
+<p><strong>Relación con la evaluación global de la unidad:</strong> el programa oficial no fija porcentajes entre instrumentos y deja la ponderación al docente. Como propuesta: <strong>40 % bloque de prácticas</strong> (tabla anterior), <strong>35 % examen escrito</strong> (Instrumento 1, convertido a escala de 100) y <strong>25 % investigación y exposición</strong> (Instrumento 2), ajustable por el docente titular.</p>
 
                                 
                                 </section>
@@ -821,7 +1083,7 @@
     </div>
 
     
-    <script type="application/json" id="honkit-page-context">{"page":{"icon":"list-check","title":"3.5 Evaluaciones","level":"1.4.6","depth":2,"next":{"title":"3.6 Fuentes de información","level":"1.4.7","depth":2,"path":"chapters/capitulo3/3.6-fuentes-de-informacion.md","ref":"chapters/capitulo3/3.6-fuentes-de-informacion.md","articles":[]},"previous":{"title":"3.4 Prácticas","level":"1.4.5","depth":2,"path":"chapters/capitulo3/3.4-practicas.md","ref":"chapters/capitulo3/3.4-practicas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.5-evaluaciones.md","mtime":"2026-12-03T07:24:16.260Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-03T07:25:22.214Z"},"basePath":"../..","book":{"language":""}}</script>
+    <script type="application/json" id="honkit-page-context">{"page":{"icon":"list-check","title":"3.5 Evaluaciones","level":"1.4.6","depth":2,"next":{"title":"3.6 Fuentes de información","level":"1.4.7","depth":2,"path":"chapters/capitulo3/3.6-fuentes-de-informacion.md","ref":"chapters/capitulo3/3.6-fuentes-de-informacion.md","articles":[]},"previous":{"title":"3.4 Prácticas","level":"1.4.5","depth":2,"path":"chapters/capitulo3/3.4-practicas.md","ref":"chapters/capitulo3/3.4-practicas.md","articles":[]},"dir":"ltr"},"config":{"plugins":["gitbook-blocks","math-katex"],"root":"./","styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"gitbook-blocks":{},"math-katex":{},"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Ma. Elena Martínez Durán","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Noto Sans","paperSize":"letter","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"epub":{"css":[]},"title":"Apuntes Sistemas Programables (SCC-1023)","language":"es","links":{"sidebar":{"Repositorio en GitHub":"https://github.com/MaElenaMtzDuran/apuntes-sistemas-programables"}},"gitbook":"*","description":"Apuntes electrónicos para la asignatura de Sistemas Programables (SCC-1023) de la carrera de Ingeniería en Sistemas Computacionales del TecNM."},"file":{"path":"chapters/capitulo3/3.5-evaluaciones.md","mtime":"2026-12-04T19:42:56.232Z","type":"markdown"},"gitbook":{"version":"7.3.0","time":"2026-12-04T19:44:56.285Z"},"basePath":"../..","book":{"language":""}}</script>
 </div>
 
         
